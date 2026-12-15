@@ -40,6 +40,32 @@
           "supportedLocales": ["pt", "en"],
           "supportsRTL": false
         }
+      ],
+      "expo-image",
+      "expo-web-browser",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "FREE Madeira adds the events you choose to your calendar.",
+          "remindersPermission": false,
+          "writeOnlyAccess": true,
+          "writeOnlyCalendarPermission": "FREE Madeira adds the events you choose to your calendar."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": false,
+          "colors": {
+            "cropBackgroundColor": "#0f0d0b",
+            "cropToolbarActionTextColor": "#ffcb05",
+            "cropToolbarColor": "#0f0d0b",
+            "cropToolbarIconColor": "#ffffff",
+            "cropBackButtonIconColor": "#ffffff"
+          },
+          "microphonePermission": false,
+          "photosPermission": "FREE Madeira uses the photos you pick for your reviews and listings."
+        }
       ]
     ],
     "experiments": {

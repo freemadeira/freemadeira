@@ -9,11 +9,16 @@ import {
   LOGO_SIZE,
   MARK_PIECES,
 } from "../brand/paths.ts";
-import { boundsOf, pathContours } from "./shape.ts";
+import { boundsOf, largestShape, pathContours } from "./shape.ts";
 import type { Point, Shape } from "./shape.ts";
 
-/** Madeira, Porto Santo and the Desertas. */
-export const ISLAND_SHAPES: readonly Shape[] = ISLAND_PATHS.map(pathContours);
+/**
+ * Madeira alone: the artwork draws Porto Santo and the Desertas too, but the
+ * app only shows the main island, the biggest of them.
+ */
+export const ISLAND_SHAPES: readonly Shape[] = [
+  largestShape(ISLAND_PATHS.map(pathContours)),
+];
 
 export const ISLAND_BOUNDS = boundsOf(ISLAND_SHAPES);
 
@@ -24,7 +29,7 @@ export const LOCKUP_SHAPES: readonly Shape[] = [
 ].map(pathContours);
 
 /** The lockup's width: a share of the screen, up to a cap on wide ones. */
-const LOCKUP = { cap: 260, share: 0.62 } as const;
+const LOCKUP = { cap: 182, share: 0.43 } as const;
 
 /** The islands' width, and their height as a share of the screen, for short ones. */
 const ISLANDS = { cap: 380, heightShare: 0.42, share: 0.86 } as const;

@@ -21,8 +21,8 @@ const styles = StyleSheet.create({
   },
   lockup: {
     aspectRatio: LOCKUP_SVG_RATIO,
-    maxWidth: 340,
-    width: "80%",
+    maxWidth: 238,
+    width: "56%",
   },
 });
 

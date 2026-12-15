@@ -1,8 +1,9 @@
 import { Text as NativeText, StyleSheet } from "react-native";
 import type { TextProps as NativeTextProps } from "react-native";
 
-import { useTheme } from "@/hooks/use-theme";
 import { fonts } from "@/theme/fonts";
+import { tones, type } from "@/theme/tokens";
+import type { Tone, TypeVariant } from "@/theme/tokens";
 
 const weights = {
   bold: "700",
@@ -11,25 +12,43 @@ const weights = {
   semibold: "600",
 } as const;
 
+export type Weight = keyof typeof weights;
+
 const styles = StyleSheet.create({
-  text: {
-    fontFamily: fonts.sans,
-    fontSize: 16,
-  },
+  caps: { textTransform: "uppercase" },
+  tabular: { fontVariant: ["tabular-nums"] },
+  text: { fontFamily: fonts.sans },
 });
 
 type TextProps = NativeTextProps & {
-  weight?: keyof typeof weights;
+  /** Tabular figures, for numbers that change or line up. */
+  tabular?: boolean;
+  tone?: Tone;
+  variant?: TypeVariant;
+  weight?: Weight;
 };
 
-/** Text in the brand's typeface and the theme's foreground colour. */
-export function Text({ style, weight = "regular", ...props }: TextProps) {
-  const { colors } = useTheme();
+/** Text in the brand's typeface, on the type scale, white by default. */
+export function Text({
+  style,
+  tabular = false,
+  tone = "default",
+  variant = "body",
+  weight,
+  ...props
+}: TextProps) {
+  const caps = variant === "caps" || variant === "capsSmall";
   return (
     <NativeText
       style={[
         styles.text,
-        { color: colors.foreground, fontWeight: weights[weight] },
+        type[variant],
+        caps ? styles.caps : null,
+        tabular ? styles.tabular : null,
+        {
+          color: tones[tone],
+          fontWeight: weights[weight ?? (caps ? "semibold" : "regular")],
+        },
         style,
       ]}
       {...props}

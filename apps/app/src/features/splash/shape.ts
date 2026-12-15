@@ -258,6 +258,19 @@ export const areaOf = (shapes: readonly Shape[]): number => {
   ).reduce((sum, value) => sum + value, 0);
 };
 
+/** The biggest of `shapes` by area. */
+export const largestShape = (shapes: readonly Shape[]): Shape => {
+  const best = { area: 0, shape: [] as Shape };
+  for (const shape of shapes) {
+    const area = areaOf([shape]);
+    if (area > best.area) {
+      best.area = area;
+      best.shape = shape;
+    }
+  }
+  return best.shape;
+};
+
 /** How far a dot may stray from its grid cell's centre, as a share of the cell. */
 const JITTER = 0.9;
 
