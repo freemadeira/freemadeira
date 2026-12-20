@@ -5,6 +5,7 @@ import bitcoinAtlantisImage from "@/assets/images/events/bitcoin-atlantis.png";
 import diplomaImage from "@/assets/images/events/diploma.png";
 import energySummitImage from "@/assets/images/events/energy-summit.jpg";
 import meetupImage from "@/assets/images/events/meetup.jpg";
+import newYearsPartyImage from "@/assets/images/events/new-years-party.jpg";
 import { routes } from "@/i18n/routes";
 
 // Until events come from freehub, they are listed here by hand.
@@ -16,6 +17,7 @@ const tags = {
   inPerson: { en: "In-person", pt: "Presencial" },
   meetup: { en: "Meetup", pt: "Encontro" },
   online: { en: "Online", pt: "Online" },
+  party: { en: "Party", pt: "Festa" },
 } satisfies Record<string, Record<Locale, string>>;
 
 export interface EventCard {
@@ -62,6 +64,21 @@ const upcoming = [
     ...meetup,
     href: "https://www.satlantis.io/events/1700/FREE-Madeira-Bitcoin-Meetup",
     startsAt: "2026-11-25T18:30:00Z",
+  },
+  // December's last Wednesday is the party instead of a meetup.
+  {
+    description: {
+      en: "On the last Wednesday of the year, Casa da Levada opens just for us. A symbolic price, with food and drinks included. Know more and sign up.",
+      pt: "Na última quarta-feira do ano, a Casa da Levada abre só para nós. Um preço simbólico, com comida e bebida incluídas. Sabe mais e inscreve-te.",
+    },
+    href: "https://www.satlantis.io/events/1003164/new-years-free-madeira-party",
+    image: newYearsPartyImage,
+    startsAt: "2026-12-30T18:30:00Z",
+    tags: [tags.party, tags.inPerson],
+    title: {
+      en: "New Year's FREE Madeira Party",
+      pt: "Festa de Ano Novo da FREE Madeira",
+    },
   },
 ];
 
