@@ -116,8 +116,24 @@
 
   --shadow-glow: 0 0 15px -5px rgb(0 0 0 / 0.3);
 
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
   --animate-sideways: sideways 3s infinite;
   --animate-marquee: marquee 20s -10s linear infinite;
+  --animate-glow-drift: glow-drift 24s ease-in-out infinite alternate;
+
+  /* The waitlist's glow, drifting slowly enough to go unnoticed. */
+  @keyframes glow-drift {
+    0% {
+      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    }
+    50% {
+      transform: translate3d(6%, 5%, 0) rotate(5deg) scale(1.08);
+    }
+    100% {
+      transform: translate3d(-5%, 2%, 0) rotate(-4deg) scale(0.96);
+    }
+  }
 
   @keyframes sideways {
     50% {
@@ -157,6 +173,59 @@
   --border: #e5e7eb;
   --input: #d1d5db;
   --ring: #ffd84d;
+}
+
+/*
+ * The waitlist's entrance: each piece fades up through a slight blur, one
+ * after another (--enter is its place in the order). With Reduce Motion they
+ * only fade in.
+ */
+@keyframes enter {
+  from {
+    filter: blur(8px);
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@utility animate-enter {
+  animation: enter 900ms var(--ease-out-expo) both;
+  animation-delay: calc(var(--enter, 0) * 90ms + 80ms);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: fade-in;
+  }
+}
+
+/* A highlighted word: a yellow band under dark text, swept in from the left. */
+@keyframes highlight-sweep {
+  from {
+    background-size: 0% 100%;
+  }
+}
+
+@utility highlight {
+  background: linear-gradient(
+      transparent 58%,
+      var(--color-yellow) 58% 90%,
+      transparent 90%
+    )
+    no-repeat;
+  background-size: 100% 100%;
+  color: inherit;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+  animation: highlight-sweep 900ms var(--ease-out-expo) 650ms both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
 }
 
 @utility scrollbar-hide {

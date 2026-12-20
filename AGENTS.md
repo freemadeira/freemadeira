@@ -79,6 +79,7 @@ There are no git hooks: run `pnpm fix` before committing, and CI runs `pnpm chec
 
 - The site is the 2024 edition's archive until the 2028 lineup and programme come from freehub. Its content is static: speakers, satellite events, FAQs and the rest live in `src/data/`, and the photo gallery and videos stay on S3.
 - `/.well-known/nostr.json` is an on-demand endpoint, like freemadeira.org's.
+- The waitlist for 2028 tickets (`/lista-de-espera`, `/en/waitlist`) is a page of its own, without the site's banner, header or footer. `bitcoinatlantis.com/waitlist` is the link shared on social media: an on-demand endpoint that sends each visitor to the page in their browser's language, English unless it prefers Portuguese. The form posts to `/api/waitlist`, which adds the email, and a name or pseudonym if given, to Listmonk on the VPS through its public subscription API, in one list per language. MailerLite isn't used: the newsletter may move to Listmonk too.
 
 ### apoio.freemadeira.org specifics
 
@@ -90,5 +91,5 @@ There are no git hooks: run `pnpm fix` before committing, and CI runs `pnpm chec
 
 - Each app is its own Vercel project in the FREE Madeira team: the projects are named after their domains, `freemadeira.org`, `bitcoinatlantis.com` and `apoio.freemadeira.org`. Each has its root directory set to `apps/<name>`, the Astro framework preset, Node.js 24.x (`devEngines` refuses anything else) and `main` as its production branch.
 - Turn on "Skip deployments when there are no changes" in each project, and set Function Region to Frankfurt (`fra1`), next to the VPS.
-- Environment variables: freemadeira.org needs `MAILERLITE_TOKEN` and `SESSION_PASSWORD` for the newsletter, and `LIBSQL_URL`, a read-only `LIBSQL_AUTH_TOKEN` and `ISR_BYPASS_TOKEN` (at least 32 characters, the indexer's `REVALIDATE_TOKEN`) for the blog; bitcoinatlantis.com and apoio.freemadeira.org need none.
-- sqld and the indexer run on the VPS through Coolify. See `infra/README.md` for both, and `services/indexer/README.md` for the indexer and the post events it reads.
+- Environment variables: freemadeira.org needs `MAILERLITE_TOKEN` and `SESSION_PASSWORD` for the newsletter, and `LIBSQL_URL`, a read-only `LIBSQL_AUTH_TOKEN` and `ISR_BYPASS_TOKEN` (at least 32 characters, the indexer's `REVALIDATE_TOKEN`) for the blog; bitcoinatlantis.com needs `LISTMONK_URL`, `LISTMONK_WAITLIST_PT` and `LISTMONK_WAITLIST_EN` for the waitlist; apoio.freemadeira.org needs none.
+- sqld, the indexer and Listmonk run on the VPS through Coolify. See `infra/README.md` for all three, and `services/indexer/README.md` for the indexer and the post events it reads.

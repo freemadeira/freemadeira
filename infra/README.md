@@ -7,6 +7,7 @@ The sites are on Vercel. Everything else runs on the Hetzner VPS (Germany), thro
 | Team relay | [Psycarlo/haven](https://github.com/Psycarlo/haven), already running for freehub at `wss://relay.freemadeira.org/private`. Holds every post, event and role, so it's the one to back up. |
 | sqld | The libSQL server: SQLite over HTTPS. The sites read from it, and the indexer writes to it. |
 | Indexer | `services/indexer`. Turns relay events into rows and asks Vercel to revalidate pages. |
+| Listmonk | Mailing lists: the Bitcoin Atlantis waitlist, and perhaps the FREE Madeira newsletter after MailerLite. |
 
 ## Local development
 
@@ -46,7 +47,19 @@ sqld then answers on http://127.0.0.1:8080 without auth, and keeps its data in `
 4. Deploy. It applies the database migrations, reads the relay and writes the posts, then watches the relay for changes. Its log says what it wrote and which pages it revalidated.
 5. To rebuild the database from the relay, run `node src/index.ts rebuild` once in the container.
 
+### Listmonk
+
+1. In Coolify, add the Listmonk service, which brings its own Postgres. Give it the domain `https://lists.freemadeira.org`, and at Namecheap point an `A` record for `lists` at `2.28.100.229`.
+2. Open it and create the admin user. In Settings → General, set the root URL to `https://lists.freemadeira.org` and turn on "Enable public subscription API".
+   - The waitlist adds people through that API. It needs no credentials, so Vercel holds no secret for it, and it only takes public lists.
+   - It has no captcha or rate limit of its own. The site's endpoint drops what fills in its hidden field, but anyone can call the API directly.
+3. In Lists, create the waitlist's two lists, one per language: type "Public", opt-in "Single". Double opt-in sends a confirmation email, so it waits for SMTP.
+4. In the `bitcoinatlantis.com` Vercel project, set `LISTMONK_URL=https://lists.freemadeira.org`, and `LISTMONK_WAITLIST_PT` and `LISTMONK_WAITLIST_EN` to the lists' UUIDs. Redeploy.
+5. To send the ticket email, give Listmonk an SMTP provider in Settings → SMTP: Amazon SES, Resend, Postmark or similar. Hetzner blocks port 25, so it can't send on its own.
+   - Someone who signed up without a name has the part of their email before the @ as their name, so don't greet people by name.
+
 ### Backups
 
 - The relay's database is the critical backup. It goes to S3 every hour.
 - sqld can be rebuilt by replaying the relay. Snapshots to object storage only shorten that rebuild.
+- Listmonk's Postgres holds the waitlist, which is nowhere else. Schedule its backups in Coolify, to the same S3 bucket as the relay's.

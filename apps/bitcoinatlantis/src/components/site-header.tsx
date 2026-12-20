@@ -29,13 +29,14 @@ interface Picture {
 interface SiteHeaderProps {
   /** Tighter nav between xl and 2xl, for labels too long to fit (Portuguese). */
   compactNav?: boolean;
+  /** The button next to the menu: the waitlist, until tickets are on sale. */
+  cta: { href: string; label: string };
   currentPath: string;
   labels: { menu: string; more: string };
   language: { href: string; hreflang: string; label: string; lang: string };
   links: HeaderLink[];
   logo: Record<"horizontal" | "vertical", Picture>;
   logoHref: string;
-  recap: { href: string; label: string };
 }
 
 function linkClass(active: boolean) {
@@ -51,13 +52,13 @@ function linkClass(active: boolean) {
  */
 export function SiteHeader({
   compactNav = false,
+  cta,
   currentPath,
   labels,
   language,
   links,
   logo,
   logoHref,
-  recap,
 }: SiteHeaderProps) {
   const [scrolled, setScrolled] = useState(false);
 
@@ -176,10 +177,10 @@ export function SiteHeader({
                 {language.label}
               </a>
               <a
-                href={recap.href}
+                href={cta.href}
                 className={buttonVariants({ variant: "atlantis" })}
               >
-                <span className="whitespace-nowrap">{recap.label}</span>
+                <span className="whitespace-nowrap">{cta.label}</span>
               </a>
 
               <CollapsibleTrigger className="group text-basalt hover:text-basalt-medium focus:ring-yellow relative inline-flex items-center justify-center rounded-md p-2 focus:ring-2 focus:outline-hidden focus:ring-inset xl:hidden">

@@ -1,12 +1,14 @@
 ---
 import { htmlLang, toLocale } from "@freemadeira/i18n";
+import { buttonVariants } from "@freemadeira/ui/components/button";
 import { Image } from "astro:assets";
-import { ExternalLinkIcon } from "lucide-react";
+import { ArrowRightIcon, ExternalLinkIcon } from "lucide-react";
 
 import backgroundImage from "@/assets/bg-hero.jpg";
 import Container from "@/components/container.astro";
 import SocialLinks from "@/components/social-links.astro";
 import { socialProfiles } from "@/data/socials";
+import { routes } from "@/i18n/routes";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
@@ -57,6 +59,22 @@ const stats = [
       </div>
 
       <div class="mt-10 flex justify-center sm:justify-start">
+        <a
+          href={routes.waitlist[locale]}
+          class={buttonVariants({
+            className: "group px-6",
+            variant: "atlantis",
+          })}
+        >
+          {m.home_hero_waitlist({}, { locale })}
+          <ArrowRightIcon
+            aria-hidden="true"
+            className="transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+          />
+        </a>
+      </div>
+
+      <div class="mt-8 flex justify-center sm:justify-start">
         <SocialLinks
           nostr={socialProfiles.nostr}
           twitter={socialProfiles.twitter}
