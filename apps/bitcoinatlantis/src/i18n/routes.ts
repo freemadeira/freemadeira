@@ -45,6 +45,7 @@ export const routes = {
   speakers: { en: "/en/speakers", pt: "/oradores" },
   timechain: { en: "/en/timechain", pt: "/timechain-calendario" },
   venueMap: { en: "/en/venue-map", pt: "/mapa-do-recinto" },
+  waitlist: { en: "/en/waitlist", pt: "/lista-de-espera" },
   why: { en: "/en/why", pt: "/porque" },
 } as const satisfies Record<string, LocalizedPaths>;
 

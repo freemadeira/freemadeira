@@ -6,10 +6,12 @@
     ".": "./src/index.ts"
   },
   "scripts": {
+    "test": "node --test src/*.test.ts",
     "typecheck": "tsc"
   },
   "devDependencies": {
     "@freemadeira/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
     "typescript": "catalog:"
   }
 }

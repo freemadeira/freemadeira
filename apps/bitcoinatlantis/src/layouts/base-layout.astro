@@ -12,6 +12,7 @@ import {
 import logoVertical from "@/assets/logos/logo-vertical.svg";
 import logo from "@/assets/logos/logo.svg";
 import Banner from "@/components/banner.astro";
+import PageHead from "@/components/page-head.astro";
 import { SiteHeader } from "@/components/site-header";
 import type { HeaderLink } from "@/components/site-header";
 import SiteFooter from "@/components/site-footer.astro";
@@ -28,11 +29,7 @@ interface Props {
 const { description, route, title } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const paths = routes[route];
-const site = Astro.site ?? Astro.url;
-const canonical = new URL(paths[locale], site);
-const ogImage = new URL("/images/bitcoin-atlantis-og.png", site);
 const other = locales.find((alternate) => alternate !== locale) ?? defaultLocale;
-const ogDescription = m.meta_og_description({}, { locale });
 
 const link = (to: Route, label: string, more = false): HeaderLink => ({
   href: routes[to][locale],
@@ -57,42 +54,7 @@ const links = [
 <!doctype html>
 <html lang={htmlLang[locale]} class="bg-white antialiased">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta
-      name="keywords"
-      content="Bitcoin, Madeira, money, Lightning Network, Portugal, Funchal"
-    />
-    <link rel="canonical" href={canonical} />
-    {
-      locales.map((alternate) => (
-        <link
-          rel="alternate"
-          hreflang={alternate}
-          href={new URL(paths[alternate], site)}
-        />
-      ))
-    }
-    <link
-      rel="alternate"
-      hreflang="x-default"
-      href={new URL(paths[defaultLocale], site)}
-    />
-    <meta property="og:title" content={title} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:description" content={ogDescription} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content={htmlLang[locale].replace("-", "_")} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@FREEMadeiraOrg" />
-    <meta name="twitter:creator" content="@FREEMadeiraOrg" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={ogDescription} />
-    <meta name="twitter:image" content={ogImage} />
+    <PageHead description={description} route={route} title={title} />
   </head>
   <body class="flex min-h-dvh flex-col">
     {/* The banner and header stick together, so the header sits right under
@@ -128,9 +90,9 @@ const links = [
           },
         }}
         logoHref={routes.home[locale]}
-        recap={{
-          href: routes.recap[locale],
-          label: m.nav_watch_recap({}, { locale }),
+        cta={{
+          href: routes.waitlist[locale],
+          label: m.nav_waitlist({}, { locale }),
         }}
       />
     </div>

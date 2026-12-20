@@ -1,4 +1,4 @@
 {
-  "extends": "@freemadeira/tsconfig/base.json",
+  "extends": "@freemadeira/tsconfig/node.json",
   "include": ["src"]
 }

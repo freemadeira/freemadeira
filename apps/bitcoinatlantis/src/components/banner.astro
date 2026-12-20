@@ -1,6 +1,7 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
 
+import { routes } from "@/i18n/routes";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
@@ -15,12 +16,15 @@ const locale = toLocale(Astro.currentLocale);
     </strong>
     {m.banner_returns({}, { locale })}
     <a
-      href="https://x.com/FREEMadeiraOrg/status/1808430825920205222"
-      target="_blank"
-      rel="noreferrer"
-      class="pl-3 font-semibold whitespace-nowrap"
+      href={routes.waitlist[locale]}
+      class="group pl-3 font-semibold whitespace-nowrap underline decoration-yellow-900/30 underline-offset-4 transition-colors duration-200 hover:decoration-yellow-900"
     >
-      {m.banner_learn_more({}, { locale })}
+      {m.banner_waitlist({}, { locale })}
+      <span
+        aria-hidden="true"
+        class="ml-1 inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+        >&rarr;</span
+      >
     </a>
   </p>
 </div>

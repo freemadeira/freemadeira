@@ -1,0 +1,31 @@
+---
+import "@/styles/global.css";
+
+import { htmlLang, toLocale } from "@freemadeira/i18n";
+
+import PageHead from "@/components/page-head.astro";
+import type { Route } from "@/i18n/routes";
+
+/**
+ * A page with one job and none of the site around it: no banner, header or
+ * footer. The waitlist uses it.
+ */
+interface Props {
+  description: string;
+  og?: { description: string; image: string };
+  route: Route;
+  title: string;
+}
+
+const locale = toLocale(Astro.currentLocale);
+---
+
+<!doctype html>
+<html lang={htmlLang[locale]} class="bg-white antialiased">
+  <head>
+    <PageHead {...Astro.props} />
+  </head>
+  <body class="min-h-dvh">
+    <slot />
+  </body>
+</html>
