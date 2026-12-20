@@ -30,12 +30,14 @@ type Status = "failed" | "idle" | "invalid" | "joined" | "sending";
 // Long enough that the spinner reads as a step, not a flicker.
 const MIN_SENDING_MS = 600;
 
+// Inputs at the brand's 14 px, ringed in the line colour; focus rings them in
+// the text colour with a soft sun halo (as freemadeira.org's newsletter).
 const fieldClass =
-  "h-12 w-full rounded-xl border border-gray-300 bg-white/80 px-4 text-base text-basalt shadow-xs transition-[border-color,box-shadow] duration-200 outline-none placeholder:text-gray-400 hover:border-gray-400 focus:border-yellow-500 focus:ring-4 focus:ring-yellow/30 aria-invalid:border-red-500 aria-invalid:ring-red-500/15";
+  "rounded-input bg-surface text-fg ring-line placeholder:text-subtle ease-brand hover:ring-subtle/50 focus:ring-fg aria-invalid:ring-destructive h-12 w-full px-4 text-base ring-1 transition-[box-shadow] duration-[180ms] outline-none focus:shadow-[0_0_0_6px_var(--sun-soft)] focus-visible:outline-none";
 
-// The confetti for joining: the site's yellows, with the darker golds that
-// still show on white.
-const YELLOWS = ["#ffc700", "#ffd84d", "#ffe380", "#e6b300", "#b38b00"];
+// The confetti for joining: the brand's sun, its paler shades, and darker
+// golds that still show on white.
+const YELLOWS = ["#ffcb05", "#ffd84d", "#ffe380", "#e6b300", "#b38b00"];
 
 /**
  * A burst of confetti from the check's circle. canvas-confetti loads only
@@ -132,7 +134,7 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
   let message: ReactNode = labels.privacy;
   if (status === "invalid" || status === "failed") {
     message = (
-      <span className="text-red-600">
+      <span className="text-destructive">
         {status === "invalid" ? labels.errorInvalid : labels.error}
       </span>
     );
@@ -147,7 +149,7 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
         className={cn(
           layer,
           "peer/joined group/joined flex flex-col items-center self-center text-center outline-none",
-          "ease-out-expo invisible translate-y-3 opacity-0 blur-sm transition-[opacity,translate,filter,visibility] duration-700",
+          "ease-brand invisible translate-y-3 opacity-0 blur-sm transition-[opacity,translate,filter,visibility] duration-700",
           "target:visible target:translate-y-0 target:opacity-100 target:blur-none",
           "data-shown:visible data-shown:translate-y-0 data-shown:opacity-100 data-shown:blur-none data-shown:delay-200"
         )}
@@ -158,7 +160,7 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
       >
         <span
           ref={check}
-          className="bg-yellow ease-out-expo grid size-14 scale-50 place-items-center rounded-full text-yellow-900 transition-[scale] duration-700 group-target/joined:scale-100 group-data-shown/joined:scale-100 group-data-shown/joined:delay-200"
+          className="bg-sun ease-brand text-ink grid size-14 scale-50 place-items-center rounded-full transition-[scale] duration-700 group-target/joined:scale-100 group-data-shown/joined:scale-100 group-data-shown/joined:delay-200"
         >
           <svg
             aria-hidden="true"
@@ -172,22 +174,19 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
           >
             {/* Drawn in, once the circle has landed. */}
             <path
-              className="ease-out-expo transition-[stroke-dashoffset] duration-500 [stroke-dasharray:1] [stroke-dashoffset:1] group-target/joined:[stroke-dashoffset:0] group-data-shown/joined:delay-500 group-data-shown/joined:[stroke-dashoffset:0]"
+              className="ease-brand transition-[stroke-dashoffset] duration-500 [stroke-dasharray:1] [stroke-dashoffset:1] group-target/joined:[stroke-dashoffset:0] group-data-shown/joined:delay-500 group-data-shown/joined:[stroke-dashoffset:0]"
               d="M5 12.5l4.5 4.5L19 7.5"
               pathLength={1}
             />
           </svg>
         </span>
-        <h2
-          className="font-display text-basalt mt-5 text-3xl font-bold tracking-tight"
-          id={`${id}-thanks`}
-        >
+        <h2 className="text-h2 mt-5" id={`${id}-thanks`}>
           {labels.successTitle}
         </h2>
-        <p className="mt-2 max-w-sm text-lg text-gray-600">
+        <p className="text-lead text-subtle mt-2 max-w-sm">
           {labels.successText}
         </p>
-        <div className="mt-4">{children}</div>
+        <div className="mt-5">{children}</div>
       </section>
 
       <form
@@ -195,7 +194,7 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
         aria-hidden={joined || undefined}
         className={cn(
           layer,
-          "ease-out-expo transition-[opacity,translate,filter,visibility] duration-300 peer-target/joined:invisible",
+          "ease-brand transition-[opacity,translate,filter,visibility] duration-[280ms] peer-target/joined:invisible",
           joined && "invisible -translate-y-2 opacity-0 blur-sm"
         )}
         method="post"
@@ -221,7 +220,7 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
         <div className="space-y-4">
           <div>
             <label
-              className="text-basalt mb-1.5 block text-sm font-medium"
+              className="mb-2 block text-sm font-medium"
               htmlFor={`${id}-email`}
             >
               {labels.email}
@@ -244,13 +243,11 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
 
           <div>
             <label
-              className="text-basalt mb-1.5 flex items-baseline justify-between text-sm font-medium"
+              className="mb-2 flex items-baseline justify-between text-sm font-medium"
               htmlFor={`${id}-name`}
             >
               {labels.name}
-              <span className="font-normal text-gray-400">
-                {labels.optional}
-              </span>
+              <span className="text-subtle font-normal">{labels.optional}</span>
             </label>
             <input
               autoComplete="name"
@@ -268,7 +265,8 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
             aria-disabled={sending || undefined}
             aria-label={sending ? labels.sending : labels.submit}
             className={buttonVariants({
-              className: "h-12 w-full rounded-xl py-0 active:scale-[0.98]",
+              className: "mt-2 w-full",
+              size: "lg",
               variant: "atlantis",
             })}
             type="submit"
@@ -277,24 +275,24 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
               <span
                 className={cn(
                   layer,
-                  "ease-out-expo flex items-center gap-2 transition-[opacity,translate,filter] duration-300",
+                  "ease-brand flex items-center gap-2 transition-[opacity,translate,filter] duration-[280ms]",
                   busy && "-translate-y-2 opacity-0 blur-[2px]"
                 )}
               >
                 {labels.submit}
-                <ArrowRightIcon
-                  aria-hidden="true"
-                  className="transition-transform duration-200 ease-out group-hover/button:translate-x-0.5"
-                />
+                <ArrowRightIcon aria-hidden="true" className="size-4.5" />
               </span>
               <span
                 className={cn(
                   layer,
-                  "ease-out-expo transition-[opacity,translate,filter] duration-300",
+                  "ease-brand transition-[opacity,translate,filter] duration-[280ms]",
                   !busy && "translate-y-2 opacity-0 blur-[2px]"
                 )}
               >
-                <LoaderCircleIcon aria-hidden="true" className="animate-spin" />
+                <LoaderCircleIcon
+                  aria-hidden="true"
+                  className="size-5 animate-spin"
+                />
               </span>
             </span>
           </button>
@@ -302,7 +300,7 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
 
         <p
           aria-live="polite"
-          className="mt-4 min-h-10 text-center text-sm text-gray-500"
+          className="text-subtle mt-4 min-h-10 text-center text-sm"
           id={`${id}-message`}
         >
           <span
@@ -311,7 +309,7 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
           >
             {message}
           </span>
-          <span className="hidden text-red-600 target:block" id="failed">
+          <span className="text-destructive hidden target:block" id="failed">
             {labels.error}
           </span>
         </p>

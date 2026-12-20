@@ -1,6 +1,8 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
 
+import BackgroundEffect from "@/components/background-effect.astro";
+import Container from "@/components/container.astro";
 import { FaqTopics } from "@/components/faq-topics";
 import SectionPills from "@/components/section-pills.astro";
 import { faqs } from "@/data/faqs";
@@ -31,22 +33,14 @@ const topics = faqs.map(({ questions, topic }) => ({
   route="faq"
   title={m.faq_meta_title({}, { locale })}
 >
-  <main class="mx-auto max-w-7xl px-6 lg:px-8">
-    <div class="mx-auto max-w-4xl">
-      {/* mt-20 on the 2024 site, but there it merged with the header's mb-4;
-          the layout's flex column keeps the two margins apart. */}
-      <div class="mt-16">
-        <h1
-          class="mx-auto max-w-2xl text-center font-display text-4xl font-medium tracking-tighter text-yellow-900 sm:text-5xl"
-        >
-          {m.faq_title({}, { locale })}
-        </h1>
-        <SectionPills topics={topics.map(({ topic }) => topic)} />
-        <FaqTopics client:visible topics={topics} />
-      </div>
-      <div class="mt-32 mb-12 text-center font-medium text-basalt-medium">
+  <BackgroundEffect>
+    <Container class="max-w-7xl pt-10 sm:pt-16">
+      <h1 class="rise text-h1">{m.faq_title({}, { locale })}</h1>
+      <SectionPills topics={topics.map(({ topic }) => topic)} />
+      <FaqTopics client:visible topics={topics} />
+      <p class="mt-24 mb-24 max-w-2xl text-lead text-subtle sm:mt-32">
         {m.faq_contact({}, { locale })}
-      </div>
-    </div>
-  </main>
+      </p>
+    </Container>
+  </BackgroundEffect>
 </Layout>

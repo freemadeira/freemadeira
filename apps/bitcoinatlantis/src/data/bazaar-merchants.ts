@@ -31,6 +31,7 @@ import type { Logo } from "./types";
 export const merchants: Logo[] = [
   {
     logo: rebel21,
+    mono: "invert",
     name: "21Rebel",
     sizeMultiplier: 0.95,
     url: "https://www.21rebel.store/",
@@ -98,6 +99,7 @@ export const merchants: Logo[] = [
   },
   {
     logo: kanuto,
+    mono: "invert",
     name: "Kanuto",
     url: "https://www.kanuto.io/",
   },
@@ -108,6 +110,7 @@ export const merchants: Logo[] = [
   },
   {
     logo: najp,
+    mono: "invert",
     name: "NAJP",
     sizeMultiplier: 0.95,
     url: "https://www.najp.ch/",
@@ -119,12 +122,14 @@ export const merchants: Logo[] = [
   },
   {
     logo: pirateHash,
+    mono: "invert",
     name: "PirateHash",
     sizeMultiplier: 1.1,
     url: "https://www.piratehash.com/",
   },
   {
     logo: satoshiStore,
+    mono: "invert",
     name: "SatoshiStore.de",
     sizeMultiplier: 1.5,
     url: "https://www.satoshistore.de/",

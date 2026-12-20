@@ -1,5 +1,6 @@
 ---
 import { defaultLocale, htmlLang, locales, toLocale } from "@freemadeira/i18n";
+import { themeScript } from "@freemadeira/ui/lib/theme";
 
 import { routes } from "@/i18n/routes";
 import type { Route } from "@/i18n/routes";
@@ -24,7 +25,10 @@ const ogDescription =
 ---
 
 <meta charset="utf-8" />
+{/* First, so the page never flashes the wrong mode. */}
+<script is:inline set:html={themeScript} />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
 <link rel="icon" href="/favicon.ico" />
 <title>{title}</title>
 <meta name="description" content={description} />

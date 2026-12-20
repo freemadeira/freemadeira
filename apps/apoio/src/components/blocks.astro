@@ -1,10 +1,9 @@
 ---
-import { ChevronDown } from "lucide-react";
-
 import type { Block as BlockData } from "@/data/types";
 import { headingIds } from "@/lib/anchors";
 
 import Block from "./block.astro";
+import Icon from "./icon.astro";
 
 interface Props {
   blocks: BlockData[];
@@ -59,19 +58,15 @@ const items = group(blocks);
   items.map((item) =>
     "t" in item ? (
       <details
-        class="group border-b border-black/8 first:border-t [:not(details)+&]:mt-8 [:not(details)+&]:border-t"
+        class="group border-b border-line [:not(details)+&]:mt-10 [:not(details)+&]:border-t"
         id={item.id}
         open={item.open}
       >
-        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-xl leading-snug font-semibold [&::-webkit-details-marker]:hidden">
+        <summary class="flex cursor-pointer items-center justify-between gap-4 py-5 text-h3 transition-colors hover:text-subtle">
           {item.title}
-          <ChevronDown
-            aria-hidden="true"
-            className="size-5 shrink-0 text-mountain-mist-500 group-open:rotate-180 motion-safe:transition-[rotate] motion-safe:duration-200 motion-safe:ease-out"
-            strokeWidth={2}
-          />
+          <Icon class="apoio-chevron text-subtle transition-[rotate] duration-280 ease-brand" name="chevron-down" />
         </summary>
-        <div class="pb-4">
+        <div class="pb-6">
           {item.blocks.map((leaf) => (
             <Block block={leaf.block} id={leaf.id} />
           ))}

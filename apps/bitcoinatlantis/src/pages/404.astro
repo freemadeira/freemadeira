@@ -2,9 +2,9 @@
 import "@/styles/global.css";
 
 import { buttonVariants } from "@freemadeira/ui/components/button";
-import { Image } from "astro:assets";
+import { themeScript } from "@freemadeira/ui/lib/theme";
 
-import logo from "@/assets/logos/logo.svg";
+import AtlantisLogo from "@/components/atlantis-logo.astro";
 import BackgroundEffect from "@/components/background-effect.astro";
 import { routes } from "@/i18n/routes";
 import { m } from "@/paraglide/messages.js";
@@ -21,30 +21,30 @@ const copy = (["pt", "en"] as const).map((locale) => ({
 ---
 
 <!doctype html>
-<html lang="pt-PT" class="bg-white antialiased">
+<html lang="pt-PT" class="antialiased">
   <head>
     <meta charset="utf-8" />
+    <script is:inline set:html={themeScript} />
+    <meta name="color-scheme" content="light dark" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <link rel="icon" href="/favicon.ico" />
     <title>{copy.map(({ title }) => title).join(" · ")} – Bitcoin Atlantis</title>
   </head>
-  <body>
+  <body class="bg-page text-fg">
     <BackgroundEffect>
       <div
         class="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center gap-16 px-6 py-16 text-center"
       >
         <a href={routes.home.pt}>
-          <Image src={logo} alt="Bitcoin Atlantis" class="w-72" />
+          <AtlantisLogo class="h-24 w-auto" />
         </a>
         <div class="grid gap-12 sm:grid-cols-2">
           {
             copy.map(({ home, lang, link, text, title }) => (
               <div lang={lang} class="flex flex-col items-center gap-4">
-                <h1 class="font-display text-4xl font-bold tracking-tight text-basalt">
-                  {title}
-                </h1>
-                <p class="text-lg text-gray-600">{text}</p>
+                <h1 class="text-h2">{title}</h1>
+                <p class="text-lead text-subtle">{text}</p>
                 <a href={home} class={buttonVariants({ variant: "atlantis" })}>
                   {link}
                 </a>

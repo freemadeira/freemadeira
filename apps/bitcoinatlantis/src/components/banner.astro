@@ -8,21 +8,21 @@ const locale = toLocale(Astro.currentLocale);
 ---
 
 <div
-  class="flex w-full shrink-0 items-center justify-center gap-x-6 bg-yellow px-6 py-2.5 sm:px-3.5"
+  class="flex w-full shrink-0 items-center justify-center gap-x-6 bg-sun px-6 py-2 text-ink sm:px-3.5"
 >
-  <p class="text-center text-sm leading-6 text-yellow-900">
-    <strong class="pr-2 font-semibold">
+  <p class="text-center text-sm leading-6">
+    <strong class="pr-1.5 font-semibold">
       {m.banner_attention({}, { locale })}
     </strong>
     {m.banner_returns({}, { locale })}
     <a
       href={routes.waitlist[locale]}
-      class="group pl-3 font-semibold whitespace-nowrap underline decoration-yellow-900/30 underline-offset-4 transition-colors duration-200 hover:decoration-yellow-900"
+      class="ml-2 font-medium whitespace-nowrap underline decoration-ink/40 decoration-[1.5px] underline-offset-4 transition-colors hover:decoration-ink"
     >
       {m.banner_waitlist({}, { locale })}
       <span
         aria-hidden="true"
-        class="ml-1 inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
+        class="ml-1 inline-block"
         >&rarr;</span
       >
     </a>

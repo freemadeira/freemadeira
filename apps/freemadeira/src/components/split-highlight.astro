@@ -1,28 +1,26 @@
 ---
 import { buttonVariants } from "@freemadeira/ui/components/button";
-import type { SvgComponent } from "astro/types";
 
 import Container from "@/components/container.astro";
 import { externalLinkProps } from "@/lib/links";
-import { heading } from "@/lib/typography";
 
 interface Props {
   button?: { href: string; label: string };
-  illustration: SvgComponent;
   title: string;
 }
 
-const { button, illustration: Illustration, title } = Astro.props;
+// A statement on its own: a large title and a lead beside it.
+const { button, title } = Astro.props;
 ---
 
-<Container class="mt-32 mb-28 items-center gap-12 md:flex-row" size="tight">
-  <div class="flex flex-col gap-6 md:w-[53%]">
-    <h2 class={heading.h4}>{title}</h2>
-    <p class={heading.h6}><slot /></p>
+<Container class="my-24 gap-8 sm:my-32 lg:flex-row lg:gap-16">
+  <h2 class="text-h1 lg:w-1/2">{title}</h2>
+  <div class="flex flex-col items-start gap-6 lg:w-1/2 lg:pt-3">
+    <p class="text-lead text-subtle"><slot /></p>
     {
       button && (
         <a
-          class:list={[buttonVariants({ variant: "fm" }), "mt-5"]}
+          class={buttonVariants({ variant: "fm" })}
           href={button.href}
           {...externalLinkProps(button.href)}
         >
@@ -31,8 +29,4 @@ const { button, illustration: Illustration, title } = Astro.props;
       )
     }
   </div>
-  <Illustration
-    aria-hidden="true"
-    class="mx-auto h-auto w-full max-w-md md:w-[47%] md:max-w-none"
-  />
 </Container>

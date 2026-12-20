@@ -13,7 +13,6 @@ import {
   withoutLanguageGroups,
 } from "@/lib/mailerlite";
 import { newsletterSession } from "@/lib/newsletter-session";
-import { heading } from "@/lib/typography";
 import { m } from "@/paraglide/messages.js";
 
 // Rendered per request: the email and token in the path come from a
@@ -66,8 +65,8 @@ const initial = both ? "all" : (languages[0] ?? "english");
   paths={newsletterPreferencesPaths(email, token)}
   title={m.preferences_title({}, t)}
 >
-  <Container class="my-12 gap-8 md:px-32">
-    <h1 class={heading.h5}>{m.preferences_title({}, t)}</h1>
+  <Container class="mt-12 mb-24 items-start gap-10 sm:mt-20">
+    <h1 class="text-h1">{m.preferences_title({}, t)}</h1>
     {
       valid ? (
         <NewsletterPreferences
@@ -95,7 +94,9 @@ const initial = both ? "all" : (languages[0] ?? "english");
           }}
         />
       ) : (
-        <p>{m.preferences_invalid({}, t)}</p>
+        <p class="text-lead max-w-2xl text-subtle">
+          {m.preferences_invalid({}, t)}
+        </p>
       )
     }
   </Container>

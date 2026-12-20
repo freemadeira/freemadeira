@@ -34,14 +34,14 @@ export function Disclosure({
       {/* The 2024 icons sat in a 24px box, level with the first line. */}
       <CollapsibleTrigger
         className={cn(
-          "group flex w-full items-start justify-between text-left text-gray-900",
+          "group text-fg flex w-full items-start justify-between text-left",
           triggerClassName
         )}
       >
         {summary}
         <span
           className={cn(
-            "ml-6 flex h-7 w-6 shrink-0 items-center justify-center",
+            "text-subtle group-hover:text-fg ml-6 flex h-7 w-6 shrink-0 items-center justify-center transition-colors",
             iconClassName
           )}
         >

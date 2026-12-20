@@ -9,9 +9,9 @@ type Props = Partial<Record<SocialNetwork, string>> & {
 };
 
 const {
-  color = "#c7c7d1",
+  color = "var(--color-subtle)",
   height = 18,
-  hoverColor = "#292929",
+  hoverColor = "var(--color-fg)",
   ...profiles
 } = Astro.props;
 
@@ -38,7 +38,7 @@ const links = order.flatMap((network) => {
         href={network.href + username}
         target="_blank"
         rel="noreferrer"
-        class="fill-(--icon) hover:fill-(--icon-hover)"
+        class="fill-(--icon) transition-[fill] hover:fill-(--icon-hover)"
       >
         <svg
           xmlns="http://www.w3.org/2000/svg"

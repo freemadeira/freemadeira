@@ -1,6 +1,7 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
 
+import Brilho from "@/components/brilho.astro";
 import Container from "@/components/container.astro";
 import Contribute from "@/components/contribute.astro";
 import PersonCard from "@/components/person-card.astro";
@@ -8,14 +9,13 @@ import { advisoryBoardMembers } from "@/data/advisory-board";
 import { teamMembers } from "@/data/team";
 import { routes } from "@/i18n/routes";
 import Layout from "@/layouts/base-layout.astro";
-import { heading } from "@/lib/typography";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
 const t = { locale };
 // One column on phones, two once a 16rem portrait fits twice (before sm).
 const grid =
-  "my-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-7 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+  "grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-x-8 gap-y-14 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
 ---
 
 <Layout
@@ -23,15 +23,18 @@ const grid =
   paths={routes.team}
   title={m.team_page_title({}, t)}
 >
-  <Container class="@container mt-16">
-    <h1 class={heading.h1}>{m.team_title({}, t)}</h1>
-    <div class={grid}>
-      {teamMembers.map((person) => <PersonCard person={person} />)}
-    </div>
-  </Container>
+  <section class="relative isolate">
+    <Brilho class="brilho-head" top />
+    <Container class="gap-12 pt-12 sm:gap-16 sm:pt-20">
+      <h1 class="rise text-h1">{m.team_title({}, t)}</h1>
+      <div class={grid}>
+        {teamMembers.map((person) => <PersonCard person={person} />)}
+      </div>
+    </Container>
+  </section>
 
-  <Container class="@container my-16">
-    <h2 class={heading.h1}>{m.advisory_title({}, t)}</h2>
+  <Container class="mt-24 gap-12 sm:mt-32 sm:gap-16">
+    <h2 class="text-h1">{m.advisory_title({}, t)}</h2>
     <div class={grid}>
       {advisoryBoardMembers.map((person) => <PersonCard person={person} />)}
     </div>

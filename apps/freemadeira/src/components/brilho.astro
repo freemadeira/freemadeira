@@ -1,0 +1,17 @@
+---
+import { cn } from "cn";
+
+interface Props {
+  class?: string;
+  /** Fades out downwards, for a glow behind the top of a section. */
+  top?: boolean;
+}
+
+// The brand's glow (@freemadeira/ui/brand.css), behind media and bands, never
+// behind body text. Its parent needs `relative isolate`.
+const { class: className, top = false } = Astro.props;
+---
+
+<div aria-hidden="true" class={cn("brilho", top && "brilho-top", className)}>
+  <i></i><i></i><i></i><i></i>
+</div>

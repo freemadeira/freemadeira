@@ -2,6 +2,9 @@
 import { toLocale } from "@freemadeira/i18n";
 
 import { routes } from "@/i18n/routes";
+
+import AtlantisLogo from "./atlantis-logo.astro";
+import FreeMadeiraLogo from "./free-madeira-logo.astro";
 import type { Route } from "@/i18n/routes";
 import { m } from "@/paraglide/messages.js";
 
@@ -19,63 +22,90 @@ const links: [Route, string][] = [
 ];
 ---
 
-<footer class="bg-white">
-  <div class="mx-auto max-w-7xl overflow-hidden px-6 py-20 sm:py-24 lg:px-8">
-    <nav
-      class="-mb-6 columns-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-12"
-      aria-label={m.footer_nav_label({}, { locale })}
-    >
-      {
-        links.map(([route, label]) => (
-          <div class="pb-6">
+<footer class="on-media relative isolate overflow-hidden bg-night text-white">
+  <div class="mx-auto max-w-7xl px-6 pt-20 pb-12 sm:pt-24 lg:px-8">
+    <div class="flex flex-col gap-16 lg:flex-row lg:justify-between">
+      <div class="flex flex-col gap-8">
+        <a href={routes.home[locale]} class="block h-16 w-fit sm:h-20">
+          <AtlantisLogo class="h-full w-auto" />
+        </a>
+        {/* The endorsement: the FREE Madeira logo at most half the
+            conference logo's height. */}
+        <a
+          href="https://freemadeira.org"
+          class="flex w-fit items-center gap-3 text-white/70 transition-colors hover:text-white"
+        >
+          <span class="text-sm">{m.endorsement_organised_by({}, { locale })}</span>
+          <FreeMadeiraLogo class="h-7 w-auto text-white" />
+        </a>
+      </div>
+      <nav
+        class="grid grid-cols-2 gap-x-12 gap-y-3 sm:grid-cols-3 lg:grid-cols-2 lg:gap-x-16"
+        aria-label={m.footer_nav_label({}, { locale })}
+      >
+        {
+          links.map(([route, label]) => (
             <a
               href={routes[route][locale]}
-              class="text-sm leading-6 text-gray-600 hover:text-gray-900"
+              class="w-fit text-white/70 transition-colors hover:text-white"
             >
               {label}
             </a>
-          </div>
-        ))
-      }
-    </nav>
-    {/* Spread over at most 280px: 40px apart, closer on the narrowest phones. */}
-    <div class="mx-auto mt-10 flex max-w-70 justify-between">
-      <a href="https://njump.me/npub1etgqcj9gc6yaxttuwu9eqgs3ynt2dzaudvwnrssrn2zdt2useaasfj8n6e" class="text-gray-400 hover:text-gray-500">
+          ))
+        }
+      </nav>
+    </div>
+    <div
+      class="mt-20 flex flex-col gap-8 text-sm text-white/55 sm:flex-row sm:items-center sm:justify-between"
+    >
+      <div>
+        <p>
+          {m.footer_organised_by({}, { locale })}{" "}
+          <a
+            href="https://freemadeira.org"
+            class="text-white/80 underline decoration-sun decoration-[1.5px] underline-offset-4 transition-colors hover:text-white"
+            >FREE Madeira</a
+          >.
+        </p>
+        <p>info@freemadeira.org</p>
+      </div>
+    <div class="flex max-w-70 justify-between gap-6">
+      <a href="https://njump.me/npub1etgqcj9gc6yaxttuwu9eqgs3ynt2dzaudvwnrssrn2zdt2useaasfj8n6e" class="text-white/60 transition-colors hover:text-white">
         <span class="sr-only">Nostr</span>
-        <svg fill="currentColor" viewBox="0 0 27.87 30" class="size-6" aria-hidden="true">
+        <svg fill="currentColor" viewBox="0 0 27.87 30" class="size-5" aria-hidden="true">
         <path d="m2.47,5.8c-.82.97-1.46,2.1-1.85,3.34,2.22-.5,5.17-.62,6.84-.75.52-2.14,2-3.77,4.48-3.66,1.07.05,2.01.74,2.66,1.8.48-.51,1.12-.85,1.97-.97.06,0,.19-.01.29-.01-1.76-1.92-4.27-3.14-7.08-3.14-.51,0-1.01.05-1.51.13-.1,0-.23.02-.4.06-.01,0-.03,0-.04,0s-.02,0-.04,0c-1.94.47-3.4.09-4.23-1.04-.09-.12-.44-.65-.55-1.58-.61.63-1.01,1.67-.67,2.78.27.88.78,1.35,1.33,1.62-.84.05-1.54-.11-2.24-.64-.41-.31-.67-.65-1.1-1.54C-.07,2.83-.03,3.53.05,3.89c.1.48.35,1.02.67,1.33.49.48,1.19.59,1.76.58Z"></path>
         <ellipse cx="11.95" cy="10.22" rx="2.25" ry="3.85"></ellipse>
         <ellipse cx="16.9" cy="10.08" rx="1.76" ry="3.06"></ellipse>
         <path d="m8.19,33.71s-.18-4.72,1.6-8.24c.63-1.23,2.06-2.93,3.13-3.85.57-.5,1.14-.92,1.7-1.31.29-.17.56-.35.82-.54,4.73-2.9,8.9-2.26,12.35-1.76,0,0,.82-2.44-2.56-3.7-1.84-.68-4.01-1.23-5.82-1.61-.26.47-.59.87-.98,1.17-.28.21-.97.75-2.24.6-.64-.08-1.13-.34-1.52-.72-.66,1.09-1.61,1.8-2.71,1.9-3.05.26-4.59-2.3-4.69-5.13-2.29.22-5.41,1.63-7.07,2.45v24.53c2.45,1.26,5.14,2.09,8,2.4v-6.19Z"></path>
         </svg>
       </a>
-      <a href="https://x.com/FREEMadeiraOrg" class="text-gray-400 hover:text-gray-500">
+      <a href="https://x.com/FREEMadeiraOrg" class="text-white/60 transition-colors hover:text-white">
         <span class="sr-only">X</span>
-        <svg fill="currentColor" viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+        <svg fill="currentColor" viewBox="0 0 24 24" class="size-5" aria-hidden="true">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path>
         </svg>
       </a>
-      <a href="https://instagram.com/freemadeiraorg" class="text-gray-400 hover:text-gray-500">
+      <a href="https://instagram.com/freemadeiraorg" class="text-white/60 transition-colors hover:text-white">
         <span class="sr-only">Instagram</span>
-        <svg fill="currentColor" viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+        <svg fill="currentColor" viewBox="0 0 24 24" class="size-5" aria-hidden="true">
         <path
         fill-rule="evenodd"
         d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.067.06 1.407.06 4.123v.08c0 2.643-.012 2.987-.06 4.043-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.067.048-1.407.06-4.123.06h-.08c-2.643 0-2.987-.012-4.043-.06-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.047-1.024-.06-1.379-.06-3.808v-.63c0-2.43.013-2.784.06-3.808.049-1.064.218-1.791.465-2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 015.45 2.525c.636-.247 1.363-.416 2.427-.465C8.901 2.013 9.256 2 11.685 2h.63zm-.081 1.802h-.468c-2.456 0-2.784.011-3.807.058-.975.045-1.504.207-1.857.344-.467.182-.8.398-1.15.748-.35.35-.566.683-.748 1.15-.137.353-.3.882-.344 1.857-.047 1.023-.058 1.351-.058 3.807v.468c0 2.456.011 2.784.058 3.807.045.975.207 1.504.344 1.857.182.466.399.8.748 1.15.35.35.683.566 1.15.748.353.137.882.3 1.857.344 1.054.048 1.37.058 4.041.058h.08c2.597 0 2.917-.01 3.96-.058.976-.045 1.505-.207 1.858-.344.466-.182.8-.398 1.15-.748.35-.35.566-.683.748-1.15.137-.353.3-.882.344-1.857.048-1.055.058-1.37.058-4.041v-.08c0-2.597-.01-2.917-.058-3.96-.045-.976-.207-1.505-.344-1.858a3.097 3.097 0 00-.748-1.15 3.098 3.098 0 00-1.15-.748c-.353-.137-.882-.3-1.857-.344-1.023-.047-1.351-.058-3.807-.058zM12 6.865a5.135 5.135 0 110 10.27 5.135 5.135 0 010-10.27zm0 1.802a3.333 3.333 0 100 6.666 3.333 3.333 0 000-6.666zm5.338-3.205a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"
         clip-rule="evenodd"></path>
         </svg>
       </a>
-      <a href="https://linkedin.com/company/freemadeira" class="text-gray-400 hover:text-gray-500">
+      <a href="https://linkedin.com/company/freemadeira" class="text-white/60 transition-colors hover:text-white">
         <span class="sr-only">LinkedIn</span>
-        <svg fill="currentColor" viewBox="0 0 448 512" class="size-6" aria-hidden="true">
+        <svg fill="currentColor" viewBox="0 0 448 512" class="size-5" aria-hidden="true">
         <path
         fill-rule="evenodd"
         d="M416,32H31.9C14.3,32,0,46.5,0,64.3v383.4C0,465.5,14.3,480,31.9,480H416c17.6,0,32-14.5,32-32.3V64.3 C448,46.5,433.6,32,416,32z M135.4,416H69V202.2h66.5V416H135.4z M102.2,173c-21.3,0-38.5-17.3-38.5-38.5S80.9,96,102.2,96 c21.2,0,38.5,17.3,38.5,38.5C140.7,155.8,123.5,173,102.2,173z M384.3,416h-66.4V312c0-24.8-0.5-56.7-34.5-56.7 c-34.6,0-39.9,27-39.9,54.9V416h-66.4V202.2h63.7v29.2h0.9c8.9-16.8,30.6-34.5,62.9-34.5c67.2,0,79.7,44.3,79.7,101.9V416z"
         clip-rule="evenodd"></path>
         </svg>
       </a>
-      <a href="https://www.youtube.com/@freemadeira" class="text-gray-400 hover:text-gray-500">
+      <a href="https://www.youtube.com/@freemadeira" class="text-white/60 transition-colors hover:text-white">
         <span class="sr-only">YouTube</span>
-        <svg fill="currentColor" viewBox="0 0 24 24" class="size-6" aria-hidden="true">
+        <svg fill="currentColor" viewBox="0 0 24 24" class="size-5" aria-hidden="true">
         <path
         fill-rule="evenodd"
         d="M19.812 5.418c.861.23 1.538.907 1.768 1.768C21.998 8.746 22 12 22 12s0 3.255-.418 4.814a2.504 2.504 0 0 1-1.768 1.768c-1.56.419-7.814.419-7.814.419s-6.255 0-7.814-.419a2.505 2.505 0 0 1-1.768-1.768C2 15.255 2 12 2 12s0-3.255.417-4.814a2.507 2.507 0 0 1 1.768-1.768C5.744 5 11.998 5 11.998 5s6.255 0 7.814.418ZM15.194 12 10 15V9l5.194 3Z"
@@ -83,10 +113,6 @@ const links: [Route, string][] = [
         </svg>
       </a>
     </div>
-    <p class="mt-10 text-center text-xs leading-5 text-gray-500">
-      {m.footer_organised_by({}, { locale })}{" "}
-      <a href="https://freemadeira.org" class="underline">FREE Madeira</a>.
-    </p>
-    <p class="text-center text-xs leading-5 text-gray-500">info@freemadeira.org</p>
+    </div>
   </div>
 </footer>

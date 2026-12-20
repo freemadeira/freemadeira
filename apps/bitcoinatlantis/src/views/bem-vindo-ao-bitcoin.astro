@@ -50,37 +50,30 @@ const afternoon = [
       ]}
       title="Bem-vindo ao Bitcoin"
     />
-    <BackgroundBanner
-      image={bannerImage}
-      class="relative mt-10 mb-20 flex h-[200px] items-end justify-end overflow-hidden bg-center sm:h-[500px]"
-    />
-    {/* No lg:px-12: Tailwind 3 let Container's lg:px-8 win, so the 2024 site padded 2rem. */}
-    <Container class="mx-auto max-w-2xl lg:max-w-4xl">
-      <div class="mt-20 space-y-10">
+    <Container class="my-12 max-w-7xl sm:my-16">
+      <BackgroundBanner
+        image={bannerImage}
+        class="relative flex h-[220px] items-end justify-end overflow-hidden rounded-card bg-center sm:h-[500px]"
+      />
+    </Container>
+    <Container class="max-w-3xl pb-24 text-lg leading-8">
+      <div class="mt-16 space-y-8">
         <p>{m.bem_vindo_info_1({}, { locale })}</p>
         <p class="pb-6">{m.bem_vindo_info_2({}, { locale })}</p>
         <div>
-          <h3
-            class="font-display text-xl font-bold tracking-tighter sm:text-3xl"
-          >
-            {m.bem_vindo_agenda({}, { locale })}
-          </h3>
-          <p class="mt-10 text-lg font-bold">
-            {m.bem_vindo_morning({}, { locale })}
-          </p>
-          <ul class="mt-4 list-inside list-disc space-y-2">
+          <h3 class="text-h2">{m.bem_vindo_agenda({}, { locale })}</h3>
+          <p class="mt-8 text-h3">{m.bem_vindo_morning({}, { locale })}</p>
+          <ul class="mt-3 list-outside list-disc space-y-2 pl-5 text-subtle marker:text-subtle">
             {morning.map((item) => <li>{item}</li>)}
           </ul>
 
-          <p class="mt-10 text-lg font-bold">
-            {m.bem_vindo_afternoon({}, { locale })}
-          </p>
-          <ul class="mt-4 list-inside list-disc space-y-2">
+          <p class="mt-8 text-h3">{m.bem_vindo_afternoon({}, { locale })}</p>
+          <ul class="mt-3 list-outside list-disc space-y-2 pl-5 text-subtle marker:text-subtle">
             {afternoon.map((item) => <li>{item}</li>)}
           </ul>
         </div>
 
-        <h2 class="pt-10 pb-6 text-center font-display text-3xl font-medium">
+        <h2 class="pt-10 text-h2">
           {m.bem_vindo_team({}, { locale })}
         </h2>
         <TeamGrid people={bemVindoAoBitcoinTeam} showSocials />

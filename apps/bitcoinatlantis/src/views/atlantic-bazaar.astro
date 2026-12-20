@@ -22,30 +22,29 @@ const locale = toLocale(Astro.currentLocale);
       title="Atlantic Bazaar"
       subtitle={m.bazaar_subtitle({}, { locale })}
     />
-    <Container class="mt-20">
-      <Container>
-        <div
-          class="mx-auto flex max-w-7xl flex-wrap place-content-center gap-x-32 gap-y-12 md:gap-x-16 md:gap-y-16 lg:gap-x-32"
-        >
+    <Container class="mt-6 max-w-7xl pb-24">
+      <div>
+        <div class="flex flex-wrap items-center gap-x-16 gap-y-12 lg:gap-x-20">
           {
             merchants.map((merchant) => (
               <a
                 href={merchant.url}
                 target="_blank"
                 rel="noreferrer"
-                class="flex flex-col items-center justify-center text-center"
+                class="flex flex-col items-center justify-center transition-opacity hover:opacity-70"
               >
                 <Image
                   src={merchant.logo}
                   alt={merchant.name}
                   width={Math.round(150 * (merchant.sizeMultiplier ?? 1))}
                   densities={[1, 2]}
+                  class={merchant.mono === "invert" ? "logo-mono-invert" : "logo-mono"}
                 />
               </a>
             ))
           }
         </div>
-      </Container>
+      </div>
     </Container>
   </BackgroundEffect>
 </Layout>

@@ -47,24 +47,24 @@ export default function NewsletterPreferences({ initial, labels }: Props) {
     <div className="flex flex-col gap-8">
       <RadioGroup
         aria-label={labels.group}
-        className="w-full max-w-md gap-4 md:w-1/2"
+        className="w-full max-w-md gap-3"
         onValueChange={(value) => setChoice(value as Choice)}
         value={choice}
       >
         {choices.map((key) => (
           <label
             className={cn(
-              "bg-bridal-50/50 hover:outline-mountain-mist-200 flex cursor-pointer items-center gap-4 px-5 py-4 outline-[1.5px] outline-transparent transition",
-              choice === key && "bg-bridal-50 outline-primary-400"
+              "rounded-input ring-line hover:bg-surface-2 flex cursor-pointer items-center gap-4 px-5 py-4 ring-1 transition-[background-color,box-shadow]",
+              choice === key && "bg-surface-2 ring-fg ring-[1.5px]"
             )}
             key={key}
           >
             <RadioGroupItem className="size-6" value={key} />
-            <span className="flex grow flex-col text-sm/6">
-              <span className="text-[20px] leading-[150%] sm:text-xl">
+            <span className="flex grow flex-col gap-0.5">
+              <span className="text-lg font-medium">
                 {labels.options[key].name}
               </span>
-              <span className="text-mountain-mist-400">
+              <span className="text-subtle text-sm">
                 {labels.options[key].description}
               </span>
             </span>
@@ -80,7 +80,7 @@ export default function NewsletterPreferences({ initial, labels }: Props) {
         >
           {labels.save}
         </button>
-        <p aria-live="polite" className="min-h-5 text-sm">
+        <p aria-live="polite" className="text-subtle min-h-5 text-sm">
           {status === "saved" && labels.saved}
           {status === "error" && labels.error}
         </p>

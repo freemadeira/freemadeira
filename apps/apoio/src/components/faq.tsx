@@ -1,4 +1,3 @@
-import { ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
 /** A question, with a link to the guide page its answer comes from. */
@@ -27,7 +26,7 @@ const fold = (s: string) =>
     .toLowerCase();
 
 const chip = (on: boolean) =>
-  `shrink-0 rounded-full border px-3.5 py-1.5 text-sm whitespace-nowrap transition-[background-color,border-color,color,scale] duration-150 ease-out active:scale-[0.96] ${on ? "border-dark bg-dark text-white" : "border-mountain-mist-200 bg-white hover:border-mountain-mist-300 hover:bg-mountain-mist-50"}`;
+  `h-9 shrink-0 rounded-full px-4 text-sm font-medium whitespace-nowrap transition-[background-color,color,scale] duration-180 ease-brand active:scale-[0.98] ${on ? "bg-fg text-page" : "bg-surface-2 hover:bg-[color-mix(in_oklab,var(--surface-2),var(--fg)_6%)]"}`;
 
 interface Props {
   categories: readonly string[];
@@ -49,16 +48,22 @@ export function Faq({ categories, items, labels }: Props) {
 
   return (
     <>
-      <div className="relative my-3">
-        <Search
+      <div className="relative">
+        <svg
           aria-hidden="true"
-          className="text-mountain-mist-500 pointer-events-none absolute top-1/2 left-4 size-5 -translate-y-1/2"
-          strokeWidth={1.75}
-        />
-        {/* The border is the field's only edge: mountain-mist-400 keeps it
-            at 3:1 against white. */}
+          className="text-subtle pointer-events-none absolute top-1/2 left-5 size-5 -translate-y-1/2"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth="1.75"
+          viewBox="0 0 24 24"
+        >
+          <path d="m21 21-4.34-4.34" />
+          <circle cx="11" cy="11" r="8" />
+        </svg>
         <input
-          className="border-mountain-mist-400 w-full rounded-xl border bg-white py-3 pr-4 pl-12"
+          className="placeholder:text-subtle rounded-input bg-surface-2 h-13 w-full pr-5 pl-13 text-base transition-shadow duration-180 outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--fg)]"
           type="search"
           placeholder={labels.search}
           value={query}
@@ -67,7 +72,7 @@ export function Faq({ categories, items, labels }: Props) {
         />
       </div>
       {/* On a phone the topics scroll sideways rather than wrapping. */}
-      <div className="no-scrollbar -mx-4 my-3 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+      <div className="no-scrollbar -mx-4 mt-5 mb-6 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
         <button
           type="button"
           aria-pressed={!cat}
@@ -88,31 +93,32 @@ export function Faq({ categories, items, labels }: Props) {
           </button>
         ))}
       </div>
-      <p className="text-mountain-mist-500 text-sm" aria-live="polite">
+      <p className="text-subtle text-[15px]" aria-live="polite">
         {shown.length} {shown.length === 1 ? labels.one : labels.many}
       </p>
       {shown.length > 0 ? (
-        <div className="mt-3 border-t border-black/8">
+        <div className="mt-4">
           {shown.map((item) => (
-            <details
-              key={item.question}
-              className="group border-b border-black/8"
-            >
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg leading-snug font-semibold [&::-webkit-details-marker]:hidden">
+            <details key={item.question} className="border-line border-b">
+              <summary className="hover:text-subtle flex cursor-pointer items-start justify-between gap-6 py-5 text-lg leading-snug font-semibold tracking-[-0.01em] transition-colors">
                 {item.question}
-                <ChevronDown
+                <svg
                   aria-hidden="true"
-                  className="text-mountain-mist-500 size-5 shrink-0 group-open:rotate-180 motion-safe:transition-[rotate] motion-safe:duration-200 motion-safe:ease-out"
-                  strokeWidth={2}
-                />
+                  className="apoio-chevron text-subtle ease-brand mt-0.5 size-5 shrink-0 transition-[rotate] duration-280"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth="1.75"
+                  viewBox="0 0 24 24"
+                >
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
               </summary>
-              <p className="mb-3 pr-9 text-pretty">{item.answer}</p>
+              <p className="mb-4 max-w-[60ch] leading-relaxed">{item.answer}</p>
               {item.page && (
-                <p className="mb-4 pr-9">
-                  <a
-                    className="font-medium underline underline-offset-4"
-                    href={item.page.href}
-                  >
+                <p className="mb-6">
+                  <a className="link-brand font-medium" href={item.page.href}>
                     {labels.readMore} {item.page.title}
                   </a>
                 </p>
@@ -126,7 +132,7 @@ export function Faq({ categories, items, labels }: Props) {
           {cat && (
             <button
               type="button"
-              className="mb-3 underline underline-offset-2"
+              className="link-brand mb-3 font-medium"
               onClick={() => setCat("")}
             >
               {labels.searchAll}

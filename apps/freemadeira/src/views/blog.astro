@@ -1,15 +1,13 @@
 ---
 import { blogPaths, feedPath, listPosts } from "@freemadeira/blog";
 import { toLocale } from "@freemadeira/i18n";
-import { Rss } from "lucide-react";
+import { Newspaper, Rss } from "lucide-react";
 
-import File from "@/assets/illustrations/orange-file.svg";
 import Container from "@/components/container.astro";
 import Hero from "@/components/hero.astro";
 import PostCard from "@/components/post-card.astro";
 import Layout from "@/layouts/base-layout.astro";
 import { readBlog, SITE } from "@/lib/blog";
-import { heading } from "@/lib/typography";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
@@ -30,14 +28,14 @@ const feed = feedPath(locale);
     title={m.blog_feed_title({}, t)}
     type="application/rss+xml"
   />
-  <Hero illustration={File} title={m.blog_title({}, t)}>
+  <Hero title={m.blog_title({}, t)}>
     {m.blog_description({}, t)}
   </Hero>
 
-  <Container class="mb-24 gap-12">
+  <Container class="gap-14">
     {
       posts.length > 0 ? (
-        <ul class="grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-3">
+        <ul class="grid gap-x-8 gap-y-16 md:grid-cols-2 xl:grid-cols-3">
           {posts.map((post) => (
             <li>
               <PostCard post={post} />
@@ -45,15 +43,20 @@ const feed = feedPath(locale);
           ))}
         </ul>
       ) : (
-        <p class={heading.h6}>{m.blog_empty({}, t)}</p>
+        <div class="flex flex-col items-start gap-5 py-6">
+          <span class="inline-flex size-14 items-center justify-center rounded-full bg-surface-2">
+            <Newspaper aria-hidden="true" className="size-6" strokeWidth={1.5} />
+          </span>
+          <p class="text-h3 max-w-md text-subtle">{m.blog_empty({}, t)}</p>
+        </div>
       )
     }
     <a
-      class="flex w-fit items-center gap-2 underline decoration-1 underline-offset-6 hover:text-bridal-700"
+      class="group flex w-fit items-center gap-2 font-medium"
       href={feed}
     >
-      <Rss aria-hidden="true" size={18} />
-      {m.blog_feed({}, t)}
+      <Rss aria-hidden="true" size={18} strokeWidth={1.75} />
+      <span class="link-brand">{m.blog_feed({}, t)}</span>
     </a>
   </Container>
 </Layout>

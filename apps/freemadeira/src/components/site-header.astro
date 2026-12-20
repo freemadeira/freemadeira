@@ -7,16 +7,19 @@ import Logo from "@/assets/logo-horizontal.svg";
 import AboutMenu from "@/components/about-menu";
 import Container from "@/components/container.astro";
 import MobileMenu from "@/components/mobile-menu";
+import ThemeToggle from "@/components/theme-toggle.astro";
 import { routes } from "@/i18n/routes";
 import { menuItemClass, navigation } from "@/lib/navigation";
 import { m } from "@/paraglide/messages.js";
 
 interface Props {
+  /** Over the home page's film: transparent, in white. */
+  film?: boolean;
   /** This page's path in each locale, for the language link. */
   paths: LocalizedPaths;
 }
 
-const { paths } = Astro.props;
+const { film = false, paths } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = { locale };
 const nav = navigation(Astro.currentLocale);
@@ -30,17 +33,30 @@ const language = {
 const newTab = { rel: "noopener noreferrer", target: "_blank" };
 ---
 
-<header>
+{/* Over the film the header is white on the footage, and scrolls away with
+    it. Elsewhere it stays at the top, on a veil of the page. */}
+<header
+  class:list={[
+    "z-30 w-full",
+    film
+      ? "absolute inset-x-0 top-0 text-white [--logo-base:oklch(36%_0.01_60)] [--surface-2:oklch(100%_0_0/0.16)]"
+      : "sticky top-0 bg-page/85 backdrop-blur-xl backdrop-saturate-150",
+  ]}
+>
   <Container
     aria-label={m.nav_label({}, t)}
     as="nav"
-    class="flex-row items-center justify-between gap-12 py-6"
+    class="h-20 flex-row items-center justify-between gap-6 sm:h-24"
   >
-    <a aria-label={m.nav_home({}, t)} href={routes.home[locale]}>
-      <Logo aria-hidden="true" class="h-18 w-auto" />
+    <a
+      aria-label={m.nav_home({}, t)}
+      class="-m-1 shrink-0 rounded-input p-1"
+      href={routes.home[locale]}
+    >
+      <Logo aria-hidden="true" class="h-11 w-auto sm:h-12" />
     </a>
 
-    <div class="hidden items-center gap-8 lg:flex">
+    <div class="hidden items-center gap-1 lg:flex">
       <AboutMenu
         client:idle
         current={current}
@@ -49,7 +65,7 @@ const newTab = { rel: "noopener noreferrer", target: "_blank" };
       />
       <a
         aria-current={current.startsWith(nav.blog.href) ? "page" : undefined}
-        class:list={[menuItemClass, "aria-[current=page]:border-b-dark"]}
+        class={menuItemClass}
         href={nav.blog.href}
       >
         {nav.blog.label}
@@ -58,22 +74,9 @@ const newTab = { rel: "noopener noreferrer", target: "_blank" };
       <a class={menuItemClass} href={nav.bitcoinAtlantis.href} {...newTab}>
         {nav.bitcoinAtlantis.label}
       </a>
-      <div class="flex gap-4">
-        <a
-          class={buttonVariants({ variant: "fm-outline" })}
-          href={nav.learn.href}
-          {...newTab}
-        >
-          {nav.learn.label}
-        </a>
-        <a
-          class={buttonVariants({ variant: "fm" })}
-          href={nav.shop.href}
-          {...newTab}
-        >
-          {nav.shop.label}
-        </a>
-      </div>
+    </div>
+
+    <div class="hidden items-center gap-1 lg:flex">
       <a
         class={menuItemClass}
         href={language.href}
@@ -83,6 +86,26 @@ const newTab = { rel: "noopener noreferrer", target: "_blank" };
       >
         {nav.otherLocale.toUpperCase()}
       </a>
+      <ThemeToggle />
+      <div class="ms-3 flex gap-2">
+        <a
+          class={buttonVariants({
+            size: "sm",
+            variant: film ? "fm-outline-light" : "fm-outline",
+          })}
+          href={nav.learn.href}
+          {...newTab}
+        >
+          {nav.learn.label}
+        </a>
+        <a
+          class={buttonVariants({ size: "sm", variant: "fm" })}
+          href={nav.shop.href}
+          {...newTab}
+        >
+          {nav.shop.label}
+        </a>
+      </div>
     </div>
 
     <MobileMenu
@@ -99,8 +122,9 @@ const newTab = { rel: "noopener noreferrer", target: "_blank" };
       learn={nav.learn}
       openLabel={m.nav_open_menu({}, t)}
       shop={nav.shop}
+      themeLabel={m.header_theme_toggle({}, t)}
     >
-      <Logo aria-hidden="true" class="h-18 w-auto" slot="logo" />
+      <Logo aria-hidden="true" class="h-11 w-auto" slot="logo" />
     </MobileMenu>
   </Container>
 </header>

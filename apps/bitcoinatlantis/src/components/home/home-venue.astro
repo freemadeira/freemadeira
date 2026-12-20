@@ -3,25 +3,54 @@ import { toLocale } from "@freemadeira/i18n";
 import { Image } from "astro:assets";
 
 import venueImage from "@/assets/venue.jpg";
-import Section from "@/components/section.astro";
+import Container from "@/components/container.astro";
 import { m } from "@/paraglide/messages.js";
 
+interface Props {
+  /** Brilho behind the photo: off where the page already glows. */
+  glow?: boolean;
+}
+
+const { glow = true } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 ---
 
-<Section
+{/* The view's one band of Brilho, behind the photo. */}
+<section
   id="the-venue"
-  title={m.home_venue_title({}, { locale })}
-  subtitle={m.home_venue_subtitle({}, { locale })}
+  aria-labelledby="the-venue-title"
+  class:list={[
+    "relative isolate my-20 sm:my-32",
+    glow && "py-16 sm:py-24",
+  ]}
 >
-  <div class="mt-6 flex w-full justify-center">
+  {
+    glow && (
+      <div class="brilho" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+        <i />
+      </div>
+    )
+  }
+  <Container
+    class="grid max-w-7xl items-center gap-12 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-16"
+  >
+    <div>
+      <h2 id="the-venue-title" class="text-h1">
+        {m.home_venue_title({}, { locale })}
+      </h2>
+      <p class="mt-5 text-lead text-subtle">
+        {m.home_venue_subtitle({}, { locale })}
+      </p>
+    </div>
     <Image
-      class="rounded-lg md:rounded-2xl"
+      class="aspect-16/9 w-full rounded-card object-cover"
       src={venueImage}
-      width={800}
-      height={450}
-      densities={[1, 2]}
+      widths={[800, 1500]}
+      sizes="(min-width: 1280px) 46rem, (min-width: 1024px) 60vw, 100vw"
       alt={m.home_venue_title({}, { locale })}
     />
-  </div>
-</Section>
+  </Container>
+</section>

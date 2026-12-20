@@ -26,8 +26,7 @@ const extras = [
   [m.holecoiner_extra_buggies({}, { locale }), "45€"],
   [m.holecoiner_extra_clubs({}, { locale }), "45€"],
 ];
-const greenLink =
-  "flex w-fit items-center space-x-1 rounded-md p-1 font-medium text-green-medium hover:bg-basalt-lighter active:text-green";
+const link = "inline-flex w-fit items-center gap-1.5 font-medium link-brand";
 ---
 
 <Layout
@@ -35,7 +34,7 @@ const greenLink =
   route="holecoiner"
   title={m.holecoiner_meta_title({}, { locale })}
 >
-  <BackgroundEffect gradient="from-[#99f3be] to-[#016635]">
+  <BackgroundEffect>
     <EventHero
       logo={{ alt: "Holecoiner", hiddenFrom: "sm", src: holecoinerLogo }}
       paragraphs={[
@@ -51,42 +50,42 @@ const greenLink =
       ]}
       title={m.holecoiner_hero_title({}, { locale })}
     />
-    <BackgroundBanner
-      image={holecoinerBanner}
-      class="relative my-12 flex h-[200px] items-center justify-center overflow-hidden bg-bottom sm:h-[500px]"
-    >
-      <Image
-        src={holecoinerLogo}
-        class="relative z-30 h-2/5 w-auto md:h-1/3"
-        alt="Holecoiner"
-      />
-    </BackgroundBanner>
+    <Container class="my-12 max-w-7xl sm:my-16">
+      <BackgroundBanner
+        image={holecoinerBanner}
+        class="relative flex h-[220px] items-center justify-center overflow-hidden rounded-card bg-bottom sm:h-[500px]"
+      >
+        <Image
+          src={holecoinerLogo}
+          class="relative z-30 h-2/5 w-auto md:h-1/3"
+          alt="Holecoiner"
+        />
+      </BackgroundBanner>
+    </Container>
     {/* No lg:px-12: Tailwind 3 let Container's lg:px-8 win, so the 2024 site padded 2rem. */}
-    <Container class="mx-auto max-w-2xl lg:max-w-4xl">
+    <Container class="max-w-3xl pb-24 text-lg leading-8">
       <p class="mt-16">{m.holecoiner_prizes({}, { locale })}</p>
 
       <div class="mt-10">
-        <h2
-          class="font-display text-xl font-bold tracking-tighter text-green-darker sm:text-3xl"
-        >
+        <h2 class="text-h2">
           {m.holecoiner_agenda({}, { locale })}
         </h2>
-        <ul class="mt-6 space-y-2 text-gray-600">
+        <ul class="mt-6 space-y-2 text-subtle">
           {
             agenda.map(([time, item]) => (
               <li class="flex gap-x-2">
-                <strong class="font-semibold text-basalt">{time}</strong>
+                <strong class="font-medium text-fg">{time}</strong>
                 {item}
               </li>
             ))
           }
           <li class="flex gap-x-2">
-            <strong class="font-semibold text-basalt">
+            <strong class="font-medium text-fg">
               {m.holecoiner_agenda_bar({}, { locale })}
             </strong>
           </li>
           <li class="flex items-center gap-x-2">
-            <strong class="font-semibold text-basalt">
+            <strong class="font-medium text-fg">
               {m.holecoiner_agenda_lunch_time({}, { locale })}
             </strong>
             {m.holecoiner_agenda_lunch({}, { locale })}
@@ -94,30 +93,30 @@ const greenLink =
               href="https://bitcoin-atlantis-assets.s3.eu-west-3.amazonaws.com/Holecoiner_Catering.pdf"
               target="_blank"
               rel="noreferrer"
-              class="flex items-center space-x-1 rounded-md p-1 pl-2 text-sm text-green-medium hover:bg-basalt-lighter active:text-green"
+              class="ml-2 inline-flex items-center gap-1 text-sm font-medium text-fg link-brand"
             >
               <span>{m.holecoiner_menu({}, { locale })}</span>
               <ExternalLinkIcon className="inline size-4" strokeWidth={1.5} />
             </a>
           </li>
           <li class="flex gap-x-2">
-            <strong class="font-semibold text-basalt">
+            <strong class="font-medium text-fg">
               {m.holecoiner_agenda_prizes_time({}, { locale })}
             </strong>
             {m.holecoiner_agenda_prizes({}, { locale })}
           </li>
         </ul>
         <aside
-          class="mt-6 text-sm text-gray-600"
+          class="mt-6 text-sm leading-6 text-subtle"
           set:html={m.holecoiner_bar_note({}, { locale })}
         />
       </div>
 
       <div class="mt-10">
-        <p class="text-xl font-bold">
+        <p class="text-h3">
           {m.holecoiner_read_rules({}, { locale })}
         </p>
-        <a href={rulesUrl} target="_blank" rel="noreferrer" class={greenLink}>
+        <a href={rulesUrl} target="_blank" rel="noreferrer" class:list={[link, "mt-2"]}>
           <span>{m.holecoiner_terms({}, { locale })}</span>
           <ExternalLinkIcon className="inline size-4" strokeWidth={1.5} />
         </a>
@@ -125,25 +124,25 @@ const greenLink =
       </div>
 
       <div class="mt-12">
-        <h3 class="text-xl font-bold">
+        <h3 class="text-h2">
           {m.holecoiner_info_title({}, { locale })}
         </h3>
-        <h4 class="mt-4 text-lg font-bold text-basalt">
+        <h4 class="mt-6 text-h3">
           {m.holecoiner_training_title({}, { locale })}
         </h4>
-        <p class="[&_a]:text-green-medium [&_a]:hover:text-green-medium/80">
+        <p class="mt-2 prose-links">
           <Fragment set:html={m.holecoiner_training({}, { locale })} />
         </p>
 
         <div class="my-6">
-          <h4 class="text-lg font-bold text-basalt">
+          <h4 class="text-h3">
             {m.holecoiner_extras_title({}, { locale })}
           </h4>
-          <ul class="mt-1 space-y-2 text-gray-600">
+          <ul class="mt-2 space-y-2 text-subtle">
             {
               extras.map(([item, price]) => (
                 <li>
-                  <strong class="font-semibold text-basalt">{item}</strong>{" "}
+                  <strong class="font-medium text-fg">{item}</strong>{" "}
                   {price}
                 </li>
               ))
@@ -153,7 +152,7 @@ const greenLink =
         </div>
 
         <p
-          class="mt-10 font-medium [&_a]:font-medium [&_a]:text-green-medium [&_a]:hover:text-green-medium/80"
+          class="mt-10 font-medium prose-links"
           set:html={m.holecoiner_rules_reminder({ href: rulesUrl }, { locale })}
         />
         <p class="mt-6">{m.holecoiner_good_luck({}, { locale })}</p>

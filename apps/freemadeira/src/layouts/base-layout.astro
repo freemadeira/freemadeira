@@ -9,6 +9,7 @@ import {
 } from "@freemadeira/i18n";
 import type { PostImage } from "@freemadeira/db";
 import type { LocalizedPaths } from "@freemadeira/i18n";
+import { themeScript } from "@freemadeira/ui/lib/theme";
 
 import SiteFooter from "@/components/site-footer.astro";
 import SiteHeader from "@/components/site-header.astro";
@@ -22,6 +23,10 @@ interface Props {
    */
   alternates?: Partial<LocalizedPaths>;
   description: string;
+  /** The home page's film: the header sits over it, in white. */
+  film?: boolean;
+  /** The footer's newsletter band; the newsletter page has its own form. */
+  newsletter?: boolean;
   /** For pages that shouldn't be in search results, such as preferences. */
   noindex?: boolean;
   /** This page's path in each locale. */
@@ -34,6 +39,8 @@ const {
   alternates,
   article,
   description,
+  film = false,
+  newsletter = true,
   noindex = false,
   paths,
   title,
@@ -52,6 +59,8 @@ const translated = (alternate: (typeof locales)[number]) =>
 <!doctype html>
 <html lang={htmlLang[locale]}>
   <head>
+    {/* First, so the page never paints in the wrong mode. */}
+    <script is:inline set:html={themeScript} />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" />
@@ -119,10 +128,10 @@ const translated = (alternate: (typeof locales)[number]) =>
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
-    <SiteHeader paths={paths} />
-    <main class="grow">
+    <SiteHeader film={film} paths={paths} />
+    <main class="grow overflow-x-clip">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter newsletter={newsletter} />
   </body>
 </html>

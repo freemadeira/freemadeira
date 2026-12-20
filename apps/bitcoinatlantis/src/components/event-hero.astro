@@ -11,64 +11,44 @@ interface Props {
   stats: [string, string][];
   /** Trusted HTML, so it may break lines. */
   title: string;
-  titleClass?: string;
 }
 
-const {
-  logo,
-  paragraphs,
-  stats,
-  title,
-  titleClass = "text-green-darker",
-} = Astro.props;
+const { logo, paragraphs, stats, title } = Astro.props;
 ---
 
-<div class="relative pt-10 sm:py-8">
-  <Container class="relative max-w-7xl">
-    {
-      logo && (
-        <div
-          class:list={[
-            "relative -mt-20 mb-10 flex justify-center sm:-mt-24 sm:mb-16",
-            logo.hiddenFrom === "lg" ? "lg:hidden" : "sm:hidden",
-          ]}
-        >
-          <Image src={logo.src} alt={logo.alt} loading="eager" />
-        </div>
-      )
-    }
-    <div class="mx-auto max-w-2xl lg:max-w-4xl lg:px-12">
-      <h1
-        class:list={[
-          "font-display text-5xl font-bold tracking-tighter sm:text-7xl",
-          titleClass,
-        ]}
-        set:html={title}
-      />
-
+<Container class="max-w-7xl pt-10 pb-4 sm:pt-16">
+  {
+    logo && (
       <div
-        class="mt-6 space-y-6 font-display text-2xl tracking-tight text-basalt"
+        class:list={[
+          "mb-10 flex max-w-60 sm:mb-12",
+          logo.hiddenFrom === "lg" ? "lg:hidden" : "sm:hidden",
+        ]}
       >
-        {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+        <Image src={logo.src} alt={logo.alt} loading="eager" />
       </div>
+    )
+  }
+  <h1 class="rise max-w-4xl text-display" set:html={title} />
 
-      {/* Two even columns, but never narrower than a value's longest word
-          ("Investigação"), which would otherwise spill out on small phones. */}
-      <dl
-        class="mt-10 grid grid-cols-[repeat(2,minmax(min-content,1fr))] gap-x-10 gap-y-6 sm:mt-12 sm:gap-x-16 sm:gap-y-10 sm:text-center lg:auto-cols-auto lg:grid-flow-col lg:grid-cols-none lg:justify-start lg:text-left"
-      >
-        {
-          stats.map(([name, value]) => (
-            <div>
-              <dt class="font-mono text-sm text-basalt-medium">{name}</dt>
-              <dd class="mt-0.5 flex gap-x-2 text-2xl font-semibold tracking-tight text-yellow-900">
-                {value}
-              </dd>
-            </div>
-          ))
-        }
-      </dl>
-      <slot />
-    </div>
-  </Container>
-</div>
+  <div class="rise mt-8 max-w-2xl space-y-5 text-lead text-subtle" style="--i:1">
+    {paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+  </div>
+
+  {/* Two even columns, but never narrower than a value's longest word
+      ("Investigação"), which would otherwise spill out on small phones. */}
+  <dl
+    class="rise mt-12 grid grid-cols-[repeat(2,minmax(min-content,1fr))] gap-x-10 gap-y-8 sm:mt-14 sm:gap-x-16 lg:auto-cols-auto lg:grid-flow-col lg:grid-cols-none lg:justify-start"
+    style="--i:2"
+  >
+    {
+      stats.map(([name, value]) => (
+        <div>
+          <dt class="text-sm text-subtle">{name}</dt>
+          <dd class="mt-1 text-xl font-medium tracking-[-0.01em]">{value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+  <slot />
+</Container>

@@ -8,6 +8,7 @@ import {
   toLocale,
 } from "@freemadeira/i18n";
 import type { LocalizedPaths } from "@freemadeira/i18n";
+import { themeScript } from "@freemadeira/ui/lib/theme";
 
 import SiteFooter from "@/components/site-footer.astro";
 import SiteHeader from "@/components/site-header.astro";
@@ -20,13 +21,18 @@ interface Props {
    */
   alternates?: Partial<LocalizedPaths>;
   description?: string;
+  /**
+   * Light only, whatever the visitor's mode: the flyer follows the paper, not
+   * the site. The page has no theme toggle.
+   */
+  light?: boolean;
   /** This page's path in each locale. */
   paths: LocalizedPaths;
   /** The page's own title; the site name is added after it. */
   title?: string;
 }
 
-const { alternates, description, paths, title } = Astro.props;
+const { alternates, description, light = false, paths, title } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = { locale };
 const site = Astro.site ?? Astro.url;
@@ -44,6 +50,7 @@ const translated = (alternate: (typeof locales)[number]) =>
 <!doctype html>
 <html lang={htmlLang[locale]}>
   <head>
+    {!light && <script is:inline set:html={themeScript} />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="/favicon.ico" />
@@ -79,8 +86,8 @@ const translated = (alternate: (typeof locales)[number]) =>
     <meta name="twitter:site" content="@FREEMadeiraOrg" />
     <slot name="head" />
   </head>
-  <body class="flex min-h-dvh flex-col">
-    <SiteHeader paths={paths} />
+  <body class="flex min-h-dvh flex-col antialiased">
+    <SiteHeader light={light} paths={paths} />
     <main class="grow">
       <slot />
     </main>

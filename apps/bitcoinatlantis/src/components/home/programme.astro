@@ -19,57 +19,54 @@ const hours = {
   title={m.programme_title({}, { locale })}
   subtitle={m.programme_subtitle({}, { locale })}
 >
-  <div class="mx-auto my-10 max-w-5xl justify-center sm:px-6 lg:px-8">
+  <div class="mt-14 grid gap-16 sm:mt-20 lg:grid-cols-3 lg:gap-10">
     {
       programme.map((day) => (
-        <div class="pb-4">
-          <p class="border-b pb-1 text-lg font-extrabold text-basalt">
+        <div>
+          <h3 class="text-h2">
             {m.programme_day({ day: String(day.day) }, { locale })}
-            <span class="ml-4 text-base font-medium text-basalt-bright">
-              {day.date[locale]}
-            </span>
-          </p>
-          {day.blocks.map((block) => (
-            <div class="m-8 mx-auto flex max-w-5xl justify-center">
-              <div class="mr-6 sm:mr-10">
-                <Image src={blockImage} width={56} densities={[1, 2]} alt="" />
-              </div>
-              {/* Credits beside the title only from xl: narrower, their columns
-                  squeeze "Keynote principal de" onto three lines. */}
-              <div class="flex grow flex-col xl:flex-row">
-                <div class="grow flex-col">
-                  <p class="font-medium">
-                    <span>
-                      {m.programme_block(
-                        { height: String(block.height) },
-                        { locale }
-                      )}
+          </h3>
+          <p class="mt-1 text-subtle">{day.date[locale]}</p>
+          <ol class="mt-8 space-y-10">
+            {day.blocks.map((block) => (
+              <li class="flex gap-5">
+                <Image
+                  src={blockImage}
+                  width={40}
+                  densities={[1, 2]}
+                  alt=""
+                  class="mt-1 size-10 shrink-0"
+                />
+                <div class="min-w-0">
+                  <p class="text-sm text-subtle">
+                    {m.programme_block(
+                      { height: String(block.height) },
+                      { locale }
+                    )}
+                    <span class="mx-1.5" aria-hidden="true">
+                      ·
                     </span>
-                    <span class="ml-2 text-basalt-bright">
-                      {hours[block.time]}
-                    </span>
+                    {hours[block.time]}
                   </p>
-                  <p class="text-2xl font-bold text-basalt">
-                    {block.title[locale]}
-                  </p>
+                  <p class="mt-1 text-h3">{block.title[locale]}</p>
+                  <dl class="mt-4 grid gap-3 text-sm">
+                    <div>
+                      <dt class="text-subtle">
+                        {m.programme_curated_by({}, { locale })}
+                      </dt>
+                      <dd class="font-medium">{block.curator}</dd>
+                    </div>
+                    <div>
+                      <dt class="text-subtle">
+                        {m.programme_keynote_by({}, { locale })}
+                      </dt>
+                      <dd class="font-medium">{block.mainSpeaker}</dd>
+                    </div>
+                  </dl>
                 </div>
-                <div class="flex flex-col sm:flex-row sm:gap-x-8 xl:w-1/2 xl:gap-x-0">
-                  <div class="w-full flex-col py-2 font-medium sm:w-auto xl:ml-8 xl:w-1/2 xl:py-0 xl:text-right">
-                    <p class="text-lg text-yellow">
-                      {m.programme_curated_by({}, { locale })}
-                    </p>
-                    <p class="break-normal text-basalt">{block.curator}</p>
-                  </div>
-                  <div class="w-full flex-col py-2 font-medium sm:w-auto xl:ml-8 xl:w-1/2 xl:py-0 xl:text-right">
-                    <p class="text-lg text-yellow">
-                      {m.programme_keynote_by({}, { locale })}
-                    </p>
-                    <p class="break-normal text-basalt">{block.mainSpeaker}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
+              </li>
+            ))}
+          </ol>
         </div>
       ))
     }

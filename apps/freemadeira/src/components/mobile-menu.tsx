@@ -7,11 +7,16 @@ import {
   SheetTrigger,
 } from "@freemadeira/ui/components/sheet";
 import { cn } from "cn";
-import { MenuIcon, XIcon } from "lucide-react";
+import {
+  ChevronLeft,
+  ChevronRight,
+  MenuIcon,
+  Moon,
+  Sun,
+  XIcon,
+} from "lucide-react";
 import { useState } from "react";
 import type { ReactNode } from "react";
-
-import { heading } from "@/lib/typography";
 
 interface Link {
   href: string;
@@ -33,92 +38,62 @@ interface Props {
   logo?: ReactNode;
   openLabel: string;
   shop: Link;
+  themeLabel: string;
 }
 
-function ChevronRight({ className }: { className?: string }) {
-  return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      viewBox="0 0 15 26"
-    >
-      <path
-        d="M1 25L13 13L0.999999 1"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeWidth="2"
-      />
-    </svg>
-  );
-}
+const roundButton =
+  "inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-surface-2 active:scale-[0.98]";
+const bigLink =
+  "flex w-full cursor-pointer items-center justify-between py-3 text-left text-[1.75rem] leading-tight font-[550] tracking-[-0.022em] text-subtle transition-colors hover:text-fg aria-[current=page]:text-fg";
 
 /**
- * The header menu below the lg breakpoint: a yellow panel, with the About
- * pages on a dark panel of their own.
+ * The header menu below the lg breakpoint: a page of large links, with the
+ * About pages on a page of their own.
  */
 export default function MobileMenu(props: Props) {
   const [aboutOpen, setAboutOpen] = useState(false);
 
   return (
     <Sheet onOpenChange={(open) => !open && setAboutOpen(false)}>
-      <SheetTrigger className="hover:bg-mountain-mist-50 -me-4 flex size-18 cursor-pointer items-center justify-center rounded-full lg:hidden">
+      <SheetTrigger className={cn(roundButton, "-me-2.5 lg:hidden")}>
         <span className="sr-only">{props.openLabel}</span>
-        <MenuIcon aria-hidden="true" size={40} />
+        <MenuIcon aria-hidden="true" size={26} strokeWidth={1.75} />
       </SheetTrigger>
       <SheetContent
-        className={cn(
-          "bg-primary-400 text-dark gap-0 overflow-y-auto border-0 p-0 shadow-none data-[side=right]:w-full sm:px-4 sm:py-8 data-[side=right]:sm:max-w-md lg:hidden",
-          aboutOpen && "bg-dark"
-        )}
+        className="bg-page text-fg gap-0 overflow-y-auto border-0 p-0 shadow-none data-[side=right]:w-full data-[side=right]:sm:max-w-md lg:hidden"
         showCloseButton={false}
         side="right"
       >
         <SheetTitle className="sr-only">{props.about.label}</SheetTitle>
-        <div
-          className={cn(
-            "flex items-center justify-between bg-white p-4 sm:justify-end sm:p-0",
-            aboutOpen ? "sm:bg-dark" : "sm:bg-primary-400"
-          )}
-        >
-          <a className="-ms-2 sm:hidden" href={props.home}>
+        <div className="flex h-20 shrink-0 items-center justify-between px-5 sm:h-24 sm:px-8">
+          <a className="rounded-input -m-1 p-1" href={props.home}>
             {props.logo}
           </a>
-          <SheetClose className="hover:bg-mountain-mist-50 flex aspect-square cursor-pointer items-center justify-center rounded-full p-2 sm:hover:bg-transparent">
+          <SheetClose className={cn(roundButton, "-me-2.5")}>
             <span className="sr-only">{props.closeLabel}</span>
-            <XIcon
-              aria-hidden="true"
-              className={cn(aboutOpen && "sm:text-white")}
-              size={40}
-            />
+            <XIcon aria-hidden="true" size={26} strokeWidth={1.75} />
           </SheetClose>
         </div>
 
         {aboutOpen ? (
-          <>
+          <div className="flex flex-col px-5 pt-4 pb-8 sm:px-8">
             <button
-              className="group flex cursor-pointer flex-col items-start gap-8 px-4 py-8 sm:pt-4 sm:pb-0"
+              className="text-subtle hover:text-fg -ms-1 flex w-fit cursor-pointer items-center gap-1 py-2 text-base transition-colors"
               onClick={() => setAboutOpen(false)}
               type="button"
             >
-              <span className="sr-only">{props.backLabel}</span>
-              <ChevronRight className="-ml-2 h-4 w-8 rotate-180 text-white" />
-              <span className="text-primary-400 group-hover:border-primary-400 w-fit border-b border-transparent pb-2 text-lg">
-                {props.about.label}
-              </span>
+              <ChevronLeft aria-hidden="true" size={20} strokeWidth={1.75} />
+              {props.backLabel}
             </button>
-            <ul className="divide-mountain-mist-300 text-mountain-mist-300 flex flex-col divide-y px-4 py-8 sm:pt-2 sm:pb-0">
+            <p className="text-h2 mt-4 mb-4">{props.about.label}</p>
+            <ul className="flex flex-col">
               {props.about.items.map((item) => (
                 <li key={item.href}>
                   <a
                     aria-current={
                       item.href === props.current ? "page" : undefined
                     }
-                    className={cn(
-                      "block py-6 hover:text-white",
-                      heading.h5,
-                      item.href === props.current && "text-white"
-                    )}
+                    className={bigLink}
                     href={item.href}
                   >
                     {item.label}
@@ -126,21 +101,22 @@ export default function MobileMenu(props: Props) {
                 </li>
               ))}
             </ul>
-          </>
+          </div>
         ) : (
-          <div className="flex grow flex-col justify-between gap-8 px-4 py-8 sm:pt-2 sm:pb-0">
-            <ul className="divide-mountain-mist-700 flex flex-col divide-y">
+          <div className="flex grow flex-col justify-between gap-10 px-5 pt-4 pb-8 sm:px-8">
+            <ul className="flex flex-col">
               <li>
                 <button
-                  className={cn(
-                    "text-mountain-mist-700 hover:text-dark flex w-full cursor-pointer items-center justify-between py-6 text-left",
-                    heading.h4
-                  )}
+                  className={bigLink}
                   onClick={() => setAboutOpen(true)}
                   type="button"
                 >
                   {props.about.label}
-                  <ChevronRight className="h-4 w-8" />
+                  <ChevronRight
+                    aria-hidden="true"
+                    size={24}
+                    strokeWidth={1.75}
+                  />
                 </button>
               </li>
               <li>
@@ -150,32 +126,20 @@ export default function MobileMenu(props: Props) {
                       ? "page"
                       : undefined
                   }
-                  className={cn(
-                    "text-mountain-mist-700 hover:text-dark aria-[current=page]:text-dark block py-6",
-                    heading.h4
-                  )}
+                  className={bigLink}
                   href={props.blog.href}
                 >
                   {props.blog.label}
                 </a>
               </li>
               <li>
-                <a
-                  className={cn(
-                    "text-mountain-mist-700 hover:text-dark block py-6",
-                    heading.h4
-                  )}
-                  href={props.apoio.href}
-                >
+                <a className={bigLink} href={props.apoio.href}>
                   {props.apoio.label}
                 </a>
               </li>
               <li>
                 <a
-                  className={cn(
-                    "text-mountain-mist-700 hover:text-dark block py-6",
-                    heading.h4
-                  )}
+                  className={bigLink}
                   href={props.bitcoinAtlantis.href}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -183,40 +147,62 @@ export default function MobileMenu(props: Props) {
                   {props.bitcoinAtlantis.label}
                 </a>
               </li>
-              <li>
+            </ul>
+            <div className="flex flex-col gap-6">
+              <div className="flex items-center justify-between gap-4">
                 <a
-                  className="text-mountain-mist-700 hover:text-dark block py-6 text-lg"
+                  className="text-subtle hover:text-fg text-base transition-colors"
                   href={props.language.href}
                   hrefLang={props.language.hreflang}
                   lang={props.language.lang}
                 >
                   {props.language.label}
                 </a>
-              </li>
-            </ul>
-            <div className="flex flex-col gap-2">
-              <a
-                className={cn(
-                  buttonVariants({ variant: "fm-outline" }),
-                  "w-full border-0 bg-white"
-                )}
-                href={props.learn.href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {props.learn.label}
-              </a>
-              <a
-                className={cn(
-                  buttonVariants({ variant: "fm-outline-light" }),
-                  "bg-dark w-full border-0"
-                )}
-                href={props.shop.href}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {props.shop.label}
-              </a>
+                {/* The brand's theme script handles the click. */}
+                <button
+                  aria-label={props.themeLabel}
+                  className={cn(roundButton, "-me-2.5")}
+                  data-theme-toggle
+                  type="button"
+                >
+                  <Sun
+                    aria-hidden="true"
+                    className="theme-light"
+                    size={20}
+                    strokeWidth={1.75}
+                  />
+                  <Moon
+                    aria-hidden="true"
+                    className="theme-dark"
+                    size={20}
+                    strokeWidth={1.75}
+                  />
+                </button>
+              </div>
+              <div className="flex flex-col gap-2">
+                <a
+                  className={cn(
+                    buttonVariants({ size: "lg", variant: "fm" }),
+                    "w-full"
+                  )}
+                  href={props.shop.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {props.shop.label}
+                </a>
+                <a
+                  className={cn(
+                    buttonVariants({ size: "lg", variant: "fm-outline" }),
+                    "w-full"
+                  )}
+                  href={props.learn.href}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  {props.learn.label}
+                </a>
+              </div>
             </div>
           </div>
         )}

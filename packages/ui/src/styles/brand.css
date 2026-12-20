@@ -1,0 +1,302 @@
+/*
+ * The FREE Madeira brand (direction D), for every site.
+ * Each app imports it after the shared styles and before its own:
+ *
+ *   @import "tailwindcss";
+ *   @import "@freemadeira/ui/styles.css";
+ *   @import "@freemadeira/ui/brand.css";
+ *
+ * Light and dark: `.dark` on <html>, set before the first paint by
+ * `themeScript` (@freemadeira/ui/lib/theme), which follows the system until a
+ * `[data-theme-toggle]` button picks one.
+ */
+@import "@fontsource-variable/dm-sans";
+
+@theme {
+  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* The three brand colours. */
+  --color-sun: oklch(86.33% 0.1758 89.84);
+  --color-sun-hover: oklch(90% 0.15 93);
+  --color-ink: oklch(12.28% 0.0097 359.83);
+
+  /* Motion: 180 ms micro, 280 ms UI, 900 ms entrances, one easing. */
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
+  --default-transition-duration: 180ms;
+  --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --radius-input: 14px;
+  --radius-card: 28px;
+  --radius-frame: 32px;
+}
+
+/* The colours that change with the mode, as Tailwind colours: bg-page, bg-surface,
+   bg-surface-2, border-line, text-fg, text-subtle, bg-sun-soft, text-sun-fg. */
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-subtle: var(--subtle);
+  --color-sun-soft: var(--sun-soft);
+  /* Sun-coloured text: black on light pages, yellow on dark ones. */
+  --color-sun-fg: var(--sun-fg);
+  /* A dark band that stays dark in both modes (footers, film captions). */
+  --color-night: var(--night);
+}
+
+:root {
+  color-scheme: light;
+  --page: oklch(99.4% 0.003 90);
+  --surface: oklch(100% 0 0);
+  --surface-2: oklch(96.6% 0.006 85);
+  --line: oklch(91.5% 0.006 85);
+  --fg: oklch(12.28% 0.0097 359.83);
+  --subtle: oklch(48% 0.01 70);
+  --sun-soft: oklch(96% 0.055 95);
+  --sun-fg: oklch(12.28% 0.0097 359.83);
+  --night: oklch(13.5% 0.008 50);
+  --logo-base: oklch(12.28% 0.0097 359.83);
+  --glow-1: oklch(92% 0.12 92);
+  --glow-2: oklch(92% 0.06 60);
+  --glow-3: oklch(97% 0.045 100);
+
+  /* shadcn's tokens, so the shared components wear the brand. */
+  --radius: 0.875rem;
+  --background: var(--page);
+  --foreground: var(--fg);
+  --card: var(--surface);
+  --card-foreground: var(--fg);
+  --popover: var(--surface);
+  --popover-foreground: var(--fg);
+  --primary: oklch(86.33% 0.1758 89.84);
+  --primary-foreground: oklch(12.28% 0.0097 359.83);
+  --secondary: var(--surface-2);
+  --secondary-foreground: var(--fg);
+  --muted: var(--surface-2);
+  --muted-foreground: var(--subtle);
+  --accent: var(--surface-2);
+  --accent-foreground: var(--fg);
+  --destructive: oklch(55% 0.19 30);
+  --border: var(--line);
+  --input: var(--line);
+  --ring: var(--fg);
+}
+
+.dark {
+  color-scheme: dark;
+  --page: oklch(13.5% 0.008 50);
+  --surface: oklch(18% 0.01 55);
+  --surface-2: oklch(21% 0.012 60);
+  --line: oklch(28% 0.01 60);
+  --fg: oklch(98% 0.004 85);
+  --subtle: oklch(74% 0.01 75);
+  --sun-soft: oklch(30% 0.07 85);
+  --sun-fg: oklch(86.33% 0.1758 89.84);
+  --night: oklch(10.5% 0.008 50);
+  --logo-base: oklch(38% 0.01 60);
+  --glow-1: oklch(48% 0.11 82);
+  --glow-2: oklch(38% 0.1 45);
+  --glow-3: oklch(28% 0.05 70);
+  --destructive: oklch(72% 0.17 28);
+}
+
+/* Type: DM Sans 500 at display sizes with −4% tracking, 550 for headings. */
+@utility text-display {
+  font-size: clamp(3.25rem, 7.4vw, 6rem);
+  line-height: 0.98;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+@utility text-h1 {
+  font-size: clamp(2.5rem, 5vw, 3.75rem);
+  line-height: 1.04;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+@utility text-h2 {
+  font-size: clamp(1.875rem, 3.4vw, 2.5rem);
+  line-height: 1.1;
+  font-weight: 550;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+@utility text-h3 {
+  font-size: 1.3125rem;
+  line-height: 1.3;
+  font-weight: 550;
+  letter-spacing: -0.022em;
+}
+@utility text-lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+/* A highlighted word: black on a yellow band in light, yellow text in dark. */
+@utility highlight {
+  background: linear-gradient(var(--color-sun), var(--color-sun)) 0 90% / 100%
+    0.16em no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  &:where(.dark *) {
+    background: none;
+    color: var(--color-sun);
+  }
+}
+
+/* Links: the text colour, underlined in sun. */
+@utility link-brand {
+  text-decoration-line: underline;
+  text-decoration-color: var(--color-sun);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 5px;
+  transition: text-decoration-color 180ms var(--ease-brand);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@layer base {
+  html {
+    font-optical-sizing: auto;
+  }
+  body {
+    background-color: var(--page);
+    color: var(--fg);
+  }
+  ::selection {
+    background-color: var(--color-sun);
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+  }
+}
+
+/*
+ * Brilho: soft lights that drift like the sun on the sea. One per view, behind
+ * media and bands, never behind body text. Markup:
+ *   <div class="brilho" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+ * inside a `relative isolate` parent.
+ */
+.brilho {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: var(--glow-a, 0.7);
+}
+.brilho i {
+  position: absolute;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: brilho-1 18s ease-in-out infinite alternate;
+}
+.brilho i:nth-child(1) {
+  width: 72%;
+  left: -12%;
+  top: -36%;
+  background: radial-gradient(closest-side, var(--glow-1), transparent);
+}
+.brilho i:nth-child(2) {
+  width: 64%;
+  right: -18%;
+  top: -4%;
+  background: radial-gradient(closest-side, var(--glow-2), transparent);
+  animation-name: brilho-2;
+  animation-duration: 23.4s;
+}
+.brilho i:nth-child(3) {
+  width: 86%;
+  left: 14%;
+  top: 38%;
+  background: radial-gradient(closest-side, var(--glow-3), transparent);
+  animation-name: brilho-3;
+  animation-duration: 14.4s;
+}
+.brilho i:nth-child(4) {
+  width: 42%;
+  left: 22%;
+  top: 16%;
+  aspect-ratio: 2.6;
+  background: radial-gradient(closest-side, oklch(100% 0 0 / 0.7), transparent);
+  mix-blend-mode: soft-light;
+  animation-name: brilho-glint;
+  animation-duration: 8.1s;
+}
+.dark .brilho i:nth-child(4) {
+  background: radial-gradient(
+    closest-side,
+    oklch(86% 0.11 85 / 0.35),
+    transparent
+  );
+  mix-blend-mode: screen;
+}
+/* Fades out at the bottom, for a glow behind a page's head. */
+.brilho-top {
+  mask-image: linear-gradient(#000 30%, transparent 90%);
+}
+@keyframes brilho-1 {
+  to {
+    transform: translate(22%, 26%) scale(1.16);
+  }
+}
+@keyframes brilho-2 {
+  to {
+    transform: translate(-24%, 22%) scale(0.86);
+  }
+}
+@keyframes brilho-3 {
+  to {
+    transform: translate(-14%, -22%) scale(1.12);
+  }
+}
+@keyframes brilho-glint {
+  from {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.3;
+  }
+  to {
+    transform: translateX(70%) scale(1.15);
+  }
+}
+
+/* Entrances: fade up 16 px through a 6 px blur, 900 ms; stagger with --i. */
+.rise {
+  animation: rise 900ms var(--ease-brand) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brilho i {
+    animation: none;
+  }
+  .rise {
+    animation-name: rise-fade;
+    animation-duration: 200ms;
+  }
+  @keyframes rise-fade {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
+/* The theme toggle shows the icon of the mode it switches to. */
+.dark [data-theme-toggle] .theme-dark,
+:root:not(.dark) [data-theme-toggle] .theme-light {
+  display: none;
+}

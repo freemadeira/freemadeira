@@ -1,19 +1,17 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
-import { ArrowRight, MapPinned, Zap } from "lucide-react";
+import { ArrowUpRight, Globe2, MapPinned, Zap } from "lucide-react";
 
 import funchalImage from "@/assets/images/madeira-carousel/madeira-funchal.jpg";
 import merchantsImage from "@/assets/images/madeira-carousel/madeira-merchants.jpeg";
 import mountainSeaImage from "@/assets/images/madeira-carousel/madeira-mountain-sea.jpg";
 import renewableEnergyImage from "@/assets/images/madeira-carousel/madeira-renewable-energy.jpg";
-import MadeiraIllustration from "@/assets/illustrations/madeira.svg";
-import NostrMobile from "@/assets/illustrations/nostr-mobile.svg";
-import TelegramLady from "@/assets/illustrations/telegram-lady.svg";
 import BrownCard from "@/components/brown-card.astro";
 import Container from "@/components/container.astro";
 import Contribute from "@/components/contribute.astro";
 import EventRow from "@/components/event-row.astro";
 import Hero from "@/components/hero.astro";
+import SentenceList from "@/components/sentence-list.astro";
 import SlideCarousel from "@/components/slide-carousel";
 import { recurringEvents } from "@/data/events";
 import { flights } from "@/data/flights";
@@ -22,7 +20,6 @@ import { freeMadeiraNpub } from "@/data/socials";
 import { routes } from "@/i18n/routes";
 import Layout from "@/layouts/base-layout.astro";
 import { slideImage } from "@/lib/images";
-import { heading } from "@/lib/typography";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
@@ -95,26 +92,16 @@ const community = [
   {
     button: m.madeira_telegram_button({}, t),
     href: links.community,
-    illustration: TelegramLady,
-    illustrationClass:
-      "-me-3 -mb-7 h-[180px] w-auto self-end sm:absolute sm:right-4 sm:bottom-0 sm:m-0 sm:h-[200px] xl:h-5/6",
     text: m.madeira_telegram_text({}, t),
     title: "Telegram — FREE Madeira",
   },
   {
     button: m.madeira_nostr_button({}, t),
     href: `https://njump.me/${freeMadeiraNpub}`,
-    illustration: NostrMobile,
-    illustrationClass:
-      "-me-15 -mb-11 h-[180px] w-auto self-end sm:absolute sm:-right-8 sm:-bottom-4 sm:m-0 sm:h-[200px] xl:-right-10 xl:h-5/6",
     text: m.madeira_nostr_text({}, t),
     title: "Nostr",
   },
 ];
-const tag = "flex items-center text-lg leading-[150%]";
-// 48px of padding from 390px up, down to 24px at 320px for the titles.
-const guideCard =
-  "px-[clamp(1.5rem,100vw_-_21.375rem,3rem)] py-10 lg:px-22 lg:py-12 xl:w-1/2";
 ---
 
 <Layout
@@ -127,121 +114,102 @@ const guideCard =
       href: `https://visitmadeira.com/${locale}`,
       label: m.madeira_explore({}, t),
     }}
-    illustration={MadeiraIllustration}
     subtitle={m.madeira_subtitle({}, t)}
     title={m.madeira_title({}, t)}
   >
-    <span
-      class="flex w-fit items-center gap-2 rounded-full border border-mountain-mist-200 px-2.5 py-2 text-sm leading-2.5 text-mountain-mist-500"
-      slot="pill"
+    <p
+      class="rise -mt-2 flex items-center gap-2 text-sm text-subtle tabular-nums"
+      slot="meta"
     >
-      <span class="size-3 rounded-full bg-orange-500"></span>
+      <Globe2 aria-hidden="true" className="size-4" strokeWidth={1.75} />
       32°N · 17°W · {madeiraOffset()}
-    </span>
+    </p>
     {m.madeira_hero_text({}, t)}
   </Hero>
 
-  <div class="sm:pt-10">
-    <SlideCarousel
-      client:visible
-      label={m.carousel_label({ name: m.madeira_title({}, t) }, t)}
-      nextLabel={m.carousel_next({}, t)}
-      previousLabel={m.carousel_previous({}, t)}
-      slides={slides}
-    />
-  </div>
+  <SlideCarousel
+    client:visible
+    label={m.carousel_label({ name: m.madeira_title({}, t) }, t)}
+    nextLabel={m.carousel_next({}, t)}
+    previousLabel={m.carousel_previous({}, t)}
+    slides={slides}
+  />
 
-  <Container class="mt-28 mb-24" size="tight">
-    <div class="flex flex-col gap-8">
-      <h2 class={heading.h3}>{m.madeira_guide_title({}, t)}</h2>
-      <p>{m.madeira_guide_text({}, t)}</p>
+  <Container class="my-24 gap-14 sm:my-32">
+    <div class="flex max-w-3xl flex-col gap-6">
+      <h2 class="text-h1">{m.madeira_guide_title({}, t)}</h2>
+      <p class="text-lead text-subtle">{m.madeira_guide_text({}, t)}</p>
     </div>
-    {/* Side by side from xl: narrower, the titles take four lines. */}
-    <div class="my-16 flex flex-col gap-7 sm:my-20 xl:flex-row xl:gap-9">
+    <div class="flex flex-col gap-14 lg:flex-row lg:gap-20">
       <BrownCard
-        class={guideCard}
+        class="lg:w-1/2"
         icon={Zap}
         title={m.madeira_wallet_title({}, t)}
         variant="guide"
       >
-        <ul class="list-inside list-disc space-y-2 text-lg">
-          <li>{m.madeira_wallet_1({}, t)}</li>
-          <li>{m.madeira_wallet_2({}, t)}</li>
-          <li>{m.madeira_wallet_3({}, t)}</li>
-        </ul>
+        <SentenceList
+          sentences={[
+            m.madeira_wallet_1({}, t),
+            m.madeira_wallet_2({}, t),
+            m.madeira_wallet_3({}, t),
+          ]}
+        />
       </BrownCard>
       <BrownCard
-        class={guideCard}
+        class="lg:w-1/2"
         icon={MapPinned}
         title={m.madeira_travel_title({}, t)}
         variant="guide"
       >
-        <ul class="list-inside list-disc space-y-2 text-lg">
-          <li>{m.madeira_travel_1({}, t)}</li>
-          <li>{m.madeira_travel_2({}, t)}</li>
-          <li>{m.madeira_travel_3({}, t)}</li>
-        </ul>
+        <SentenceList
+          sentences={[
+            m.madeira_travel_1({}, t),
+            m.madeira_travel_2({}, t),
+            m.madeira_travel_3({}, t),
+          ]}
+        />
       </BrownCard>
     </div>
   </Container>
 
-  <section class="mb-28 bg-bridal-50">
-    <Container class="gap-12 pt-18 pb-20" size="tight">
-      <p class={tag}>{m.madeira_flights_tag({}, t)}</p>
-      <div class="mb-4 flex flex-col gap-12 lg:mb-7 lg:flex-row">
-        <div class="flex flex-2/5 flex-col justify-between gap-8">
-          <h2 class={heading.h4}>{m.madeira_flights_title({}, t)}</h2>
-        </div>
-        <ul class="grid flex-3/5 grid-cols-1 sm:grid-cols-2 sm:gap-x-8">
-          {
-            flights.map((flight) => (
-              <li class="flex gap-4 border-b border-mountain-mist-200 px-2 pt-6 pb-4">
-                <span class="font-semibold">{flight.city[locale]}</span>
-                <span class="text-mountain-mist-600">{flight.duration}</span>
-              </li>
-            ))
-          }
-        </ul>
-      </div>
-    </Container>
-  </section>
+  <Container class="my-24 gap-10 sm:my-32 lg:flex-row lg:gap-20">
+    <h2 class="text-h2 lg:w-2/5">{m.madeira_flights_title({}, t)}</h2>
+    <ul class="grid grid-cols-1 gap-x-12 gap-y-1 sm:grid-cols-2 lg:w-3/5">
+      {
+        flights.map((flight) => (
+          <li class="flex items-baseline justify-between gap-4 py-2.5">
+            <span class="font-medium">{flight.city[locale]}</span>
+            <span class="text-subtle tabular-nums">{flight.duration}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </Container>
 
   <EventRow events={recurringEvents} title={m.madeira_events_title({}, t)}>
-    <p class="mx-4 sm:mx-0">{m.madeira_events_text({}, t)}</p>
+    <p class="text-lead text-subtle">{m.madeira_events_text({}, t)}</p>
   </EventRow>
 
-  <Container class="my-28" size="tight">
-    <div class="mb-18 flex flex-col items-center gap-8">
-      <h2 class={heading.h3}>{m.madeira_community_title({}, t)}</h2>
-      <p>{m.madeira_community_text({}, t)}</p>
+  <Container class="my-24 gap-14 sm:my-32">
+    <div class="flex max-w-3xl flex-col gap-6">
+      <h2 class="text-h1">{m.madeira_community_title({}, t)}</h2>
+      <p class="text-lead text-subtle">{m.madeira_community_text({}, t)}</p>
     </div>
-    {/* Side by side from xl. From sm, the illustration sits in the card's
-        corner beside the text; narrower, the text would run under it, so it
-        gets a row of its own under the link. */}
-    <div class="flex w-full flex-col gap-5 xl:flex-row xl:gap-8">
+    <div class="flex w-full flex-col gap-14 lg:flex-row lg:gap-20">
       {
         community.map((card) => (
           <a
-            class="group relative flex w-full flex-1 flex-col gap-6 overflow-clip bg-bridal-50 p-7 sm:block"
+            class="group flex flex-col items-start gap-4 lg:w-1/2"
             href={card.href}
             rel="noopener noreferrer"
             target="_blank"
           >
-            <div
-              class="contents sm:flex sm:h-full sm:w-2/3 sm:flex-col sm:justify-between sm:space-y-6"
-            >
-              <h3 class:list={[heading.h6, "z-10"]}>{card.title}</h3>
-              <p class="text-lg">{card.text}</p>
-              <span class="flex w-fit items-center gap-4">
-                <span class="underline-offset-6 group-hover:underline">
-                  {card.button}
-                </span>
-                <span class="rounded-full bg-primary-400 p-1 text-black">
-                  <ArrowRight aria-hidden="true" size={22} strokeWidth={1.2} />
-                </span>
-              </span>
-            </div>
-            <card.illustration aria-hidden="true" class={card.illustrationClass} />
+            <h3 class="text-h3">{card.title}</h3>
+            <p class="text-lg text-pretty text-subtle">{card.text}</p>
+            <span class="mt-1 flex items-center gap-1.5 font-medium">
+              <span class="link-brand">{card.button}</span>
+              <ArrowUpRight aria-hidden="true" className="size-4" strokeWidth={2} />
+            </span>
           </a>
         ))
       }

@@ -7,19 +7,21 @@ import type { Social } from "@/data/socials";
 interface Props {
   social: Social;
   username: string;
-  /** Outlined on yellow, filled white on top of a photo. */
-  variant?: "outlined" | "filled";
+  /** Quiet on the page, or frosted white on top of a photo. */
+  variant?: "page" | "photo";
 }
 
-const { social, username, variant = "outlined" } = Astro.props;
+const { social, username, variant = "page" } = Astro.props;
 const network = socialNetworks[social];
 const Icon = network.icon;
 ---
 
 <a
   class={cn(
-    "relative inline-flex size-10 shrink-0 items-center justify-center rounded-full border fill-dark p-[9px] transition duration-75 hover:bg-dark hover:fill-white active:scale-95",
-    variant === "outlined" ? "border-dark" : "border-transparent bg-white"
+    "relative inline-flex size-10 shrink-0 items-center justify-center rounded-full fill-current p-[11px] transition-colors active:scale-[0.98]",
+    variant === "page"
+      ? "text-subtle hover:bg-surface-2 hover:text-fg"
+      : "bg-black/35 text-white backdrop-blur-md backdrop-saturate-150 hover:bg-black/55"
   )}
   href={network.baseUrl + username}
   rel="noopener noreferrer"

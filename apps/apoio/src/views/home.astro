@@ -1,33 +1,28 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
 import { buttonVariants } from "@freemadeira/ui/components/button";
-import {
-  ArrowRight,
-  BookOpen,
-  Check,
-  Clock,
-  MessageCircleQuestion,
-  Printer,
-} from "lucide-react";
 
 import Madeira from "@/assets/illustrations/madeira.svg";
 import Contact from "@/components/contact.astro";
-import { tierSoft, tierVars } from "@/components/tiers";
+import Icon from "@/components/icon.astro";
 import { CHAPTERS, TIERS } from "@/data";
 import { start } from "@/data/home";
 import { guidePath, routes } from "@/i18n/routes";
 import Layout from "@/layouts/base-layout.astro";
-import { heading } from "@/lib/typography";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
 const t = { locale };
-const linkClass = "underline underline-offset-4 hover:text-dark";
+const linkClass = "link-brand text-fg";
+// The headline opens with the count ("170+"): it gets the highlight.
+const headline = m.home_headline({}, t);
+const { count, rest } =
+  /^(?<count>\d\S*)\s(?<rest>.*)$/su.exec(headline)?.groups ?? {};
 
 interface Resource {
   href: string;
   hreflang?: string;
-  Icon: typeof BookOpen;
+  icon: "book-open" | "message-circle-question" | "printer";
   label: string;
 }
 
@@ -37,96 +32,117 @@ const resources: Resource[] =
   locale === "pt"
     ? [
         {
-          Icon: MessageCircleQuestion,
           href: guidePath("perguntas-frequentes"),
+          icon: "message-circle-question",
           label: m.home_faq({}, t),
         },
-        { Icon: Printer, href: routes.flyer.pt, label: m.home_flyer({}, t) },
+        { href: routes.flyer.pt, icon: "printer", label: m.home_flyer({}, t) },
         {
-          Icon: BookOpen,
           href: guidePath("glossario"),
+          icon: "book-open",
           label: m.home_glossary({}, t),
         },
       ]
     : [
         {
-          Icon: BookOpen,
           href: routes.home.pt,
           hreflang: "pt",
+          icon: "book-open",
           label: `${m.nav_guide({}, t)} (PT)`,
         },
-        { Icon: Printer, href: routes.flyer.en, label: m.home_flyer({}, t) },
+        { href: routes.flyer.en, icon: "printer", label: m.home_flyer({}, t) },
       ];
 ---
 
 <Layout paths={routes.home}>
-  <section
-    class="mx-auto grid w-full max-w-5xl items-center gap-10 px-4 pt-12 pb-10 sm:px-8 sm:pt-20 md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_22rem]"
-  >
-    <div>
-      <h1 class:list={[heading.h3, "max-w-[18ch] font-medium tracking-[-0.01em]"]}>
-        {m.home_headline({}, t)}
-      </h1>
-      <p class="mt-6 max-w-xl text-xl text-pretty text-mountain-mist-600">
-        {m.home_sub({}, t)}
-      </p>
-      <p class="mt-8">
-        <a class={buttonVariants({ size: "lg", variant: "fm" })} href="#comecar">
-          {m.home_start_button({}, t)}
-          <ArrowRight aria-hidden="true" className="size-5" strokeWidth={1.75} />
-        </a>
-      </p>
+  <section class="relative isolate">
+    {/* Reaches up behind the header, so the glow has no edge. */}
+    <div class="brilho brilho-top" aria-hidden="true" style="top: -7rem"><i></i><i></i><i></i><i></i></div>
+    <div
+      class="mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pt-16 pb-20 sm:px-8 sm:pt-24 sm:pb-24 md:grid-cols-[minmax(0,1fr)_18rem] lg:grid-cols-[minmax(0,1fr)_22rem]"
+    >
+      <div>
+        <h1 class="rise text-display max-w-[14ch]">
+          {
+            count ? (
+              <>
+                <span class="highlight">{count}</span> {rest}
+              </>
+            ) : (
+              headline
+            )
+          }
+        </h1>
+        <p class="rise text-lead mt-8 max-w-xl text-pretty text-subtle" style="--i:1">
+          {m.home_sub({}, t)}
+        </p>
+        <p class="rise mt-10" style="--i:2">
+          <a class={buttonVariants({ size: "lg", variant: "fm" })} href="#comecar">
+            {m.home_start_button({}, t)}
+            <Icon name="arrow-down" />
+          </a>
+        </p>
+      </div>
+      <Madeira
+        aria-hidden="true"
+        class="apoio-art rise hidden h-auto w-full text-fg [--art-paper:var(--page)] md:block"
+        style="--i:2"
+      />
     </div>
-    <Madeira aria-hidden="true" class="hidden h-auto w-full md:block" />
   </section>
 
   {
     locale === "pt" ? (
       <section
         aria-labelledby="apoio-guide"
-        class="mx-auto w-full max-w-5xl px-4 pt-10 sm:px-8"
+        class="mx-auto w-full max-w-6xl px-5 sm:px-8"
       >
-        <h2 class={heading.h5} id="apoio-guide">
+        <h2 class="text-h2" id="apoio-guide">
           {m.home_guide_title({}, t)}
         </h2>
-        <div class="mt-6 grid gap-4 md:grid-cols-3">
+        <div class="mt-8 grid gap-4 md:grid-cols-3 md:gap-6">
           {TIERS.map((tier, index) => (
             <div
               class:list={[
-                tierVars[tier.id],
-                tierSoft,
-                "flex flex-col rounded-3xl p-6 sm:p-7",
+                "flex flex-col self-start rounded-card md:p-8",
+                // Only the counter's part, the one to start with, is a box.
+                tier.id === "balcao" ? "bg-sun-soft p-6" : "py-4",
               ]}
             >
               <span
                 aria-hidden="true"
-                class="grid size-10 place-items-center rounded-full bg-(--tier) text-lg font-semibold text-(--tier-ink) tabular-nums"
+                class:list={[
+                  "grid size-10 place-items-center rounded-full text-lg font-semibold tabular-nums",
+                  tier.id === "balcao" ? "bg-sun text-ink" : "bg-surface-2",
+                ]}
               >
                 {index + 1}
               </span>
-              <h3 class="mt-5 text-xl leading-snug font-semibold text-pretty">
-                {tier.label}
-              </h3>
-              <p class="mt-2 text-[0.95rem] leading-relaxed text-pretty text-mountain-mist-600">
+              <h3 class="text-h3 mt-5 text-pretty">{tier.label}</h3>
+              <p class="mt-2 text-[15px] leading-relaxed text-pretty text-subtle">
                 {tier.note}
               </p>
-              <ul class="-mx-3 mt-5 border-t border-black/8 pt-3">
+              <ul class="mt-6 flex flex-col gap-1">
                 {CHAPTERS.filter((chapter) => chapter.tier === tier.id).map(
                   (chapter) => (
                     <li>
                       <a
-                        class="group flex items-baseline gap-3 rounded-xl px-3 py-2.5 leading-snug transition-colors duration-150 hover:bg-white/70"
+                        class="group -mx-2 flex items-start gap-3 rounded-input px-2 py-2 leading-snug transition-colors hover:text-subtle"
                         href={guidePath(chapter.slug)}
                       >
-                        <span class="w-5 shrink-0 text-sm font-semibold text-(--tier-text) tabular-nums">
+                        <span
+                          aria-hidden="true"
+                          class:list={[
+                            "grid size-7 shrink-0 place-items-center rounded-full text-[13px] font-semibold tabular-nums transition-colors group-hover:bg-sun group-hover:text-ink",
+                            tier.id === "balcao" ? "bg-page" : "bg-surface-2",
+                          ]}
+                        >
                           {chapter.num}
                         </span>
-                        <span class="grow text-pretty">{chapter.title}</span>
-                        <ArrowRight
-                          aria-hidden="true"
-                          className="size-4 shrink-0 translate-y-0.5 text-mountain-mist-500 opacity-0 transition-[opacity,translate] duration-150 ease-out group-hover:opacity-100 motion-safe:-translate-x-1 motion-safe:group-hover:translate-x-0"
-                          strokeWidth={2}
-                        />
+                        <span class="pt-0.5 font-medium text-pretty">
+                          <span class="sr-only">{chapter.num}. </span>
+                          {chapter.title}
+                        </span>
                       </a>
                     </li>
                   )
@@ -137,32 +153,28 @@ const resources: Resource[] =
         </div>
       </section>
     ) : (
-      <section class="mx-auto w-full max-w-5xl px-4 pt-6 sm:px-8">
-        <p class="max-w-xl text-lg">{m.home_guide_in_portuguese({}, t)}</p>
+      <section class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <p class="text-lead max-w-xl">{m.home_guide_in_portuguese({}, t)}</p>
       </section>
     )
   }
 
-  <div class="mx-auto mt-4 w-full max-w-5xl px-4 sm:px-8">
-    <ul class="grid gap-3 sm:grid-cols-3">
+  <div class="mx-auto mt-10 w-full max-w-6xl px-5 sm:px-8">
+    <ul class="grid gap-2 sm:grid-cols-3 sm:gap-6">
       {
-        resources.map(({ href, hreflang, Icon, label }) => (
+        resources.map(({ href, hreflang, icon, label }) => (
           <li>
             <a
-              class="group flex h-full items-center gap-3 rounded-2xl border border-transparent bg-white p-3 pr-4 font-medium shadow-border transition-shadow duration-150 hover:shadow-border-hover"
+              class="group flex h-full items-center gap-4 py-2 font-medium transition-colors hover:text-subtle"
               href={href}
               hreflang={hreflang}
               lang={hreflang}
             >
-              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-bridal-50">
-                <Icon aria-hidden="true" className="size-5" strokeWidth={1.75} />
+              <span class="grid size-11 shrink-0 place-items-center rounded-full bg-surface-2 text-fg transition-colors group-hover:bg-sun group-hover:text-ink">
+                <Icon name={icon} />
               </span>
               <span class="grow leading-snug">{label}</span>
-              <ArrowRight
-                aria-hidden="true"
-                className="size-4 shrink-0 text-mountain-mist-500 transition-[translate] duration-150 ease-out motion-safe:group-hover:translate-x-0.5"
-                strokeWidth={2}
-              />
+              <Icon class="size-4" name="arrow-right" />
             </a>
           </li>
         ))
@@ -172,27 +184,30 @@ const resources: Resource[] =
 
   <section
     aria-labelledby="comecar-title"
-    class="mx-auto w-full max-w-5xl px-4 pt-24 sm:px-8"
+    class="mx-auto w-full max-w-6xl scroll-mt-8 px-5 pt-32 sm:px-8"
     id="comecar"
   >
-    <h2 class={heading.h4} id="comecar-title">{start.title[locale]}</h2>
-    <p class="mt-3 text-lg text-mountain-mist-600">{start.lead[locale]}</p>
+    <h2 class="text-h1 max-w-[16ch]" id="comecar-title">{start.title[locale]}</h2>
+    <p class="text-lead mt-5 max-w-xl text-pretty text-subtle">
+      {start.lead[locale]}
+    </p>
 
-    <ol class="mt-8 grid gap-4 md:grid-cols-3">
+    <ol class="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
       {
         start.steps.map((step, index) => (
-          <li class="flex flex-col rounded-3xl bg-bridal-50 p-6">
+          <li class="flex flex-col">
             <span
               aria-hidden="true"
-              class="grid size-9 place-items-center rounded-full bg-primary-400 font-semibold text-dark tabular-nums"
+              class:list={[
+                "grid size-9 place-items-center rounded-full font-semibold tabular-nums",
+                index === 0 ? "bg-sun text-ink" : "bg-surface-2",
+              ]}
             >
               {index + 1}
             </span>
-            <p class="mt-4 text-lg leading-snug font-semibold">
-              {step.title[locale]}
-            </p>
+            <p class="text-h3 mt-5 text-pretty">{step.title[locale]}</p>
             {step.text && (
-              <p class="mt-1 text-pretty text-mountain-mist-600">
+              <p class="mt-2 leading-relaxed text-pretty text-subtle">
                 {step.text[locale]}
               </p>
             )}
@@ -217,8 +232,8 @@ const resources: Resource[] =
             )}
             {step.extra === "duration" && (
               <p class="mt-auto pt-5">
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-medium">
-                  <Clock aria-hidden="true" className="size-4" strokeWidth={2} />
+                <span class="inline-flex h-9 items-center gap-2 rounded-full bg-surface-2 px-4 text-sm font-medium">
+                  <Icon class="size-4" name="clock" />
                   {start.duration[locale]}
                 </span>
               </p>
@@ -228,32 +243,27 @@ const resources: Resource[] =
       }
     </ol>
 
-    <div class="mt-12 grid gap-x-12 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-      <ul class="space-y-4">
+    <div class="mt-20 grid gap-x-16 gap-y-12 text-[1.0625rem] leading-relaxed lg:grid-cols-2">
+      <ul class="flex flex-col gap-3">
         {
           start.points.map((point) => (
             <li class="flex gap-3">
-              <span
-                aria-hidden="true"
-                class="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-primary-400 text-dark"
-              >
-                <Check className="size-3.5" strokeWidth={3} />
-              </span>
+              <Icon class="mt-1 size-[18px]" name="check" />
               <span class="text-pretty">{point[locale]}</span>
             </li>
           ))
         }
       </ul>
-      <dl class="grid content-start gap-3 sm:grid-cols-2">
+      <dl class="grid content-start gap-x-10 gap-y-8 sm:grid-cols-2">
         {
           start.facts.map((fact) => (
-            <div class="flex flex-col rounded-2xl border border-transparent bg-white p-5 shadow-border">
-              <dt class="text-sm text-mountain-mist-600">{fact.label[locale]}</dt>
-              <dd class="mt-1 text-2xl leading-tight font-semibold">
+            <div class="flex flex-col">
+              <dt class="text-[15px] text-subtle">{fact.label[locale]}</dt>
+              <dd class="mt-1 text-2xl leading-tight font-medium tracking-[-0.02em] text-pretty">
                 {fact.value[locale]}
               </dd>
               {fact.detail && (
-                <dd class="mt-2 text-sm leading-relaxed text-pretty text-mountain-mist-600">
+                <dd class="mt-2 text-[15px] leading-relaxed text-pretty text-subtle">
                   {fact.detail[locale]}
                 </dd>
               )}
@@ -265,7 +275,7 @@ const resources: Resource[] =
 
     {
       locale === "pt" && (
-        <p class="mt-10 max-w-2xl text-pretty text-mountain-mist-600">
+        <p class="mt-12 max-w-2xl text-pretty text-subtle">
           {start.more.lead.pt}
           <a class={linkClass} href={guidePath("escolher-a-solucao")}>
             {start.more.chooser.pt}
@@ -280,7 +290,7 @@ const resources: Resource[] =
     }
   </section>
 
-  <div class="mx-auto w-full max-w-5xl px-4 sm:px-8">
+  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
     <Contact atlantis />
   </div>
 </Layout>

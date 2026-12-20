@@ -9,8 +9,6 @@ import { cn } from "cn";
 import { ArrowRight, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
-import { heading } from "@/lib/typography";
-
 interface Props {
   bio: string;
   closeLabel: string;
@@ -26,22 +24,18 @@ interface Props {
 export default function PersonBio(props: Props) {
   return (
     <Dialog>
-      <DialogTrigger className="group flex w-fit cursor-pointer items-center gap-4 pt-2.5 text-left">
-        <span className="underline-offset-6 group-hover:underline">
-          {props.triggerLabel}
-        </span>
-        <span className="bg-primary-400 rounded-full p-1 text-black">
-          <ArrowRight aria-hidden="true" size={22} strokeWidth={1.2} />
-        </span>
+      <DialogTrigger className="group mt-1 flex w-fit cursor-pointer items-center gap-1.5 text-left font-medium">
+        <span className="link-brand">{props.triggerLabel}</span>
+        <ArrowRight aria-hidden="true" className="size-4" strokeWidth={2} />
       </DialogTrigger>
       {/* A sheet along the bottom on phones, a centred panel from sm up. */}
       <DialogContent
-        className="no-scrollbar bg-bridal-50 text-dark top-auto bottom-0 block max-h-[80vh] max-w-full translate-y-0 overflow-auto rounded-none px-4 pt-0 pb-16 text-left text-base ring-0 sm:top-1/2 sm:bottom-auto sm:max-w-[min(64rem,calc(100%-4rem))] sm:-translate-y-1/2 sm:py-8 sm:pl-8"
+        className="no-scrollbar bg-page text-fg ring-line rounded-t-card sm:rounded-card top-auto bottom-0 block max-h-[80vh] max-w-full translate-y-0 overflow-auto rounded-none px-5 pt-0 pb-16 text-left text-base shadow-none ring-1 sm:top-1/2 sm:bottom-auto sm:max-w-[min(64rem,calc(100%-4rem))] sm:-translate-y-1/2 sm:py-8 sm:pl-8"
         showCloseButton={false}
       >
-        <div className="bg-bridal-50 sticky top-0 z-20 pt-4 pb-3 text-right sm:absolute sm:top-4 sm:right-4 sm:bg-transparent sm:py-1">
-          <DialogClose className="hover:bg-mountain-mist-50 inline-flex cursor-pointer items-center justify-center rounded-full p-2">
-            <XIcon aria-hidden="true" className="size-8" strokeWidth={1.5} />
+        <div className="bg-page sticky top-0 z-20 pt-4 pb-3 text-right sm:absolute sm:top-4 sm:right-4 sm:bg-transparent sm:py-1">
+          <DialogClose className="hover:bg-surface-2 inline-flex size-11 cursor-pointer items-center justify-center rounded-full transition-colors">
+            <XIcon aria-hidden="true" className="size-6" strokeWidth={1.75} />
             <span className="sr-only">{props.closeLabel}</span>
           </DialogClose>
         </div>
@@ -49,7 +43,7 @@ export default function PersonBio(props: Props) {
           {props.picture && (
             <img
               alt=""
-              className="aspect-square w-full min-w-0 object-cover sm:w-1/3"
+              className="rounded-card aspect-square w-full min-w-0 object-cover sm:w-1/3"
               sizes="(max-width: 640px) 100vw, 33vw"
               src={props.picture.src}
               srcSet={props.picture.srcset}
@@ -62,14 +56,15 @@ export default function PersonBio(props: Props) {
                 so on a short screen only the bio scrolls. */}
             <DialogTitle
               className={cn(
-                heading.h4,
-                "bg-bridal-50 sticky top-12 z-10 w-full sm:absolute sm:w-auto sm:pb-10"
+                "text-h2 bg-page sticky top-14 z-10 w-full sm:absolute sm:w-auto sm:pb-10"
               )}
             >
               {props.name}
             </DialogTitle>
             <div className="sm:mt-27 sm:max-h-[min(24rem,80vh_-_10.75rem)] sm:overflow-auto sm:pr-8">
-              <p className="py-8 text-lg sm:pt-0 sm:pb-10">{props.bio}</p>
+              <p className="text-subtle py-8 text-lg text-pretty sm:pt-0 sm:pb-10">
+                {props.bio}
+              </p>
               {props.socials}
             </div>
           </div>

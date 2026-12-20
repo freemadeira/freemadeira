@@ -21,11 +21,11 @@ const locale = toLocale(Astro.currentLocale);
 ---
 
 <!doctype html>
-<html lang={htmlLang[locale]} class="bg-white antialiased">
+<html lang={htmlLang[locale]} class="antialiased">
   <head>
     <PageHead {...Astro.props} />
   </head>
-  <body class="min-h-dvh">
+  <body class="min-h-dvh bg-page text-fg">
     <slot />
   </body>
 </html>

@@ -1,21 +1,34 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
 
+import Logo from "@/assets/logo-horizontal.svg";
 import { contact, freeMadeira, organisation } from "@/data/organisation";
+import { routes } from "@/i18n/routes";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
 const t = { locale };
-const link = "underline underline-offset-4 hover:text-dark";
+const link = "link-brand text-fg";
 ---
 
-<footer class="mt-20 bg-bridal-50 print:hidden">
+<footer class="mt-32 print:hidden">
   <div
-    class="mx-auto flex w-full max-w-5xl flex-col gap-8 px-4 py-12 text-sm text-mountain-mist-600 sm:px-8"
+    class="mx-auto grid w-full max-w-6xl gap-10 px-5 pt-12 pb-10 sm:px-8 md:grid-cols-[14rem_1fr] md:gap-16"
   >
-    <div class="flex max-w-3xl flex-col gap-2 text-pretty">
+    <div class="flex flex-col items-start gap-3">
+      <a aria-label="FREE Madeira" class="rounded-md text-fg" href={freeMadeira.home[locale]}>
+        <Logo aria-hidden="true" class="h-10 w-auto" />
+      </a>
+      <a
+        class="text-[15px] font-semibold tracking-[-0.01em] transition-colors hover:text-subtle"
+        href={routes.home[locale]}
+      >
+        {m.site_title({}, t)}
+      </a>
+    </div>
+    <div class="flex max-w-3xl flex-col gap-3 text-[15px] leading-relaxed text-pretty text-subtle">
       <p>
-        <strong class="text-dark">{m.footer_guide({}, t)}</strong> — {
+        <strong class="font-semibold text-fg">{m.footer_guide({}, t)}</strong> — {
           m.footer_published({}, t)
         }
       </p>
@@ -31,17 +44,17 @@ const link = "underline underline-offset-4 hover:text-dark";
       <p>{m.footer_inspired({}, t)}</p>
       <p>{m.footer_disclaimer({}, t)}</p>
     </div>
-    <div
-      class="flex flex-col gap-2 border-t border-mountain-mist-200 pt-6 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
-    >
-      <p class="text-pretty">
-        {organisation.registeredName} · NIPC {organisation.nipc} ·{" "}
-        {organisation.address} ·{" "}
-        <a class={link} href={`mailto:${contact.email}`}>{contact.email}</a>
-      </p>
-      <a class:list={[link, "shrink-0 font-medium text-dark"]} href={freeMadeira.home[locale]}>
-        freemadeira.org
-      </a>
-    </div>
+  </div>
+  <div
+    class="mx-auto flex w-full max-w-6xl flex-col gap-3 px-5 pt-4 pb-12 text-sm text-subtle sm:px-8 md:flex-row md:items-baseline md:justify-between md:gap-8"
+  >
+    <p class="text-pretty">
+      {organisation.registeredName} · NIPC {organisation.nipc} ·{" "}
+      {organisation.address} ·{" "}
+      <a class={link} href={`mailto:${contact.email}`}>{contact.email}</a>
+    </p>
+    <a class:list={[link, "shrink-0 font-medium"]} href={freeMadeira.home[locale]}>
+      freemadeira.org
+    </a>
   </div>
 </footer>

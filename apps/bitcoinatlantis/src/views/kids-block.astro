@@ -39,8 +39,7 @@ const islandTips = [
     m.kids_block_tip_pools({}, { locale }),
   ],
 ];
-const linkClass =
-  "[&_a]:text-yellow-500 [&_a]:hover:text-yellow [&_a]:active:text-yellow";
+const linkClass = "prose-links";
 ---
 
 <Layout
@@ -58,48 +57,43 @@ const linkClass =
       alt={m.kids_block_title({}, { locale })}
       widths={[768, 1536, 2281]}
       sizes="100vw"
-      class="my-14"
+      class="mx-auto my-10 w-[calc(100%-2rem)] max-w-[76rem] rounded-card sm:w-[calc(100%-3rem)] lg:w-[calc(100%-4rem)]"
     />
-    {/* No lg:px-12: Tailwind 3 let Container's lg:px-8 win, so the 2024 site padded 2rem. */}
-    <Container class="mx-auto max-w-2xl lg:max-w-4xl">
+    <div class="pb-24">
       <div>
-        <Container class:list={["max-w-4xl text-basalt", linkClass]}>
-          <div class="mt-20 flex flex-col gap-6 text-lg">
+        <Container class:list={["max-w-3xl text-lg leading-8", linkClass]}>
+          <div class="mt-16 flex flex-col gap-6 text-lead">
             <p>{m.kids_block_intro_1({}, { locale })}</p>
             <p>{m.kids_block_intro_2({}, { locale })}</p>
           </div>
 
-          <div class="my-12 border-b sm:my-16"></div>
+          <div class="my-12 sm:my-16"></div>
 
-          <h2
-            class="mb-10 text-center text-2xl font-bold tracking-tight text-basalt"
-          >
+          <h2 class="mb-6 text-h2">
             {m.kids_block_important_info({}, { locale })}
           </h2>
 
-          <h3 class="text-xl font-bold">
+          <h3 class="text-h3">
             {m.kids_block_accreditation_title({}, { locale })}
           </h3>
-          <ul class="mt-4 mb-10 list-inside list-disc space-y-2">
+          <ul class="mt-4 mb-10 list-outside list-disc pl-5 marker:text-subtle space-y-2">
             <li set:html={m.kids_block_accreditation_1({}, { locale })} />
             <li>{m.kids_block_accreditation_2({}, { locale })}</li>
           </ul>
 
-          <div class="my-12 border-b sm:my-16"></div>
+          <div class="my-12 sm:my-16"></div>
 
-          <h2
-            class="mb-10 text-center text-2xl font-bold tracking-tight text-basalt"
-          >
+          <h2 class="mb-6 text-h2">
             {m.kids_block_whats_up_title({}, { locale })}
           </h2>
           <p class="mb-10">{m.kids_block_whats_up_text({}, { locale })}</p>
 
-          <h4 class="font-bold">{m.kids_block_infants_title({}, { locale })}</h4>
+          <h4 class="text-h3">{m.kids_block_infants_title({}, { locale })}</h4>
           <ul class="mt-2 mb-10 space-y-2">
             <li>{m.kids_block_infants_text({}, { locale })}</li>
           </ul>
 
-          <h4 class="font-bold">{m.kids_block_teens_title({}, { locale })}</h4>
+          <h4 class="text-h3">{m.kids_block_teens_title({}, { locale })}</h4>
           <p class="mt-2">{m.kids_block_teens_text({}, { locale })}</p>
           <ul class="mt-4 mb-10 space-y-2">
             <li>{m.kids_block_teens_drawing({}, { locale })}</li>
@@ -109,16 +103,14 @@ const linkClass =
             <li>{m.kids_block_teens_other({}, { locale })}</li>
           </ul>
 
-          <h4 class="font-bold">{m.kids_block_booth_title({}, { locale })}</h4>
+          <h4 class="text-h3">{m.kids_block_booth_title({}, { locale })}</h4>
           <p class="mt-2">{m.kids_block_booth_1({}, { locale })}</p>
           <p class="mt-2">{m.kids_block_booth_2({}, { locale })}</p>
           <p class="mt-6" set:html={m.kids_block_booth_3({}, { locale })} />
           <p class="mt-6">{m.kids_block_booth_4({}, { locale })}</p>
 
-          <h2
-            class="mt-16 mb-10 text-center text-2xl font-bold tracking-tight text-basalt"
-          >
-            🌴 BITCOIN ATLANTIS 🌴
+          <h2 class="mt-16 mb-6 text-h2">
+            🌴 Bitcoin Atlantis 🌴
           </h2>
           <p class="mt-2">{m.kids_block_activities({}, { locale })}</p>
           <ul class="mt-4 mb-10 space-y-2">
@@ -131,13 +123,11 @@ const linkClass =
             }
           </ul>
 
-          <h2
-            class="mt-16 mb-10 text-center text-2xl font-bold tracking-tight text-basalt"
-          >
+          <h2 class="mt-16 mb-6 text-h2">
             {m.kids_block_tips_title({}, { locale })}
           </h2>
           <p class="mt-2">{m.kids_block_tips_text({}, { locale })}</p>
-          <ul class="mt-4 mb-10 list-inside list-disc space-y-2">
+          <ul class="mt-4 mb-10 list-outside list-disc pl-5 marker:text-subtle space-y-2">
             <li>
               <a href={islandTips[0]?.[0]} target="_blank" rel="noreferrer">
                 {islandTips[0]?.[1]}
@@ -167,16 +157,14 @@ const linkClass =
           />
         </Section>
 
-        <Container class:list={["max-w-4xl text-basalt", linkClass]}>
-          <p
-            class="mb-10 text-center text-2xl font-bold tracking-tight text-basalt"
-          >
+        <Container class:list={["max-w-3xl text-lg leading-8", linkClass]}>
+          <p class="mb-6 text-h2">
             {m.island_welcome({}, { locale })}
           </p>
           <p set:html={m.island_tips({}, { locale })} />
           <p class="mt-10" set:html={m.island_contact({}, { locale })} />
         </Container>
       </div>
-    </Container>
+    </div>
   </BackgroundEffect>
 </Layout>

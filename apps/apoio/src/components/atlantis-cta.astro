@@ -3,29 +3,38 @@ import { buttonVariants } from "@freemadeira/ui/components/button";
 import { toLocale } from "@freemadeira/i18n";
 
 import { contact, freeMadeira } from "@/data/organisation";
-import { heading } from "@/lib/typography";
 import { m } from "@/paraglide/messages.js";
+
+import Icon from "./icon.astro";
 
 const locale = toLocale(Astro.currentLocale);
 const t = { locale };
 const subject = encodeURIComponent(m.atlantis_email_subject({}, t));
 ---
 
+{/* A sun surface: black type in both modes, so the tokens it reads are set
+    to ink here. */}
 <section
   aria-labelledby="apoio-atlantis"
-  class="mt-20 rounded-3xl bg-bridal-700 p-6 text-white sm:p-10 print:hidden"
+  class="mt-32 rounded-card bg-sun px-6 py-10 text-ink [--fg:var(--color-ink)] [--subtle:oklch(34%_0.04_70)] sm:px-12 sm:py-14 print:hidden"
 >
-  <h2 class={heading.h5} id="apoio-atlantis">{m.atlantis_title({}, t)}</h2>
-  <p class="my-4 max-w-xl">{m.atlantis_text({}, t)}</p>
-  <div class="flex flex-wrap gap-3">
+  <h2 class="text-h2 max-w-[20ch]" id="apoio-atlantis">{m.atlantis_title({}, t)}</h2>
+  <p class="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-subtle">
+    {m.atlantis_text({}, t)}
+  </p>
+  <div class="mt-8 flex flex-wrap gap-3">
     <a
-      class={buttonVariants({ variant: "fm" })}
+      class={buttonVariants({
+        className: "bg-ink text-white hover:bg-[oklch(26%_0.012_50)]",
+        variant: "fm",
+      })}
       href={`mailto:${contact.email}?subject=${subject}`}
     >
       {m.atlantis_button({}, t)}
+      <Icon name="arrow-right" />
     </a>
     <a
-      class={buttonVariants({ variant: "fm-outline-light" })}
+      class={buttonVariants({ variant: "fm-outline" })}
       href={freeMadeira.partnerships[locale]}
     >
       {m.atlantis_partnerships({}, t)}

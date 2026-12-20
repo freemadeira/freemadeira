@@ -26,7 +26,13 @@ export function GalleryGrid({ photos }: GalleryGridProps) {
         photos={photos}
         targetRowHeight={150}
         defaultContainerWidth={800}
-        componentsProps={{ image: { decoding: "async", loading: "lazy" } }}
+        componentsProps={{
+          image: {
+            className: "rounded-card",
+            decoding: "async",
+            loading: "lazy",
+          },
+        }}
         onClick={({ index: current }) => setIndex(current)}
       />
       <Lightbox
