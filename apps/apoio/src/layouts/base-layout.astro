@@ -8,6 +8,7 @@ import {
   toLocale,
 } from "@freemadeira/i18n";
 import type { LocalizedPaths } from "@freemadeira/i18n";
+import { ogPath } from "@freemadeira/og/path";
 import { themeScript } from "@freemadeira/ui/lib/theme";
 
 import SiteFooter from "@/components/site-footer.astro";
@@ -40,6 +41,7 @@ const siteName = `${m.site_title({}, t)} – FREE Madeira`;
 const fullTitle = title ? `${title} · ${siteName}` : siteName;
 const summary = description ?? m.site_description({}, t);
 const canonical = new URL(paths[locale], site);
+const image = new URL(ogPath(paths[locale]), site);
 const translations = locales.filter((alternate) =>
   alternates ? alternates[alternate] !== undefined : true
 );
@@ -53,7 +55,9 @@ const translated = (alternate: (typeof locales)[number]) =>
     {!light && <script is:inline set:html={themeScript} />}
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{fullTitle}</title>
     <meta name="description" content={summary} />
     <link rel="canonical" href={canonical} />
@@ -82,7 +86,11 @@ const translated = (alternate: (typeof locales)[number]) =>
     <meta property="og:description" content={summary} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={htmlLang[locale].replace("-", "_")} />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title ?? m.home_headline({}, t)} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@FREEMadeiraOrg" />
     <slot name="head" />
   </head>

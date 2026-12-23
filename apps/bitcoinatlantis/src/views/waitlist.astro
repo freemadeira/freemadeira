@@ -34,16 +34,13 @@ const stats = [
 
 <Layout
   description={m.waitlist_description({}, t)}
-  og={{
-    description: m.waitlist_description({}, t),
-    image: `/images/waitlist-og-${locale}.png`,
-  }}
+  ogImage={`/images/waitlist-og-${locale}.png`}
   route="waitlist"
   title={m.waitlist_meta_title({}, t)}
 >
   <div class="relative isolate flex min-h-dvh flex-col overflow-hidden">
     {/* Brilho behind the head of the page, fading out before the form. */}
-    <div aria-hidden="true" class="brilho brilho-top h-[70vh]">
+    <div aria-hidden="true" class="brilho brilho-top h-[70vh] [--glow-edge:#000]">
       <i></i><i></i><i></i><i></i>
     </div>
 
@@ -118,9 +115,9 @@ const stats = [
             </h2>
             <a
               href={routes.recap[locale]}
-              class="text-sm font-medium link-brand"
+              class="text-sm font-medium"
             >
-              {m.nav_watch_recap({}, t)}
+              <span class="link-brand">{m.nav_watch_recap({}, t)}</span>
               <span aria-hidden="true" class="ml-1">&rarr;</span>
             </a>
           </div>

@@ -16,11 +16,13 @@ import { routes } from "@/i18n/routes";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Página não encontrada · Page not found – FREE Madeira</title>
   </head>
   <body class="relative isolate flex min-h-dvh flex-col antialiased">
-    <div class="brilho brilho-top" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="brilho brilho-top [--glow-edge:#000]" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <main class="mx-auto flex w-full max-w-6xl grow flex-col gap-20 px-5 py-6 sm:px-8 sm:py-8">
       <a class="self-start rounded-md text-fg" href={routes.home.pt}>
         <Logo aria-label="FREE Madeira" class="h-10 w-auto" />

@@ -12,6 +12,7 @@ packages/ui             shadcn/ui on Base UI, Tailwind v4 tokens, shared by ever
 packages/i18n           locales and the localized-path types every site uses
 packages/db             Drizzle schema, migrations and libSQL client for the read model
 packages/blog           the blog's paths, queries and RSS feed, for every site
+packages/og             draws each page's social image at build time
 packages/tsconfig       shared tsconfig bases
 services/indexer        Node service on the VPS: team relay → libSQL → Vercel revalidation
 infra                   sqld for local development; production notes
@@ -59,6 +60,7 @@ There are no git hooks: run `pnpm fix` before committing, and CI runs `pnpm chec
 - **Button variants.** The button keeps a variant per site, prefixed with it: `fm`, `fm-outline`, `fm-outline-light`, `atlantis`, `atlantis-outline`; both families now look the same. To style a link as a button, put `buttonVariants({ variant })` on the `<a>`.
 - **Astro islands.** Ship no JavaScript by default. React components render to HTML; add `client:*` only where a component needs to be interactive, and prefer `client:visible` or `client:idle`. An island gets Astro-rendered markup (an SVG, a list of links) through a slot.
 - **Images** live in `src/assets/` and go through `astro:assets`, optimised at build time. Give `<Image>` both `width` and `widths`, or the fallback `src` is the full-size original. An island gets its image from `getImage()` as `src` and `srcset` props. Illustrations and logos are `.svg` files imported as components. `public/` is only for files that need a fixed URL.
+- **Social images, sitemap and icons.** Every page has its own social image, its title beside a photo or a drawing, drawn at build time by `@freemadeira/og` and served at `/og/<page path>.jpg` (`src/pages/og/[...path].jpg.ts`; `ogPath()` gives a page's address). freemadeira.org and bitcoinatlantis.com list the titles and photos in `src/data/og.ts`; a blog post with a cover uses the cover. `sitemap.xml` is built from the routes map, and `robots.txt` points to it. Each `<head>` links `favicon.ico`, `icon.svg` and `apple-touch-icon.png`, in `public/`.
 - **Copy.** UI strings and page copy are Paraglide messages, keyed by page and section (`about_donations_title`). Lists and structured content (events, people, FAQs) are typed modules in `src/data/`, with translated fields as `Record<Locale, string>`. Names, bios and similar stay in the language they were written in.
 
 ### i18n

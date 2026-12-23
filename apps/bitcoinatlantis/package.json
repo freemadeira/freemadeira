@@ -12,6 +12,7 @@
     "@astrojs/react": "catalog:",
     "@astrojs/vercel": "catalog:",
     "@freemadeira/i18n": "workspace:*",
+    "@freemadeira/og": "workspace:*",
     "@freemadeira/ui": "workspace:*",
     "@inlang/paraglide-js": "catalog:",
     "@tailwindcss/vite": "catalog:",
@@ -22,6 +23,7 @@
     "react": "catalog:",
     "react-dom": "catalog:",
     "react-photo-album": "^3.6.2",
+    "sharp": "catalog:",
     "tailwindcss": "catalog:",
     "yet-another-react-lightbox": "^3.32.2"
   },

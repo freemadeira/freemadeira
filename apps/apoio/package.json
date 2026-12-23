@@ -12,6 +12,7 @@
     "@astrojs/react": "catalog:",
     "@astrojs/vercel": "catalog:",
     "@freemadeira/i18n": "workspace:*",
+    "@freemadeira/og": "workspace:*",
     "@freemadeira/ui": "workspace:*",
     "@inlang/paraglide-js": "catalog:",
     "@tailwindcss/vite": "catalog:",
@@ -19,6 +20,7 @@
     "cn": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "sharp": "catalog:",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {

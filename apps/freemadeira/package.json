@@ -15,6 +15,7 @@
     "@freemadeira/blog": "workspace:*",
     "@freemadeira/db": "workspace:*",
     "@freemadeira/i18n": "workspace:*",
+    "@freemadeira/og": "workspace:*",
     "@freemadeira/ui": "workspace:*",
     "@inlang/paraglide-js": "catalog:",
     "@tailwindcss/vite": "catalog:",
@@ -24,6 +25,7 @@
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "sharp": "catalog:",
     "tailwindcss": "catalog:"
   },
   "devDependencies": {

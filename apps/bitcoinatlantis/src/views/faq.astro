@@ -38,9 +38,10 @@ const topics = faqs.map(({ questions, topic }) => ({
       <h1 class="rise text-h1">{m.faq_title({}, { locale })}</h1>
       <SectionPills topics={topics.map(({ topic }) => topic)} />
       <FaqTopics client:visible topics={topics} />
-      <p class="mt-24 mb-24 max-w-2xl text-lead text-subtle sm:mt-32">
-        {m.faq_contact({}, { locale })}
-      </p>
+      <p
+        class="prose-links mt-24 mb-24 max-w-2xl text-lead text-subtle sm:mt-32 [&_a]:text-fg"
+        set:html={m.faq_contact({}, { locale })}
+      />
     </Container>
   </BackgroundEffect>
 </Layout>

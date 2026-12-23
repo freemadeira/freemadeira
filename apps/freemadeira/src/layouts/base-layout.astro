@@ -9,10 +9,12 @@ import {
 } from "@freemadeira/i18n";
 import type { PostImage } from "@freemadeira/db";
 import type { LocalizedPaths } from "@freemadeira/i18n";
+import { ogPath } from "@freemadeira/og/path";
 import { themeScript } from "@freemadeira/ui/lib/theme";
 
 import SiteFooter from "@/components/site-footer.astro";
 import SiteHeader from "@/components/site-header.astro";
+import { routes } from "@/i18n/routes";
 
 interface Props {
   /** A blog post: shared as an article, with its cover. */
@@ -49,6 +51,20 @@ const locale = toLocale(Astro.currentLocale);
 const site = Astro.site ?? Astro.url;
 const fullTitle = title ? `${title} – FREE Madeira` : "FREE Madeira";
 const canonical = new URL(paths[locale], site);
+// A post is shared with its cover, and every other page with an image of its
+// own (src/pages/og). A post without a cover takes the blog's.
+const ownImage = Object.values(routes).some(
+  (route) => route[locale] === paths[locale]
+);
+const imagePath = ownImage
+  ? paths[locale]
+  : routes[article ? "blog" : "home"][locale];
+const image = article?.cover ?? {
+  alt: title ?? fullTitle,
+  height: 630,
+  url: new URL(ogPath(imagePath), site).href,
+  width: 1200,
+};
 const translations = locales.filter((alternate) =>
   alternates ? alternates[alternate] !== undefined : true
 );
@@ -63,7 +79,9 @@ const translated = (alternate: (typeof locales)[number]) =>
     <script is:inline set:html={themeScript} />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -93,10 +111,11 @@ const translated = (alternate: (typeof locales)[number]) =>
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={htmlLang[locale].replace("-", "_")} />
-    <meta
-      name="twitter:card"
-      content={article?.cover ? "summary_large_image" : "summary"}
-    />
+    <meta property="og:image" content={image.url} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:site" content="@FREEMadeiraOrg" />
     {
       article && (
@@ -109,19 +128,6 @@ const translated = (alternate: (typeof locales)[number]) =>
             property="article:modified_time"
             content={article.updatedAt.toISOString()}
           />
-        </>
-      )
-    }
-    {
-      article?.cover && (
-        <>
-          <meta property="og:image" content={article.cover.url} />
-          <meta property="og:image:width" content={String(article.cover.width)} />
-          <meta
-            property="og:image:height"
-            content={String(article.cover.height)}
-          />
-          <meta property="og:image:alt" content={article.cover.alt} />
         </>
       )
     }
