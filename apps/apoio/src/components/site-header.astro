@@ -58,7 +58,7 @@ const pill =
   class="relative z-40 bg-page/85 backdrop-blur-md md:sticky md:top-0 print:hidden"
 >
   <div
-    class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-5 pt-5 pb-3 sm:px-8 md:flex-nowrap md:gap-x-6 md:py-6"
+    class="mx-auto flex w-full max-w-6xl flex-wrap items-center gap-x-3 gap-y-2 px-5 pt-5 pb-3 sm:px-8 md:flex-nowrap md:py-6 lg:gap-x-6"
   >
     <div class="flex min-w-0 flex-1 items-center gap-3 md:flex-none">
       <a
@@ -85,7 +85,7 @@ const pill =
             aria-current={ariaCurrent(link.href)}
             class:list={[
               pill,
-              "shrink-0 px-4 text-subtle hover:text-fg aria-[current]:text-fg aria-[current=page]:bg-surface-2",
+              "shrink-0 px-4 text-subtle hover:text-fg md:max-lg:px-2.5 aria-[current]:text-fg aria-[current=page]:bg-surface-2",
             ]}
             href={link.href}
           >
@@ -96,7 +96,7 @@ const pill =
     </nav>
     <div class="-mr-2 flex shrink-0 items-center md:mr-0 md:gap-1">
       <a
-        class:list={[pill, "px-3 text-subtle hover:text-fg md:px-4"]}
+        class:list={[pill, "px-3 text-subtle hover:text-fg lg:px-4"]}
         href={paths[otherLocale]}
         hreflang={otherLocale}
         lang={htmlLang[otherLocale]}

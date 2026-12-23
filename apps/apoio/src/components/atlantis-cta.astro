@@ -25,7 +25,8 @@ const subject = encodeURIComponent(m.atlantis_email_subject({}, t));
   <div class="mt-8 flex flex-wrap gap-3">
     <a
       class={buttonVariants({
-        className: "bg-ink text-white hover:bg-[oklch(26%_0.012_50)]",
+        className:
+          "h-auto min-h-[46px] max-w-full shrink py-2 text-center whitespace-normal max-sm:px-4 max-sm:text-[15px] bg-ink text-white hover:bg-[oklch(26%_0.012_50)]",
         variant: "fm",
       })}
       href={`mailto:${contact.email}?subject=${subject}`}
@@ -34,7 +35,11 @@ const subject = encodeURIComponent(m.atlantis_email_subject({}, t));
       <Icon name="arrow-right" />
     </a>
     <a
-      class={buttonVariants({ variant: "fm-outline" })}
+      class={buttonVariants({
+        className:
+          "h-auto min-h-[46px] max-w-full shrink py-2 text-center whitespace-normal max-sm:px-4 max-sm:text-[15px]",
+        variant: "fm-outline",
+      })}
       href={freeMadeira.partnerships[locale]}
     >
       {m.atlantis_partnerships({}, t)}

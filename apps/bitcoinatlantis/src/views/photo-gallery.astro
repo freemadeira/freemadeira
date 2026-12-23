@@ -23,8 +23,10 @@ const resolve = (section: GallerySection) => {
     typeof section.topic === "string" ? section.topic : section.topic[locale];
   return {
     id: slugify(topic),
-    photos: section.photos.map(({ asset, height, width }) => ({
+    photos: section.photos.map(({ asset, height, width }, index) => ({
+      alt: topic,
       height,
+      label: `${topic}, ${index + 1}/${section.photos.length}`,
       src: photoUrl(asset),
       width,
     })),

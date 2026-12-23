@@ -7,7 +7,10 @@ import { Lightbox } from "yet-another-react-lightbox";
 import Counter from "yet-another-react-lightbox/plugins/counter";
 
 export interface GridPhoto {
+  alt: string;
   height: number;
+  /** Names the button that opens the photo. */
+  label: string;
   src: string;
   width: number;
 }

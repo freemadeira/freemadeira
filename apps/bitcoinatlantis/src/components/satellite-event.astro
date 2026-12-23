@@ -34,7 +34,7 @@ const rowClass = "flex flex-col gap-x-3 sm:flex-row";
 const placeRowClass = "flex flex-col items-start gap-x-3 sm:flex-row";
 const labelClass = "shrink-0 font-normal text-subtle sm:w-36";
 const mapLinkClass =
-  "ml-0 inline-flex items-center gap-1 text-sm font-medium link-brand sm:ml-3";
+  "ml-2 inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap link-brand";
 ---
 
 {/* A link to the event lands on its name, not on the padding above it. */}
@@ -128,7 +128,7 @@ const mapLinkClass =
                 <strong class={labelClass}>
                   {m.event_location({}, { locale })}
                 </strong>
-                <div class="flex items-start gap-x-1 sm:items-center sm:gap-x-0">
+                <div>
                   {text(event.location.name)}
                   {
                     event.location.link && (
@@ -151,7 +151,7 @@ const mapLinkClass =
                     <strong class={labelClass}>
                       {m.event_route({}, { locale })}
                     </strong>
-                    <div class="flex items-start gap-x-1 sm:items-center sm:gap-x-0">
+                    <div>
                       {text(event.route.name)}
                       {event.route.link && (
                         <a

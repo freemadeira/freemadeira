@@ -5,7 +5,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@freemadeira/ui/components/dialog";
-import { cn } from "cn";
 import { ArrowRight, XIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
@@ -24,9 +23,17 @@ interface Props {
 export default function PersonBio(props: Props) {
   return (
     <Dialog>
-      <DialogTrigger className="group mt-1 flex w-fit cursor-pointer items-center gap-1.5 text-left font-medium">
+      <DialogTrigger className="mt-1 w-fit cursor-pointer text-left font-medium">
         <span className="link-brand">{props.triggerLabel}</span>
-        <ArrowRight aria-hidden="true" className="size-4" strokeWidth={2} />
+        {/* In the text, so it follows the last word when the label wraps. */}
+        <span className="whitespace-nowrap">
+          {"\u00A0"}
+          <ArrowRight
+            aria-hidden="true"
+            className="ml-0.5 inline size-4 align-[-0.15em]"
+            strokeWidth={2}
+          />
+        </span>
       </DialogTrigger>
       {/* A sheet along the bottom on phones, a centred panel from sm up. */}
       <DialogContent
@@ -54,14 +61,11 @@ export default function PersonBio(props: Props) {
                 from sm up, the bio and links scroll beneath it, in a box that
                 leaves the dialog (80vh) room for its padding and the title,
                 so on a short screen only the bio scrolls. */}
-            <DialogTitle
-              className={cn(
-                "text-h2 bg-page sticky top-14 z-10 w-full sm:absolute sm:w-auto sm:pb-10"
-              )}
-            >
-              {props.name}
+            <DialogTitle className="bg-page sticky top-14 z-10 w-full sm:absolute sm:w-auto sm:pb-10">
+              {/* On its own element: the title's text-base would win. */}
+              <span className="text-h2 block">{props.name}</span>
             </DialogTitle>
-            <div className="sm:mt-27 sm:max-h-[min(24rem,80vh_-_10.75rem)] sm:overflow-auto sm:pr-8">
+            <div className="sm:mt-27 sm:max-h-[min(24rem,80vh_-_10.75rem)] sm:[scrollbar-width:thin] sm:overflow-auto sm:pr-8">
               <p className="text-subtle py-8 text-lg text-pretty sm:pt-0 sm:pb-10">
                 {props.bio}
               </p>

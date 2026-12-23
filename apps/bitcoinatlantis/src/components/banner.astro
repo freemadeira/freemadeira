@@ -7,7 +7,8 @@ import { m } from "@/paraglide/messages.js";
 const locale = toLocale(Astro.currentLocale);
 ---
 
-<div
+<section
+  aria-label={m.banner_returns({}, { locale })}
   class="flex w-full shrink-0 items-center justify-center gap-x-6 bg-sun px-6 py-2 text-ink sm:px-3.5"
 >
   <p class="text-center text-sm leading-6">
@@ -27,4 +28,4 @@ const locale = toLocale(Astro.currentLocale);
       >
     </a>
   </p>
-</div>
+</section>

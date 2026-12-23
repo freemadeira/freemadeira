@@ -43,28 +43,28 @@ const locale = toLocale(Astro.currentLocale);
       <TimelineTime class="ml-[100px]" time="9AM" />
       <TimelineTime class="ml-[350px]" time="5PM" />
     </div>
-    <ol class="flex w-[600px] ml-[125px]">
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-32 -mt-[156px]" />
       </div>
       <a href={routes.holecoiner[locale]}>
-        <li class="-mt-[350px] -ml-3 hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[350px] -ml-3 hover:bg-surface-2 p-2 rounded-input transition-colors">
           <Image src={holecoinerLogo} alt="Holecoiner" class="w-32" />
           <p class="mb-1 mt-3 text-2xl font-semibold">Holecoiner</p>
           <p class="font-semibold">{m.timechain_golf_challenge({}, { locale })}</p>
           <p>Santo da Serra Golf Club</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-20 -mt-[123px] ml-[213px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#cypherpunk-bbq`}>
-        <li class="-mt-[208px] -ml-3 hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[208px] -ml-3 hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">Cypherpunk BBQ</p>
           <p>Cowork Funchal</p>
-        </li>
+        </div>
       </a>
-    </ol>
+    </div>
   </div>
 
   <div class="flex flex-col pr-3">
@@ -77,18 +77,18 @@ const locale = toLocale(Astro.currentLocale);
     <div class="h-14 w-full bg-surface-2 flex items-center">
       <TimelineTime class="ml-[450px]" time="4PM" />
     </div>
-    <ol class="flex w-[250px] ml-[475px]">
+    <div class="flex w-[250px] ml-[475px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-20 -mt-[100px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#raspiblitz-meetup`}>
-        <li class="-mt-[208px] -ml-3 hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[208px] -ml-3 hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">RaspiBlitz</p>
           <p class="font-semibold">{m.timechain_meetup_party({}, { locale })}</p>
           <p>Three House</p>
-        </li>
+        </div>
       </a>
-    </ol>
+    </div>
   </div>
 
   <div class="flex flex-col pr-3">
@@ -107,50 +107,50 @@ const locale = toLocale(Astro.currentLocale);
       <TimelineTime class="ml-[10px]" time="6:30PM" />
       <TimelineTime class="ml-[25px] mr-[15px]" time="9:30PM" />
     </div>
-    <ol class="flex w-[600px] ml-[125px]">
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[185px] -mt-[198px] -ml-[23px]" />
       </div>
       <a href={routes.bemVindoAoBitcoin[locale]}>
-        <li class="-mt-[330px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors -ml-[31px]">
+        <div class="-mt-[330px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors -ml-[31px]">
           <p class="mb-1 text-2xl font-semibold">Bem-vindo ao Bitcoin</p>
           <p class="font-semibold">{m.timechain_bem_vindo({}, { locale })}</p>
           <p>
             Centro Cultural e de <br /> Investigação do Funchal
           </p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-48 -mt-[220px] ml-[30px]" />
       </div>
       <a href={routes.riseOfAtlantis[locale]}>
-        <li class="-mt-[410px] -ml-[10px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[410px] -ml-[10px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors">
           <Image src={riseOfAtlantisLogo} alt="Rise of Atlantis" class="w-32" />
           <p class="mb-1 mt-3 text-2xl font-semibold">Rise of Atlantis</p>
           <p class="font-semibold">{m.timechain_pitch_competition({}, { locale })}</p>
           <p>Centro Cultural e de Investigação do Funchal</p>
-        </li>
+        </div>
       </a>
-    </ol>
-    <ol class="flex w-[600px] ml-[125px]">
+    </div>
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-14 -mt-7 ml-[115px]" />
       </div>
       <div class="flex w-[241px] flex-col">
         <a href={`${routes.satelliteEvents[locale]}#mi-primer-bitcoin-unconference`} class="z-10">
-          <li class="mt-[27px] -ml-[12px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+          <div class="mt-[27px] -ml-[12px] hover:bg-surface-2 p-2 rounded-input transition-colors">
             <p class="mb-1 text-2xl font-semibold leading-7">
               Mi Primer Bitcoin <br /> Unconference
             </p>
             <p class="font-semibold">{m.timechain_independent_education({}, { locale })}</p>
             <p>Porto Mare Hotel</p>
-          </li>
+          </div>
         </a>
         <div class="flex-start block">
           <div class="border-l-2 border-fg/25 h-8" />
         </div>
         <a href={`${routes.satelliteEvents[locale]}#the-planb-exam`} class="z-10">
-          <li class="-ml-[12px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+          <div class="-ml-[12px] hover:bg-surface-2 p-2 rounded-input transition-colors">
             <p class="mb-1 text-2xl font-semibold leading-7">The PlanB Exam</p>
             <p class="font-semibold">{m.timechain_test_knowledge({}, { locale })}</p>
             <p>
@@ -158,20 +158,20 @@ const locale = toLocale(Astro.currentLocale);
               <br />
               Investigação do Funchal
             </p>
-          </li>
+          </div>
         </a>
       </div>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[180px] -mt-7 -ml-[315px] z-0" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#women-of-bitcoin`} class="-ml-[520px]">
-        <li class="text-right mt-[152px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="text-right mt-[152px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">Women of Bitcoin</p>
           <p class="font-semibold">{m.timechain_brunch({}, { locale })}</p>
           <p>Nini Design Center</p>
-        </li>
+        </div>
       </a>
-    </ol>
+    </div>
   </div>
 
   <div class="flex flex-col pr-10">
@@ -187,54 +187,54 @@ const locale = toLocale(Astro.currentLocale);
       <TimelineTime class="ml-[320px]" time="7PM" />
       <TimelineTime class="ml-[10px]" time="8PM" />
     </div>
-    <ol class="flex w-[600px] ml-[125px]">
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[60px] -mt-[100px] -ml-[305px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#no-bs-self-defence`} class="-ml-[315px]">
-        <li class="-mt-[197px] w-[275px] whitespace-nowrap p-2 hover:bg-surface-2 rounded-input transition-colors">
+        <div class="-mt-[197px] w-[275px] whitespace-nowrap p-2 hover:bg-surface-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold leading-7">No BS Self-Defence</p>
           <p class="font-semibold">{m.timechain_self_defence({}, { locale })}</p>
           <p>{m.timechain_santa_catarina({}, { locale })}</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[200px] -mt-[225px] ml-[10px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#hal-finney-seaside-run`}>
-        <li class="-mt-[333px] -ml-[10px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[333px] -ml-[10px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">Hal Finney Seaside Run</p>
           <p class="font-semibold">{m.timechain_social_run({}, { locale })}</p>
           <p>Lido Beach Complex, Funchal</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-24 -mt-28 -ml-[145px]" />
       </div>
-      <li class="-mt-[192px] -ml-[153px] whitespace-nowrap p-2 rounded-input transition-colors">
+      <div class="-mt-[192px] -ml-[153px] whitespace-nowrap p-2 rounded-input transition-colors">
         <p class="text-2xl font-semibold">{m.timechain_conference_day_1({}, { locale })}</p>
         <p>{m.timechain_maritimo_stadium({}, { locale })}</p>
-      </li>
-    </ol>
-    <ol class="flex w-[600px] ml-[125px]">
+      </div>
+    </div>
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[165px] -mt-[10px] -ml-[380px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#bitcoin-bar-cafe`} class="-ml-[390px] z-0">
-        <li class="mt-[155px] w-[247px] hover:bg-surface-2 p-2 rounded-input transition-colors z-20">
+        <div class="mt-[155px] w-[247px] hover:bg-surface-2 p-2 rounded-input transition-colors z-20">
           <p class="mb-1 text-2xl font-semibold">Bitcoin Bar Café</p>
           <p class="font-semibold">{m.timechain_opening_party({}, { locale })}</p>
           <p>Barreirinha Bar Café</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[50px] -mt-[10px] -ml-[65px]" />
       </div>
-      <li class="mt-[42px] -ml-[66px]">
+      <div class="mt-[42px] -ml-[66px]">
         <p class="text-2xl font-semibold">{m.timechain_tourism_reception({}, { locale })}</p>
         <Image src={debifiLogo} alt="Debifi" class="w-20" />
-      </li>
-    </ol>
+      </div>
+    </div>
   </div>
 
   <div class="flex flex-col pr-10">
@@ -248,38 +248,38 @@ const locale = toLocale(Astro.currentLocale);
       <TimelineTime class="ml-[100px]" time="9AM" />
       <TimelineTime class="ml-[440px]" time="6PM" />
     </div>
-    <ol class="flex w-[600px] ml-[125px]">
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[167px] -mt-[207px] -ml-[280px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#special-meetup-party`}>
-        <li class="-mt-[350px] w-[362px] whitespace-nowrap -ml-[289px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[350px] w-[362px] whitespace-nowrap -ml-[289px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <Image src={amberAppLogo} alt="Amber" class="w-36" />
           <p class="mb-1 text-2xl font-semibold">Special Meetup Party</p>
           <p class="font-semibold">{m.timechain_meetup_turns_party({}, { locale })}</p>
           <p>Nini Design Center</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-24 -mt-28 -ml-[83px]" />
       </div>
-      <li class="-mt-[192px] whitespace-nowrap -ml-[92px] p-2 rounded-input transition-colors">
+      <div class="-mt-[192px] whitespace-nowrap -ml-[92px] p-2 rounded-input transition-colors">
         <p class="text-2xl font-semibold">{m.timechain_conference_day_2({}, { locale })}</p>
         <p>{m.timechain_maritimo_stadium({}, { locale })}</p>
-      </li>
-    </ol>
-    <ol class="flex w-[600px] ml-[125px]">
+      </div>
+    </div>
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[100px] -mt-[10px] -ml-[215px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#no-more-inflation-film-screening`}>
-        <li class="mt-[90px] -ml-[225px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="mt-[90px] -ml-[225px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="text-2xl font-semibold">{m.timechain_no_more_inflation({}, { locale })}</p>
           <p class="font-semibold">{m.timechain_film_preview({}, { locale })}</p>
           <p>NOS Cinemas Forum Madeira</p>
-        </li>
+        </div>
       </a>
-    </ol>
+    </div>
   </div>
   <div class="flex flex-col pr-10">
     <div class="inline-flex items-center rounded-full px-3 py-1.5 text-sm font-medium text-fg z-10 bg-surface-2 whitespace-nowrap -ml-2 mt-2">{m.timechain_mar_3({}, { locale })}</div>
@@ -292,26 +292,26 @@ const locale = toLocale(Astro.currentLocale);
       <TimelineTime class="ml-[100px]" time="9AM" />
       <TimelineTime class="ml-[500px]" time="7PM" />
     </div>
-    <ol class="flex w-[600px] ml-[125px]">
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-44 -mt-48 -ml-[256px]" />
       </div>
       <a href={routes.atlasMusicFestival[locale]}>
-        <li class="-mt-[389px] w-[264px] whitespace-nowrap -ml-[264px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[389px] w-[264px] whitespace-nowrap -ml-[264px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <Image src={atlasLogo} alt="Atlas" class="w-32" />
           <p class="mb-1 mt-3 text-2xl font-semibold">Atlas</p>
           <p class="font-semibold">{m.timechain_music_festival({}, { locale })}</p>
           <p>Quinta Magnólia</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-24 -mt-28 ml-[2px]" />
       </div>
-      <li class="-mt-[192px] whitespace-nowrap -ml-[10px] p-2 rounded-input transition-colors">
+      <div class="-mt-[192px] whitespace-nowrap -ml-[10px] p-2 rounded-input transition-colors">
         <p class="text-2xl font-semibold">{m.timechain_conference_day_3({}, { locale })}</p>
         <p>{m.timechain_maritimo_stadium({}, { locale })}</p>
-      </li>
-    </ol>
+      </div>
+    </div>
   </div>
 
   <div class="flex flex-col pr-10">
@@ -328,50 +328,50 @@ const locale = toLocale(Astro.currentLocale);
       <TimelineTime class="ml-[20px]" time="4PM" />
       <TimelineTime class="ml-[20px]" time="5PM" />
     </div>
-    <ol class="flex w-[600px] ml-[125px]">
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-40 -mt-[200px] -ml-[198px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#mega-pleb-dinner`}>
-        <li class="-mt-[385px] w-[221px] whitespace-nowrap -ml-[206px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[385px] w-[221px] whitespace-nowrap -ml-[206px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <Image src={megaPlebDinnerLogo} alt="Mega Pleb Dinner" class="w-32" />
           <p class="mb-1 mt-3 text-2xl font-semibold">Mega Pleb Dinner</p>
           <p class="font-semibold">{m.timechain_madeiran_dinner({}, { locale })}</p>
           <p>{m.timechain_o_lagar({}, { locale })}</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-20 -mt-[120px] ml-[65px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#atlantis-football-cup`}>
-        <li class="-mt-[201px] -ml-[10px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[201px] -ml-[10px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">Atlantis Football Cup</p>
           <p class="font-semibold">{m.timechain_football_skills({}, { locale })}</p>
-        </li>
+        </div>
       </a>
-    </ol>
-    <ol class="flex w-[600px] ml-[125px]">
+    </div>
+    <div class="flex w-[600px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[170px] -mt-7" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#bitcoinwalk-madeira`}>
-        <li class="mt-[142px] w-[317px] -ml-[12px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="mt-[142px] w-[317px] -ml-[12px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">BitcoinWalk Madeira</p>
           <p class="font-semibold">{m.timechain_walking_meetup({}, { locale })}</p>
           <p>{m.timechain_meeting_point_stadium({}, { locale })}</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-12 -mt-7 -ml-[228px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#hal-finney-mountain-run`}>
-        <li class="mt-[20px] -ml-[236px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="mt-[20px] -ml-[236px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">Hal Finney Mountain Run</p>
           <p class="font-semibold">{m.timechain_run_to_top({}, { locale })}</p>
           <p>{m.timechain_meeting_point_venue({}, { locale })}</p>
-        </li>
+        </div>
       </a>
-    </ol>
+    </div>
   </div>
 
   <div class="flex flex-col pr-10">
@@ -382,40 +382,40 @@ const locale = toLocale(Astro.currentLocale);
   </div>
   <div class="mt-16 -ml-32">
     <div class="h-14 w-full flex bg-surface-2 items-center" />
-    <ol class="flex w-[80px] ml-[125px]">
+    <div class="flex w-[80px] ml-[125px]">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-52 -mt-[240px] -ml-[395px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#bitcoin-filmfest-mini`} class="-ml-[403px]">
-        <li class="-mt-[348px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[348px] whitespace-nowrap hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">Bitcoin FilmFest Mini</p>
           <p class="font-semibold">{m.timechain_bitcoin_cinema({}, { locale })}</p>
           <p>Centro Cultural e de Investigação do Funchal</p>
-        </li>
+        </div>
       </a>
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-24 -mt-[120px] -ml-[273px]" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#bitcoinwalk-madeira`}>
-        <li class="-mt-[228px] whitespace-nowrap -ml-[283px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="-mt-[228px] whitespace-nowrap -ml-[283px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">BitcoinWalk Madeira</p>
           <p class="font-semibold">{m.timechain_walking_meetup({}, { locale })}</p>
           <p>{m.timechain_meeting_point_stadium({}, { locale })}</p>
-        </li>
+        </div>
       </a>
-    </ol>
-    <ol class="flex w-[80px] -ml-[120px] whitespace-nowrap">
+    </div>
+    <div class="flex w-[80px] -ml-[120px] whitespace-nowrap">
       <div class="flex-start block">
         <div class="border-l-2 border-fg/25 h-[100px] -mt-7" />
       </div>
       <a href={`${routes.satelliteEvents[locale]}#catamaran-trip`}>
-        <li class="mt-[72px] -ml-[12px] hover:bg-surface-2 p-2 rounded-input transition-colors">
+        <div class="mt-[72px] -ml-[12px] hover:bg-surface-2 p-2 rounded-input transition-colors">
           <p class="mb-1 text-2xl font-semibold">{m.timechain_catamaran_trip({}, { locale })}</p>
           <p class="font-semibold">{m.timechain_maritime_journey({}, { locale })}</p>
           <p>{m.timechain_meeting_point_marina({}, { locale })}</p>
-        </li>
+        </div>
       </a>
-    </ol>
+    </div>
   </div>
 </div>
 

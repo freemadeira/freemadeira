@@ -55,9 +55,10 @@ const copies = [0, 1, 2, 3];
       </div>
     ) : (
       <Container size="tighter">
-        <ul class="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4 sm:gap-x-10">
+        {/* Centred like the title above, the last row too. */}
+        <ul class="flex flex-wrap justify-center gap-y-4">
           {partners.map((partner) => (
-            <li>
+            <li class="w-1/2 sm:w-1/4">
               <a
                 aria-label={visit(partner.name)}
                 class="group flex h-25 w-full items-center justify-center px-4 sm:h-31"

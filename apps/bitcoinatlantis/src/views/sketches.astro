@@ -10,11 +10,14 @@ import Layout from "@/layouts/base-layout.astro";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
+const title = m.sketches_title({}, { locale });
 const photos = await Promise.all(
-  sketches.map(async (sketch) => {
+  sketches.map(async (sketch, index) => {
     const image = await getImage({ format: "webp", src: sketch, width: 1600 });
     return {
+      alt: title,
       height: Math.round((sketch.height * 1600) / sketch.width),
+      label: `${title}, ${index + 1}/${sketches.length}`,
       src: image.src,
       width: 1600,
     };
@@ -29,7 +32,7 @@ const photos = await Promise.all(
 >
   <BackgroundEffect>
     <PageHero
-      title={m.sketches_title({}, { locale })}
+      title={title}
       subtitle={m.sketches_subtitle({}, { locale })}
     />
     <div class="mx-auto max-w-7xl px-4 pb-24 sm:px-6 lg:px-8">

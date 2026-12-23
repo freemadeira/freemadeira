@@ -94,7 +94,8 @@ export function SiteHeader({
       className={cn(
         "ease-brand flex min-h-0 flex-col transition-[background-color,color] duration-[280ms]",
         clear ? "on-media text-white" : "text-fg",
-        !clear && (scrolled || open) && "bg-page/85 backdrop-blur-xl"
+        open && "bg-page",
+        scrolled && !open && "bg-page/85 backdrop-blur-xl"
       )}
     >
       <Collapsible
@@ -103,7 +104,7 @@ export function SiteHeader({
         onOpenChange={setOpen}
         render={<nav aria-label="Main" />}
       >
-        <div className="flex min-h-0 flex-col px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto flex min-h-0 w-full max-w-7xl flex-col px-4 sm:px-6 lg:px-8">
           <div className="relative flex min-h-fit shrink-0 items-center justify-between gap-4 py-2.5 sm:py-3">
             <div className="flex min-w-0 items-center gap-5">
               <a

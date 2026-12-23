@@ -24,9 +24,10 @@ function headline(item: string): [string, string] | null {
 }
 
 // Images and widgets are wider than the text until the table of contents
-// takes the right-hand column, from lg up.
+// takes the right-hand column, from lg up. In a disclosure they keep to its
+// width: it clips what sticks out.
 const wide =
-  "relative left-1/2 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 lg:left-0 lg:w-full lg:translate-x-0";
+  "relative left-1/2 w-[min(56rem,calc(100vw-2.5rem))] -translate-x-1/2 sm:w-[min(56rem,calc(100vw-4rem))] lg:left-0 lg:w-full lg:translate-x-0 in-[details]:left-0 in-[details]:w-full in-[details]:translate-x-0";
 ---
 
 {block.t === "p" && <p class="my-5">{block.x}</p>}
@@ -152,14 +153,18 @@ const wide =
       <table class="w-full min-w-xl border-collapse text-left text-[0.95rem] leading-relaxed">
         <thead>
           <tr>
-            {block.head.map((cell) => (
-              <th
-                class="px-3 pt-2 pb-3 align-bottom text-[15px] font-semibold first:min-w-44 first:pl-0"
-                scope="col"
-              >
-                {cell}
-              </th>
-            ))}
+            {block.head.map((cell) =>
+              cell ? (
+                <th
+                  class="px-3 pt-2 pb-3 align-bottom text-[15px] font-semibold first:min-w-44 first:pl-0"
+                  scope="col"
+                >
+                  {cell}
+                </th>
+              ) : (
+                <td class="first:min-w-44" />
+              )
+            )}
           </tr>
         </thead>
         <tbody>
