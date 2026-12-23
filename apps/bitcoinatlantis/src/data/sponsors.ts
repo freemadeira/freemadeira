@@ -235,6 +235,7 @@ export const sponsorTiers: Record<SponsorTier, Logo[]> = {
   humpback: [
     {
       logo: stoneRidgeLogo,
+      mono: "invert",
       name: "Stone Ridge Holdings Group",
       sizeMultiplier: 0.5,
       url: "https://www.stoneridgeam.com/",
@@ -337,6 +338,7 @@ export const institutionalPartners: Logo[] = [
   },
   {
     logo: maritimoLogo,
+    mono: "invert",
     name: "CS Marítimo",
     sizeMultiplier: 1.3,
     url: "https://www.csmaritimo.org.pt/",
@@ -412,6 +414,7 @@ export const partners: Logo[] = [
   { logo: coinkiteLogo, name: "Coinkite", url: "https://coinkite.com/" },
   {
     logo: seedsignerLogo,
+    mono: "invert",
     name: "SeedSigner",
     sizeMultiplier: 1.1,
     url: "https://seedsigner.com/",
@@ -513,6 +516,7 @@ export const partners: Logo[] = [
   },
   {
     logo: bitcoinWalkLogo,
+    mono: "invert",
     name: "BitcoinWalk",
     sizeMultiplier: 0.7,
     url: "https://bitcoinwalk.org/",
@@ -536,12 +540,14 @@ export const partners: Logo[] = [
   },
   {
     logo: realBedfordLogo,
+    mono: "invert",
     name: "Real Bedford",
     sizeMultiplier: 0.7,
     url: "https://www.realbedford.com/",
   },
   {
     logo: botevPlodivLogo,
+    mono: "invert",
     name: "Botev Plovdiv",
     sizeMultiplier: 0.75,
     url: "https://botevplovdiv.bg/",
@@ -613,6 +619,7 @@ export const partners: Logo[] = [
   },
   {
     logo: madeiraRentLogo,
+    mono: "invert",
     name: "Madeira Rent",
     sizeMultiplier: 1.4,
     url: "https://www.madeirarent.pt/",
@@ -642,6 +649,7 @@ export const partners: Logo[] = [
   },
   {
     logo: coralLogo,
+    mono: "invert",
     name: "Empresa de Cervejas da Madeira",
     sizeMultiplier: 0.8,
     url: "https://www.ecm.pt/",
@@ -686,12 +694,14 @@ export const partners: Logo[] = [
 export const mediaPartners: Logo[] = [
   {
     logo: diarioNoticiasLogo,
+    mono: "invert",
     name: "Diário de Notícias",
     sizeMultiplier: 0.9,
     url: "https://www.dnoticias.pt/",
   },
   {
     logo: bitcoinNewsLogo,
+    mono: "invert",
     name: "Bitcoin News",
     sizeMultiplier: 1.7,
     url: "https://bitcoinnews.com/",

@@ -5,9 +5,12 @@ import { links } from "@/data/organisation";
 import { routes } from "@/i18n/routes";
 import { m } from "@/paraglide/messages.js";
 
-/** A top-level header link: dark text with an underline on hover. */
+/**
+ * A top-level header link: a quiet pill that fills on hover. Over the home
+ * page's film the header sets --surface-2 to frosted white.
+ */
 export const menuItemClass =
-  "cursor-pointer border-b border-b-transparent pb-2 text-dark hover:border-b-dark focus-visible:outline-none focus-visible:border-b-dark active:border-b-dark";
+  "inline-flex h-10 cursor-pointer items-center rounded-full px-3.5 text-[0.9375rem] font-medium transition-colors hover:bg-surface-2 aria-[current=page]:bg-surface-2";
 
 export interface NavLink {
   href: string;

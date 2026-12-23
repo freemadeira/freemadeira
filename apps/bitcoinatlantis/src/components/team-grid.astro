@@ -15,22 +15,22 @@ const { people, showSocials = false } = Astro.props;
 ---
 
 <div
-  class="mx-auto my-10 flex max-w-max flex-wrap place-content-center gap-x-32 gap-y-10 md:gap-x-16 lg:gap-x-32"
+  class="my-10 flex flex-wrap gap-x-12 gap-y-10 lg:gap-x-16"
 >
   {
     people.map((person) => (
-      <div class="flex flex-col items-center justify-center text-center">
+      <div class="flex w-40 flex-col">
         <Image
           src={person.image}
           alt={person.name}
           width={160}
           densities={[1, 2]}
-          class="w-40 rounded-full"
+          class="aspect-square w-40 rounded-card object-cover"
         />
-        <h3 class="mt-2 font-display text-lg font-bold tracking-tight text-slate-900">
+        <h3 class="mt-4 text-lg leading-snug font-semibold tracking-[-0.015em]">
           {person.name}
         </h3>
-        <p class="mt-1 tracking-tight text-slate-500">{person.company}</p>
+        <p class="mt-1 text-sm text-subtle">{person.company}</p>
         {showSocials && (
           <SocialLinks nostr={person.nostr} twitter={person.twitter} />
         )}

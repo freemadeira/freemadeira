@@ -8,7 +8,6 @@ import atlasMobileBanner from "@/assets/atlas-mobile-banner.jpg";
 import atlasLogo from "@/assets/logos/events/atlas.svg";
 import quintaMagnolia from "@/assets/quinta-magnolia.jpg";
 import BackgroundEffect from "@/components/background-effect.astro";
-import Container from "@/components/container.astro";
 import EventHero from "@/components/event-hero.astro";
 import Section from "@/components/section.astro";
 import { atlasArtists } from "@/data/atlas-artists";
@@ -23,7 +22,7 @@ const locale = toLocale(Astro.currentLocale);
   route="atlasMusicFestival"
   title={m.atlas_meta_title({}, { locale })}
 >
-  <BackgroundEffect gradient="from-[#f5daff] to-[#cd6ef3]">
+  <BackgroundEffect>
     <div class="pb-16 sm:pb-0">
       <EventHero
         logo={{ alt: "Atlas", hiddenFrom: "lg", src: atlasLogo }}
@@ -38,7 +37,6 @@ const locale = toLocale(Astro.currentLocale);
           [m.stat_price({}, { locale }), "29€"],
         ]}
         title={m.atlas_hero_title({}, { locale })}
-        titleClass="text-purple"
       />
     </div>
     <Image
@@ -46,32 +44,28 @@ const locale = toLocale(Astro.currentLocale);
       alt="Atlas Music Festival"
       widths={[640, 1280]}
       sizes="100vw"
-      class="mt-2 block border sm:hidden"
+      class="mx-4 mt-2 block w-[calc(100%-2rem)] rounded-card sm:hidden"
     />
     <Image
       src={atlasDesktopBanner}
       alt="Atlas Music Festival"
       widths={[1024, 2000]}
       sizes="100vw"
-      class="mt-14 hidden sm:block"
+      class="mx-auto mt-14 hidden w-[calc(100%-3rem)] max-w-[76rem] rounded-card sm:block lg:w-[calc(100%-4rem)]"
     />
 
-    <Section
-      id="the-venue"
-      title={m.atlas_venue_title({}, { locale })}
-      titleClass="text-purple"
-    >
-      <div class="mx-auto max-w-2xl">
-        <p class="mt-6 text-center text-lg leading-8 text-gray-600">
+    <Section id="the-venue" title={m.atlas_venue_title({}, { locale })}>
+      <div class="max-w-2xl">
+        <p class="mt-5 text-lead text-subtle">
           {m.atlas_venue_1({}, { locale })}
         </p>
-        <p class="mt-2 text-center text-lg leading-8 text-gray-600">
+        <p class="mt-3 text-lead text-subtle">
           {m.atlas_venue_2({}, { locale })}
         </p>
-        <p class="mt-2 text-center text-lg leading-8">
+        <p class="mt-5">
           <a
             href="https://maps.app.goo.gl/jZPBFA5WoaG5cDxo6"
-            class="font-medium whitespace-nowrap text-purple hover:text-purple-dark"
+            class="font-medium whitespace-nowrap link-brand"
             target="_blank"
             rel="noreferrer"
           >
@@ -79,9 +73,9 @@ const locale = toLocale(Astro.currentLocale);
           </a>
         </p>
       </div>
-      <div class="mt-6 flex w-full justify-center">
+      <div class="mt-12">
         <Image
-          class="rounded-lg md:rounded-2xl"
+          class="w-full max-w-4xl rounded-card"
           src={quintaMagnolia}
           width={800}
           height={450}
@@ -91,18 +85,17 @@ const locale = toLocale(Astro.currentLocale);
       </div>
     </Section>
 
-    <Container class="max-w-6xl">
+    <div>
       <Section
         id="line-up"
         title={m.atlas_lineup_title({}, { locale })}
         subtitle={m.atlas_lineup_subtitle({}, { locale })}
-        titleClass="text-purple"
       >
         {
           atlasArtists.map((artist) => (
-            <div class="my-16 flex w-full gap-x-16 sm:my-28">
+            <div class="my-16 flex w-full gap-x-16 sm:my-24">
               <div class="w-full md:w-3/5">
-                <h2 class="mb-5 text-2xl font-medium tracking-tight text-purple sm:text-4xl">
+                <h2 class="mb-5 text-h2">
                   {artist.name}
                 </h2>
                 <Image
@@ -110,17 +103,17 @@ const locale = toLocale(Astro.currentLocale);
                   alt={artist.name}
                   widths={[640, 1280]}
                   sizes="100vw"
-                  class="h-52 w-full rounded-md object-cover md:hidden"
+                  class="h-52 w-full rounded-card object-cover md:hidden"
                 />
                 {artist.bio.map((paragraph) => (
-                  <p class="my-4 text-lg text-basalt">{paragraph}</p>
+                  <p class="my-4 text-lg leading-8 text-subtle">{paragraph}</p>
                 ))}
                 <ul class="mt-6 flex flex-wrap gap-x-4 gap-y-2">
                   {artist.links.map((link) => (
                     <li>
                       <a
                         href={link.url}
-                        class="rounded-md p-1 pl-2 text-sm font-medium whitespace-nowrap text-purple hover:bg-basalt-lighter hover:text-purple/80 active:text-purple-dark"
+                        class="inline-flex items-center gap-1 text-sm font-medium whitespace-nowrap link-brand"
                         target="_blank"
                         rel="noopener noreferrer"
                       >
@@ -137,12 +130,12 @@ const locale = toLocale(Astro.currentLocale);
                 height={400}
                 fit="cover"
                 densities={[1, 2]}
-                class="hidden size-100 min-w-0 rounded-lg object-cover md:block md:rounded-2xl"
+                class="hidden size-100 min-w-0 rounded-card object-cover md:block"
               />
             </div>
           ))
         }
       </Section>
-    </Container>
+    </div>
   </BackgroundEffect>
 </Layout>

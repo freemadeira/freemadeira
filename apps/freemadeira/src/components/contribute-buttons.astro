@@ -9,14 +9,20 @@ import { m } from "@/paraglide/messages.js";
 
 interface Props {
   class?: string;
+  /** On a sun-yellow surface: black and outlined in black. */
+  onSun?: boolean;
 }
 
+const { class: className, onSun = false } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 ---
 
-<div class={cn("flex gap-4", Astro.props.class)}>
+<div class={cn("flex flex-wrap gap-3", className)}>
   <a
-    class={buttonVariants({ variant: "fm" })}
+    class={cn(
+      buttonVariants({ size: onSun ? "lg" : "default", variant: "fm" }),
+      onSun && "bg-ink text-white hover:bg-ink/85"
+    )}
     href={links.donate}
     rel="noopener noreferrer"
     target="_blank"
@@ -24,7 +30,11 @@ const locale = toLocale(Astro.currentLocale);
     {m.contribute_donations({}, { locale })}
   </a>
   <a
-    class={buttonVariants({ variant: "fm-outline" })}
+    class={cn(
+      buttonVariants({ size: onSun ? "lg" : "default", variant: "fm-outline" }),
+      onSun &&
+        "text-ink shadow-[inset_0_0_0_1px_oklch(12%_0.01_0/0.3)] hover:bg-ink/8"
+    )}
     href={routes.partnerships[locale]}
   >
     {m.contribute_partnerships({}, { locale })}

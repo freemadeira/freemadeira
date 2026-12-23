@@ -1,12 +1,11 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
 import { Image } from "astro:assets";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
 import Container from "@/components/container.astro";
 import type { EventCard } from "@/data/events";
 import { externalLinkProps, isExternal } from "@/lib/links";
-import { heading } from "@/lib/typography";
 
 interface Props {
   events: EventCard[];
@@ -15,62 +14,71 @@ interface Props {
 
 const { events, title } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
+// An event on its own opens up at lg: its picture on one side, its text on the
+// other, instead of a picture as wide as the page.
+const alone = events.length === 1;
+const sizes = `(max-width: 640px) 78vw, (max-width: 1024px) 20rem, ${alone ? "50vw" : `${Math.round(100 / events.length)}vw`}`;
 const hrefOf = (event: EventCard) =>
   typeof event.href === "object" ? event.href[locale] : event.href;
 ---
 
-<Container class="gap-7" wrapperClass="px-0 sm:px-8 md:px-10 xl:px-12">
-  <h2 class:list={[heading.h5, "mx-4 sm:mx-0"]}>{title}</h2>
-  <slot />
-  <div class="no-scrollbar overflow-x-auto">
-    <ul class="flex w-fit gap-8 px-4 sm:px-0">
+<Container class="gap-10" wrapperClass="px-0 sm:px-8 md:px-10 xl:px-14">
+  <div class="mx-5 flex max-w-2xl flex-col gap-4 sm:mx-0">
+    <h2 class="text-h2">{title}</h2>
+    <slot />
+  </div>
+  <div class="no-scrollbar snap-x snap-mandatory overflow-x-auto scroll-px-5 sm:scroll-px-0">
+    <ul class="flex w-fit gap-6 px-5 sm:px-0 lg:w-full lg:gap-8">
       {
         events.map((event) => {
           const href = hrefOf(event);
           const Tag = href ? "a" : "div";
-          // A swipeable row of 18rem cards until lg, where they share it.
+          // A swipeable row until lg, where they share it.
           return (
-            <li class="flex w-[70vw] flex-1 sm:w-72 sm:flex-none lg:w-auto lg:flex-1">
+            <li class="flex w-[78vw] shrink-0 snap-start sm:w-80 lg:w-auto lg:min-w-0 lg:flex-1">
               <Tag
-                class="group flex w-full flex-col gap-5 border-b border-dark pb-6"
+                class:list={[
+                  "group flex w-full flex-col gap-5",
+                  alone && "lg:grid lg:grid-cols-2 lg:items-center lg:gap-20",
+                ]}
                 href={href}
                 {...(href ? externalLinkProps(href) : {})}
               >
-                <div class="relative isolate h-48 w-full">
-                  <Image
-                    alt=""
-                    class="absolute inset-0 -z-10 size-full object-cover"
-                    sizes="(max-width: 640px) 70vw, (max-width: 1024px) 18rem, 25vw"
-                    src={event.image}
-                    width={960}
-                    widths={[320, 480, 640, 960]}
-                  />
-                  {href && (
-                    <>
-                      <div class="size-full bg-linear-to-tr from-transparent via-transparent to-black/60" />
-                      <span class="absolute top-4 right-3 inline-flex rounded-full border border-white p-2 text-white transition duration-75 group-hover:bg-white group-hover:text-dark group-active:scale-95">
-                        {isExternal(href) ? (
-                          <ArrowUpRight aria-hidden="true" />
-                        ) : (
-                          <ArrowRight aria-hidden="true" />
-                        )}
-                      </span>
-                    </>
-                  )}
-                </div>
-                <div class="flex grow flex-col gap-3">
-                  <p class="text-sm leading-4 tracking-[4%] text-mountain-mist-400 uppercase">
-                    {event.date[locale]}
-                  </p>
-                  <h3 class={heading.h6}>{event.title[locale]}</h3>
-                  <p class="grow">{event.description[locale]}</p>
-                </div>
-                <div class="flex gap-2.5">
-                  {event.tags.map((tag) => (
-                    <span class="bg-primary-400 px-2.5 py-2 text-center text-sm leading-2.5 font-medium text-dark">
-                      {tag[locale]}
-                    </span>
-                  ))}
+                <Image
+                  alt=""
+                  class:list={[
+                    "aspect-4/3 w-full rounded-card object-cover",
+                    alone && "lg:aspect-16/10",
+                  ]}
+                  sizes={sizes}
+                  src={event.image}
+                  width={960}
+                  widths={[320, 480, 640, 960]}
+                />
+                <div class="flex grow flex-col gap-5">
+                  <div class="flex grow flex-col gap-2.5">
+                    <p class="text-sm text-subtle">{event.date[locale]}</p>
+                    <h3 class:list={[alone ? "text-h3 lg:text-h2" : "text-h3", "decoration-sun decoration-[1.5px] underline-offset-5 group-hover:underline"]}>
+                      {event.title[locale]}
+                      {href && isExternal(href) && (
+                        <ArrowUpRight
+                          aria-hidden="true"
+                          className="ms-0.5 inline size-[0.85em] align-[-0.05em] text-subtle"
+                          strokeWidth={2}
+                        />
+                      )}
+                    </h3>
+                    <p class="grow text-pretty text-subtle">
+                      {event.description[locale]}
+                    </p>
+                  </div>
+                  <ul class="flex flex-wrap gap-1.5">
+                    {event.tags.map((tag) => (
+                      <li class="rounded-full bg-sun-soft px-2.5 py-1 text-[0.8125rem] leading-none font-medium">
+                        {tag[locale]}
+                      </li>
+                    ))}
+                  </ul>
                 </div>
               </Tag>
             </li>

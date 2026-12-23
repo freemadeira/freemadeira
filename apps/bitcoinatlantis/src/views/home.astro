@@ -4,7 +4,6 @@ import { toLocale } from "@freemadeira/i18n";
 import HomeHero from "@/components/home/home-hero.astro";
 import HomeSpeakers from "@/components/home/home-speakers.astro";
 import HomeVenue from "@/components/home/home-venue.astro";
-import MadeiraHero from "@/components/home/madeira-hero.astro";
 import Programme from "@/components/home/programme.astro";
 import Sponsors from "@/components/home/sponsors.astro";
 import Layout from "@/layouts/base-layout.astro";
@@ -15,6 +14,7 @@ const locale = toLocale(Astro.currentLocale);
 
 <Layout
   description={m.home_description({}, { locale })}
+  overMedia
   route="home"
   title={m.home_title({}, { locale })}
 >
@@ -23,7 +23,6 @@ const locale = toLocale(Astro.currentLocale);
     <HomeSpeakers />
     <Programme />
     <HomeVenue />
-    <MadeiraHero />
     <Sponsors />
   </main>
 </Layout>

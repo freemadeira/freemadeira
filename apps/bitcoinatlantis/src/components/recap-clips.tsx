@@ -49,7 +49,7 @@ function Filter({
   const id = useId();
   return (
     <div>
-      <label htmlFor={id} className="block text-sm leading-7 font-light">
+      <label htmlFor={id} className="text-subtle block text-sm leading-7">
         {label}
       </label>
       <Combobox
@@ -57,10 +57,12 @@ function Filter({
         value={value}
         onValueChange={(next) => onChange(next ?? all)}
       >
-        {/* The 2024 filter's size: 42px tall, rounded-md, text-sm from sm. */}
         <ComboboxInput
           id={id}
-          className="mt-1 h-auto w-full rounded-md bg-white shadow-xs [&_input]:h-10 [&_input]:pl-3 sm:[&_input]:text-sm"
+          // Typing replaces the current choice instead of adding to it.
+          onClick={(event) => event.currentTarget.select()}
+          triggerLabel={label}
+          className="rounded-input bg-surface mt-1 h-auto w-full shadow-none [&_input]:h-11 [&_input]:pl-3.5 sm:[&_input]:text-sm"
         />
         <ComboboxContent>
           <ComboboxEmpty>{noMatches}</ComboboxEmpty>
@@ -93,8 +95,8 @@ export function RecapClips({ labels, lang }: RecapClipsProps) {
   const speakerList = new Intl.ListFormat(lang, { type: "conjunction" });
 
   return (
-    <div className="mx-auto flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8">
-      <div className="-mt-4 mb-2 flex w-full max-w-4xl flex-col justify-between gap-4 sm:mb-12 sm:flex-row">
+    <div className="mx-auto flex max-w-7xl flex-col px-4 pb-24 sm:px-6 lg:px-8">
+      <div className="mb-6 grid w-full max-w-4xl gap-4 sm:mb-12 sm:grid-cols-3">
         <Filter
           all={labels.all}
           items={recapSpeakers}
@@ -122,30 +124,30 @@ export function RecapClips({ labels, lang }: RecapClipsProps) {
       </div>
       {clips.length > 0 ? (
         // Tailwind 3's divide-y: the line above each row, after its margin.
-        <div className="w-full max-w-4xl [&>*+*]:border-t [&>*+*]:border-gray-900/10">
+        <div className="[&>*+*]:border-line w-full max-w-4xl [&>*+*]:border-t">
           {clips.map((clip) => (
-            <div key={clip.youtube} className="mt-4">
+            <div key={clip.youtube} className="pb-5">
               <Disclosure
                 iconClassName="ml-12 h-auto"
-                panelClassName="data-open:mt-6"
+                panelClassName="pt-6"
                 triggerClassName="items-center"
                 summary={
                   <span className="flex grow flex-col">
-                    <span className="text-base leading-7 font-semibold">
+                    <span className="text-lg leading-7 font-medium tracking-[-0.01em]">
                       {clip.title}
                     </span>
                     <span className="flex flex-col sm:w-full sm:flex-row sm:justify-between">
-                      <span className="text-base leading-7 font-light">
+                      <span className="text-subtle text-base leading-7">
                         {speakerList.format(clip.speakers)}
                       </span>
-                      <span className="text-base leading-7 font-light sm:ml-6">
+                      <span className="text-subtle text-base leading-7 sm:ml-6">
                         {clip.stage}
                       </span>
                     </span>
                   </span>
                 }
               >
-                <div className="relative aspect-video">
+                <div className="rounded-card bg-night relative aspect-video overflow-hidden">
                   {/* YouTube's player needs scripts and its own origin, which a sandbox cannot give together. */}
                   {/* oxlint-disable-next-line react/iframe-missing-sandbox */}
                   <iframe
@@ -153,7 +155,7 @@ export function RecapClips({ labels, lang }: RecapClipsProps) {
                     title={clip.title}
                     allow="autoplay; accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                     allowFullScreen
-                    className="absolute top-0 left-0 h-full w-full bg-black"
+                    className="absolute top-0 left-0 h-full w-full"
                   />
                 </div>
               </Disclosure>

@@ -23,16 +23,14 @@ const locale = toLocale(Astro.currentLocale);
       title={m.speakers_title({}, { locale })}
       subtitle={m.speakers_subtitle({}, { locale })}
     />
-    <Container>
-      {/* Above the title until xl: lower down it would cover the centred subtitle. */}
-      <div
-        class="absolute -top-4 right-4 z-10 overflow-hidden xl:top-16 xl:right-20"
-      >
-        <Seal
-          class="relative size-28 overflow-visible fill-red-600 stroke-red-800 sm:size-32"
-        />
+    <Container class="relative max-w-7xl pb-24">
+      {/* Beside the title, where there is room for it. */}
+      <div class="absolute -top-44 right-8 hidden lg:block">
+        <div class="relative">
+          <Seal class="relative size-32 overflow-visible fill-sun" />
+        </div>
       </div>
-      <section class="mt-4 sm:-mt-8">
+      <section>
         <HighlightedSpeakers />
       </section>
       <RemainingSpeakers />

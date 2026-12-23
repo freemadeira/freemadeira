@@ -25,10 +25,12 @@ const locale = toLocale(Astro.currentLocale);
         title={m.satellite_events_title({}, { locale })}
         subtitle={m.satellite_events_subtitle({}, { locale })}
       />
-      <Container class="-mb-10">
+      <Container class="max-w-7xl">
         <SectionPills topics={satelliteEvents.map((event) => event.name)} />
-        {satelliteEvents.map((event) => <SatelliteEvent event={event} />)}
       </Container>
+      <div class="px-4 pb-16 sm:px-6 lg:px-0">
+        {satelliteEvents.map((event) => <SatelliteEvent event={event} />)}
+      </div>
       <ScrollUp client:idle label={m.scroll_to_top({}, { locale })} />
     </BackgroundEffect>
   </div>

@@ -247,10 +247,7 @@ const themes = [
   .reader-panel {
     color: var(--reader-ink);
     background-color: color-mix(in oklab, var(--reader-raised) 88%, transparent);
-    border: 1px solid color-mix(in oklab, var(--reader-ink) 12%, transparent);
-    box-shadow:
-      0 1px 2px rgb(9 5 6 / 0.06),
-      0 12px 32px -12px rgb(9 5 6 / 0.28);
+    border: 1px solid color-mix(in oklab, var(--reader-ink) 14%, transparent);
     backdrop-filter: blur(12px) saturate(1.4);
   }
 
@@ -271,7 +268,7 @@ const themes = [
       scale: 0.94;
     }
     &:focus-visible {
-      outline: 2px solid var(--color-primary-500);
+      outline: 2px solid var(--fg);
       outline-offset: 3px;
     }
   }
@@ -348,7 +345,7 @@ const themes = [
     }
 
     & legend {
-      @apply mb-3 text-xs font-medium tracking-[0.08em] uppercase;
+      @apply mb-3 text-sm font-medium;
       color: var(--reader-muted);
     }
   }
@@ -388,17 +385,17 @@ const themes = [
     .reader-option:has(:checked) & {
       box-shadow:
         0 0 0 2px var(--reader-raised),
-        0 0 0 4px var(--color-primary-400);
+        0 0 0 4px var(--color-sun);
     }
     .reader-option:has(:focus-visible) & {
-      outline: 2px solid var(--color-primary-500);
+      outline: 2px solid var(--fg);
       outline-offset: 6px;
     }
   }
 
   [data-theme="default"] {
-    --swatch-paper: #ffffff;
-    --swatch-ink: var(--color-dark);
+    --swatch-paper: var(--site-page);
+    --swatch-ink: var(--site-fg);
   }
   [data-theme="paper"] {
     --swatch-paper: var(--paper);
@@ -420,66 +417,65 @@ const themes = [
   @reference "../styles/global.css";
 
   /*
-   * The themes' colours, Paper's from the Bridal Heath browns. The page's
-   * chrome reads the --reader-* tokens, and the post (blog-post.astro) maps
-   * the site's palette onto them.
+   * The themes' colours. A reading theme remaps the brand's tokens
+   * (@freemadeira/ui/brand.css) on <html>, so the header, the post and the
+   * footer all follow it; the toggle reads the --reader-* ones.
    */
   html {
-    --paper: #f5eedf;
-    --paper-ink: #3a2c21;
-    --night: #1a1613;
-    --night-ink: #e3d9c8;
+    --paper: oklch(95.2% 0.022 84);
+    --paper-ink: oklch(29% 0.03 55);
+    --night: oklch(19.5% 0.01 60);
+    --night-ink: oklch(89% 0.022 80);
+    /* The site's own page, light or dark, for the default swatch. */
+    --site-page: var(--page);
+    --site-fg: var(--fg);
 
-    --reader-paper: #ffffff;
-    --reader-ink: var(--color-dark);
-    --reader-muted: var(--color-mountain-mist-700);
-    --reader-raised: #ffffff;
+    --reader-paper: var(--page);
+    --reader-ink: var(--fg);
+    --reader-muted: var(--subtle);
+    --reader-raised: var(--surface);
   }
 
   html[data-reader="paper"] {
-    --background: var(--paper);
+    color-scheme: light;
+    --page: var(--paper);
+    --surface: oklch(97.6% 0.014 84);
+    --surface-2: oklch(91.5% 0.03 82);
+    --line: oklch(87% 0.035 80);
+    --fg: var(--paper-ink);
+    --subtle: oklch(50% 0.045 60);
+    --sun-soft: oklch(90% 0.07 90);
+    --logo-base: var(--paper-ink);
     --reader-paper: var(--paper);
     --reader-ink: var(--paper-ink);
-    --reader-muted: #7a6552;
-    --reader-rule: #e2d5bd;
-    --reader-tint: #ebe1cc;
-    --reader-raised: #fbf7ee;
-    --reader-accent: var(--color-bridal-700);
+    --reader-muted: oklch(50% 0.045 60);
+    --reader-raised: oklch(97.6% 0.014 84);
   }
 
   html[data-reader="night"] {
     color-scheme: dark;
-    --background: var(--night);
-    --foreground: var(--night-ink);
+    --page: var(--night);
+    --surface: oklch(23% 0.012 60);
+    --surface-2: oklch(26% 0.014 60);
+    --line: oklch(32% 0.014 60);
+    --fg: var(--night-ink);
+    --subtle: oklch(71% 0.025 75);
+    --sun-soft: oklch(32% 0.06 85);
+    --logo-base: oklch(40% 0.012 60);
     --reader-paper: var(--night);
     --reader-ink: var(--night-ink);
-    --reader-muted: #a69885;
-    --reader-rule: #3a332b;
-    --reader-tint: #29231d;
-    --reader-raised: #27221d;
-    --reader-accent: #f2c94c;
-
-    /* The header's dark ink, logo included, turns light. */
-    & body > header {
-      --color-dark: var(--reader-ink);
-      --color-mountain-mist-50: var(--reader-tint);
-
-      & [fill="#090506"] {
-        fill: var(--reader-ink);
-      }
-    }
-
-    /* The yellow footer would glare after a dark page, so it dims to match. */
-    & body > footer {
-      --color-primary-400: #221d18;
-      --color-dark: var(--reader-ink);
-      --color-white: var(--reader-raised);
-      border-top: 1px solid var(--reader-rule);
-    }
+    --reader-muted: oklch(71% 0.025 75);
+    --reader-raised: oklch(23% 0.012 60);
   }
 
-  html[data-reader] ::selection {
-    background-color: color-mix(in oklab, var(--color-primary-400) 40%, transparent);
+  /* The default swatch keeps the site's colours under a reading theme. */
+  html[data-reader] {
+    --site-page: oklch(99.4% 0.003 90);
+    --site-fg: oklch(12.28% 0.0097 359.83);
+  }
+  html.dark[data-reader] {
+    --site-page: oklch(13.5% 0.008 50);
+    --site-fg: oklch(98% 0.004 85);
   }
 
   /* The switch is a circle the toggle animates, not the default cross-fade. */
@@ -496,11 +492,12 @@ const themes = [
   @media print {
     html[data-reader="night"] {
       color-scheme: light;
-      --background: #ffffff;
-      --foreground: var(--color-dark);
+      --page: #ffffff;
+      --fg: oklch(12.28% 0.0097 359.83);
+      --subtle: oklch(48% 0.01 70);
       --reader-paper: #ffffff;
-      --reader-ink: var(--color-dark);
-      --reader-muted: var(--color-mountain-mist-700);
+      --reader-ink: oklch(12.28% 0.0097 359.83);
+      --reader-muted: oklch(48% 0.01 70);
     }
   }
 </style>

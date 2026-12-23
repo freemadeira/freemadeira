@@ -1,23 +1,30 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 
-// Wider than the text until the table of contents takes the right-hand
-// column, from lg up. A ring and a soft shadow lift it off the page.
+// One of the guide's rare surfaces: a tool to try, wider than the text until
+// the table of contents takes the right-hand column, from lg up.
 const widget =
-  "relative left-1/2 my-12 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 rounded-3xl border border-transparent bg-white p-6 shadow-border sm:p-8 lg:left-0 lg:w-full lg:translate-x-0 print:hidden";
+  "relative left-1/2 my-14 w-[min(56rem,calc(100vw-2.5rem))] -translate-x-1/2 rounded-card bg-surface-2 p-6 text-base leading-relaxed sm:w-[min(56rem,calc(100vw-4rem))] sm:p-10 lg:left-0 lg:w-full lg:translate-x-0 print:hidden";
+const caption = "mb-5 text-h3 text-pretty";
 // An answer fades and rises in as it appears; under reduced motion it only fades.
 const answer =
-  "my-3 rounded-xl bg-[color-mix(in_oklab,var(--tier)_12%,white)] px-4 py-3 transition-[opacity,translate,filter] duration-300 ease-out starting:opacity-0 motion-safe:starting:translate-y-3 motion-safe:starting:blur-xs";
-const linkBtn =
-  "px-1 py-2 text-(--tier-text) underline underline-offset-2 transition-colors duration-150 hover:text-dark";
+  "my-4 rounded-input bg-sun-soft px-4 py-3 transition-[opacity,translate,filter] duration-300 ease-brand starting:opacity-0 motion-safe:starting:translate-y-3 motion-safe:starting:blur-xs";
+const linkBtn = "link-brand px-1 py-2 font-medium text-fg";
+// A pill's outline, as the outline button draws it.
+const ring =
+  "shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--fg)_18%,transparent)]";
+const hover = "hover:bg-[color-mix(in_oklab,var(--fg)_6%,transparent)]";
 // Buttons at the end of a sequence stay focusable and say they're unavailable
 // (aria-disabled), so keyboard focus never drops back to the page.
 const press =
-  "transition-[background-color,border-color,color,scale] duration-150 ease-out not-aria-disabled:active:scale-[0.96] aria-disabled:cursor-default aria-disabled:opacity-40";
+  "transition-[background-color,box-shadow,color,scale] duration-180 ease-brand not-aria-disabled:active:scale-[0.98] aria-disabled:cursor-default aria-disabled:opacity-40";
 const choice = (on: boolean) =>
-  `rounded-full border px-5 py-2 ${press} ${on ? "border-dark bg-dark text-white" : "border-mountain-mist-200 bg-white not-aria-disabled:hover:border-mountain-mist-300 not-aria-disabled:hover:bg-mountain-mist-50"}`;
+  `h-11 rounded-full px-5 font-medium ${press} ${on ? "bg-fg text-page" : `${ring} not-aria-disabled:hover:bg-[color-mix(in_oklab,var(--fg)_6%,transparent)]`}`;
 // A full-width choice: too wide to shrink on press, so it only changes colour.
-const option =
-  "rounded-full border border-mountain-mist-200 bg-white px-5 py-2.5 text-left transition-colors duration-150 hover:border-mountain-mist-300 hover:bg-mountain-mist-50";
+const option = `rounded-full px-5 py-3 text-left font-medium transition-colors duration-180 ${ring} ${hover}`;
+// A bar's track, on the widget's surface.
+const track =
+  "block h-3 overflow-hidden rounded-full bg-[color-mix(in_oklab,var(--fg)_9%,transparent)]";
 
 /* ------------------------------------------------------------ inflation */
 export function Inflation() {
@@ -25,7 +32,7 @@ export function Inflation() {
   const value = 100 / 1.02 ** years;
   return (
     <figure className={widget}>
-      <figcaption className="mb-4 text-lg leading-snug font-semibold">
+      <figcaption className={caption}>
         O que valem 100&nbsp;€ de hoje, daqui a quanto tempo?
       </figcaption>
       <label className="block">
@@ -33,7 +40,8 @@ export function Inflation() {
           Daqui a <strong>{years}</strong> {years === 1 ? "ano" : "anos"}
         </span>
         <input
-          className="accent-bridal-700 mt-2 w-full"
+          className="apoio-range mt-3 mb-4 block w-full"
+          style={{ "--fill": years / 30 } as CSSProperties}
           type="range"
           min={0}
           max={30}
@@ -41,20 +49,17 @@ export function Inflation() {
           onChange={(e) => setYears(Number(e.target.value))}
         />
       </label>
-      <div
-        className="bg-mountain-mist-100 block h-4 overflow-hidden rounded-full"
-        aria-hidden="true"
-      >
+      <div className={track} aria-hidden="true">
         <div
-          className="bg-primary-400 block h-full origin-left rounded-full transition-transform duration-150 ease-out motion-reduce:transition-none"
+          className="bg-sun block h-full origin-left rounded-full transition-transform duration-150 ease-out motion-reduce:transition-none"
           style={{ transform: `scaleX(${value / 100})` }}
         />
       </div>
-      <p className="my-3 text-lg font-semibold">
+      <p className="mt-5 mb-3 text-lg font-semibold">
         100&nbsp;€ de hoje comprarão o que ≈&nbsp;{Math.round(value)}&nbsp;€ de
         hoje compram.
       </p>
-      <p className="text-mountain-mist-500 text-sm">
+      <p className="text-subtle text-[15px]">
         Simulação simples, à meta oficial de 2% de inflação ao ano do Banco
         Central Europeu. Não é uma previsão.
       </p>
@@ -109,31 +114,31 @@ export function Timeline() {
   const [open, setOpen] = useState<string>("ln");
   return (
     <figure className={widget}>
-      <figcaption className="mb-4 text-lg leading-snug font-semibold">
+      <figcaption className={caption}>
         Quando chega o dinheiro? Toca numa linha.
       </figcaption>
       {ROWS.map((r) => (
         <button
           key={r.id}
           type="button"
-          className={`my-2 grid w-full gap-1 rounded-2xl border px-4 py-3 text-left transition-colors duration-150 ${open === r.id ? "border-dark bg-bridal-50" : "border-mountain-mist-200 hover:border-mountain-mist-300"}`}
+          className={`rounded-input my-1.5 grid w-full gap-1.5 px-[13px] py-3 text-left transition-[background-color,box-shadow] duration-180 ${open === r.id ? "bg-surface shadow-[inset_0_0_0_1.5px_var(--fg)]" : "hover:bg-surface"}`}
           onClick={() => setOpen(r.id)}
           aria-pressed={open === r.id}
         >
           <span className="font-semibold">{r.name}</span>
-          <span className="bg-mountain-mist-100 block h-4 overflow-hidden rounded-full">
+          <span className={track}>
             <span
-              className="bg-primary-400 block h-full rounded-full"
+              className="bg-sun block h-full rounded-full"
               style={{ width: `${r.width}%` }}
             />
           </span>
-          <span className="text-mountain-mist-500 text-sm">{r.when}</span>
+          <span className="text-subtle text-[15px]">{r.when}</span>
         </button>
       ))}
       {/* Inset like the bars inside the rows (border and padding), with each
           label where its time falls on them. */}
       <div
-        className="text-mountain-mist-500 relative mx-[17px] mt-2 h-4 text-xs"
+        className="text-subtle relative mx-[13px] mt-2 h-4 text-xs"
         aria-hidden="true"
       >
         {AXIS.map((tick) => (
@@ -186,13 +191,13 @@ export function Chooser() {
   const anyYes = answers.some((a) => a === true);
   return (
     <figure className={widget}>
-      <figcaption className="mb-4 text-lg leading-snug font-semibold">
+      <figcaption className={caption}>
         Três perguntas que te ajudam a decidir
       </figcaption>
       {QUESTIONS.map((item, i) => (
-        <fieldset key={item.q} className="mt-4">
+        <fieldset key={item.q} className="mt-5">
           <legend>{item.q}</legend>
-          <div className="my-2 flex flex-wrap gap-2">
+          <div className="mt-3 mb-2 flex flex-wrap gap-2">
             <button
               type="button"
               ref={i === 0 ? first : undefined}
@@ -224,7 +229,7 @@ export function Chooser() {
           </p>
         )}
         {done && (
-          <p className="text-mountain-mist-500 text-sm">
+          <p className="text-subtle text-[15px]">
             Muitos acabam por usar dois ao mesmo tempo: A ou B para o balcão, C
             para o que guardam.
           </p>
@@ -260,7 +265,10 @@ const TAPS = [
 
 function stepStyle(index: number, current: number) {
   if (index === current) {
-    return "outline-dark outline-2";
+    // The last step turns sun when reached: its outline is ink, in both modes.
+    return index === TAPS.length - 1
+      ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
+      : "shadow-[inset_0_0_0_1.5px_var(--fg)]";
   }
   return index < current ? "opacity-90" : "opacity-60";
 }
@@ -272,17 +280,17 @@ export function Taps() {
   const current = TAPS[step];
   return (
     <figure className={widget}>
-      <figcaption className="mb-4 text-lg leading-snug font-semibold">
+      <figcaption className={caption}>
         Quatro toques no ecrã. Experimenta, passo a passo.
       </figcaption>
-      <ol className="my-3 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
+      <ol className="my-4 grid list-none grid-cols-2 gap-2 p-0 sm:grid-cols-4">
         {TAPS.map((s, i) => (
           <li
             key={s.t}
             aria-current={i === step ? "step" : undefined}
-            className={`flex flex-col gap-1 rounded-xl p-3 text-sm ${i === last && step === last ? "bg-primary-400" : "bg-bridal-50"} ${stepStyle(i, step)}`}
+            className={`rounded-input flex flex-col gap-1.5 p-4 text-[15px] leading-snug transition-[background-color,box-shadow,opacity] duration-180 ${i === last && step === last ? "bg-sun text-ink" : "bg-surface"} ${stepStyle(i, step)}`}
           >
-            <span className="bg-dark text-primary-400 inline-grid size-6 place-items-center rounded-full text-xs font-bold">
+            <span className="bg-fg text-page in-[.bg-sun]:bg-ink in-[.bg-sun]:text-sun mb-1 inline-grid size-7 place-items-center rounded-full text-[13px] font-semibold">
               {i + 1}
             </span>
             <strong>{s.t}</strong>
@@ -408,7 +416,7 @@ export function Triage() {
   };
   return (
     <figure className={widget}>
-      <figcaption className="mb-4 text-lg leading-snug font-semibold">
+      <figcaption className={caption}>
         O cliente diz «já paguei» e não vês nada? Segue as perguntas.
       </figcaption>
       <div className="outline-none" ref={step} tabIndex={-1}>

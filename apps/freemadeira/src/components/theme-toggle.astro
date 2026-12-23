@@ -1,0 +1,29 @@
+---
+import { toLocale } from "@freemadeira/i18n";
+import { cn } from "cn";
+import { Moon, Sun } from "lucide-react";
+
+import { m } from "@/paraglide/messages.js";
+
+interface Props {
+  class?: string;
+}
+
+// The brand's theme script (@freemadeira/ui/lib/theme) handles the click and
+// shows the icon of the mode it switches to.
+const locale = toLocale(Astro.currentLocale);
+---
+
+<button
+  aria-label={m.header_theme_toggle({}, { locale })}
+  class={cn(
+    "inline-flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full transition-colors hover:bg-surface-2 active:scale-[0.98]",
+    Astro.props.class
+  )}
+  data-theme-toggle
+  title={m.header_theme_toggle({}, { locale })}
+  type="button"
+>
+  <Sun aria-hidden="true" className="theme-light size-[18px]" strokeWidth={1.75} />
+  <Moon aria-hidden="true" className="theme-dark size-[18px]" strokeWidth={1.75} />
+</button>

@@ -7,6 +7,7 @@ interface Props {
   image: ImageMetadata;
 }
 
+/* A full-bleed photo band. Whatever sits on it is white over a scrim. */
 const { class: className, image } = Astro.props;
 const background = await getImage({
   format: "webp",
@@ -16,7 +17,7 @@ const background = await getImage({
 ---
 
 <div
-  class:list={["bg-cover", className]}
+  class:list={["on-media isolate bg-night bg-cover text-white", className]}
   style={`background-image: url(${background.src})`}
 >
   <slot />

@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { ChevronUpIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 
@@ -24,18 +25,20 @@ export function ScrollUp({ label }: ScrollUpProps) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  if (!visible) {
-    return null;
-  }
-
   return (
-    <div className="fixed right-2 bottom-6 sm:right-6 lg:right-8 lg:bottom-8">
+    <div
+      className={cn(
+        "ease-brand fixed right-2 bottom-6 transition-[opacity,translate] duration-[280ms] sm:right-6 lg:right-8 lg:bottom-8",
+        !visible && "translate-y-2 opacity-0"
+      )}
+      inert={!visible}
+    >
       <a
         href="#top"
         aria-label={label}
-        className="text-basalt-medium inline-flex aspect-square items-center rounded-full bg-gray-200 px-3 py-1.5 text-sm font-medium opacity-50 hover:bg-yellow-200 hover:text-yellow-800"
+        className="bg-surface-2/90 text-fg ease-brand hover:bg-sun hover:text-ink inline-flex size-11 items-center justify-center rounded-full backdrop-blur-md transition-colors duration-[180ms] active:scale-[0.98]"
       >
-        <ChevronUpIcon className="inline size-3 md:size-6" strokeWidth={1.5} />
+        <ChevronUpIcon className="size-5" strokeWidth={1.75} />
       </a>
     </div>
   );

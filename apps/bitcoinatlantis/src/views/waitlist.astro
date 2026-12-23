@@ -6,10 +6,9 @@ import {
   locales,
   toLocale,
 } from "@freemadeira/i18n";
-import { Image } from "astro:assets";
 
-import freeMadeiraLogo from "@/assets/logos/free-madeira-horizontal.svg";
-import logo from "@/assets/logos/logo.svg";
+import AtlantisLogo from "@/components/atlantis-logo.astro";
+import FreeMadeiraLogo from "@/components/free-madeira-logo.astro";
 import SocialLinks from "@/components/social-links.astro";
 import WaitlistForm from "@/components/waitlist-form";
 import { socialProfiles } from "@/data/socials";
@@ -21,55 +20,42 @@ const locale = toLocale(Astro.currentLocale);
 const t = { locale };
 const other = locales.find((alternate) => alternate !== locale) ?? defaultLocale;
 
-// "8,750" in English is "8750" in Portuguese, and "2.029416" is "2,029416".
+// "8,750" in English is "8750" in Portuguese, and "2.02" is "2,02".
 const number = new Intl.NumberFormat(htmlLang[locale], {
-  maximumFractionDigits: 6,
+  maximumFractionDigits: 2,
 }).format;
 const stats = [
   [m.home_stat_attendees({}, t), `${number(3000)}+`],
   [m.home_stat_points_of_sale({}, t), number(60)],
   [m.home_stat_ln_payments({}, t), number(8750)],
-  [m.home_stat_ln_volume({}, t), `${number(2.029416)} BTC`],
+  [m.home_stat_ln_volume({}, t), `${number(2.02)} BTC`],
 ];
 ---
 
 <Layout
   description={m.waitlist_description({}, t)}
-  og={{
-    description: m.waitlist_description({}, t),
-    image: `/images/waitlist-og-${locale}.png`,
-  }}
+  ogImage={`/images/waitlist-og-${locale}.png`}
   route="waitlist"
   title={m.waitlist_meta_title({}, t)}
 >
   <div class="relative isolate flex min-h-dvh flex-col overflow-hidden">
-    {/* Sunlight in the 2024 site's yellows, drifting slowly. Plain
-        gradients rather than a blurred shape: as smooth, and nothing to
-        redraw while they move. */}
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-      <div
-        class="absolute -top-[30vh] -left-[20%] h-[85vh] w-[110vw] bg-[radial-gradient(closest-side,rgb(255_199_0/0.38),rgb(255_227_128/0.22)_45%,transparent)] will-change-transform motion-safe:animate-glow-drift sm:-left-[10%] sm:w-[75vw]"
-      >
-      </div>
-      <div
-        class="absolute -right-[25%] -bottom-[25vh] h-[70vh] w-[90vw] bg-[radial-gradient(closest-side,rgb(255_199_0/0.22),rgb(255_227_128/0.12)_50%,transparent)] will-change-transform motion-safe:animate-glow-drift motion-safe:[animation-delay:-12s] motion-safe:[animation-direction:alternate-reverse] sm:w-[60vw]"
-      >
-      </div>
+    {/* Brilho behind the head of the page, fading out before the form. */}
+    <div aria-hidden="true" class="brilho brilho-top h-[70vh] [--glow-edge:#000]">
+      <i></i><i></i><i></i><i></i>
     </div>
 
     <header
-      class="flex animate-enter items-center justify-between px-6 pt-6 lg:px-8 lg:pt-8"
-      style="--enter: 0"
+      class="rise flex items-center justify-between px-6 pt-6 lg:px-8 lg:pt-8"
     >
       {/* The horizontal logo on phones too: the vertical one carries 2024. */}
-      <a href={routes.home[locale]} class="rounded-lg">
-        <Image src={logo} alt="Bitcoin Atlantis" class="w-44 sm:w-56" />
+      <a href={routes.home[locale]} class="block h-9 sm:h-10.5">
+        <AtlantisLogo class="h-full w-auto" />
       </a>
       <a
         href={routes.waitlist[other]}
         hreflang={other}
         lang={htmlLang[other]}
-        class="rounded-full px-3 py-1.5 text-sm font-semibold text-basalt transition-colors duration-200 hover:bg-basalt/5"
+        class="rounded-full px-3.5 py-2 text-sm font-medium transition-colors hover:bg-surface-2"
       >
         {localeNames[other]}
       </a>
@@ -78,21 +64,18 @@ const stats = [
     <main class="flex grow items-center justify-center px-6 py-14 sm:py-20">
       <div class="w-full max-w-3xl text-center">
         <h1
-          class="animate-enter font-display text-4xl font-bold tracking-tighter text-basalt sm:text-6xl lg:text-7xl [&_mark]:highlight"
-          style="--enter: 1"
+          class="rise text-h1 sm:text-[clamp(3.25rem,6.4vw,5rem)] [&_mark]:highlight"
+          style="--i:1"
           set:html={m.waitlist_title({}, t)}
         />
         <p
-          class="mx-auto mt-6 max-w-xl animate-enter font-display text-xl tracking-tight text-gray-600 sm:text-2xl"
-          style="--enter: 2"
+          class="rise mx-auto mt-6 max-w-xl text-lead text-subtle"
+          style="--i:2"
         >
           {m.waitlist_text({}, t)}
         </p>
 
-        <div
-          class="mx-auto mt-10 max-w-md animate-enter text-left"
-          style="--enter: 3"
-        >
+        <div class="rise mx-auto mt-12 max-w-md text-left" style="--i:3">
           <WaitlistForm
             client:idle
             labels={{
@@ -117,39 +100,34 @@ const stats = [
               instagram={socialProfiles.instagram}
               youtube={socialProfiles.youtube}
               height={24}
-              color="#787882"
-              hoverColor="#292929"
             />
           </WaitlistForm>
         </div>
 
         <section
           aria-labelledby="waitlist-stats"
-          class="mx-auto mt-12 max-w-2xl animate-enter border-t border-gray-900/10 pt-8 text-left"
-          style="--enter: 4"
+          class="rise mx-auto mt-20 max-w-2xl text-left"
+          style="--i:4"
         >
           <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-            <h2 id="waitlist-stats" class="font-mono text-sm text-basalt-medium">
+            <h2 id="waitlist-stats" class="text-h3">
               {m.waitlist_stats_title({}, t)}
             </h2>
             <a
               href={routes.recap[locale]}
-              class="group text-sm font-semibold text-basalt underline decoration-yellow decoration-2 underline-offset-4 transition-colors duration-200 hover:decoration-basalt"
+              class="text-sm font-medium"
             >
-              {m.nav_watch_recap({}, t)}
-              <span
-                aria-hidden="true"
-                class="ml-1 inline-block transition-transform duration-200 ease-out group-hover:translate-x-0.5"
-                >&rarr;</span
-              >
+              <span class="link-brand">{m.nav_watch_recap({}, t)}</span>
+              <span aria-hidden="true" class="ml-1">&rarr;</span>
             </a>
           </div>
-          <dl class="mt-5 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+          <dl class="mt-6 grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
             {
               stats.map(([name, value]) => (
-                <div>
-                  <dt class="text-sm text-basalt-medium">{name}</dt>
-                  <dd class="mt-0.5 text-2xl font-semibold tracking-tight text-yellow-900">
+                <div class="flex flex-col">
+                  <dt class="text-sm text-subtle">{name}</dt>
+                  {/* At the bottom, so values line up when a label wraps. */}
+                  <dd class="mt-auto pt-1.5 text-[1.75rem] leading-tight font-medium tracking-[-0.04em]">
                     {value}
                   </dd>
                 </div>
@@ -161,15 +139,16 @@ const stats = [
     </main>
 
     <footer
-      class="flex animate-enter flex-col items-center gap-4 px-6 pb-8 sm:flex-row sm:justify-between lg:px-8"
-      style="--enter: 5"
+      class="rise flex flex-col items-center gap-4 px-6 pb-8 sm:flex-row sm:justify-between lg:px-8"
+      style="--i:5"
     >
+      {/* The endorsement, as on every Bitcoin Atlantis page. */}
       <a
         href="https://freemadeira.org"
-        class="flex items-center gap-3 text-sm text-basalt-medium transition-colors duration-200 hover:text-basalt"
+        class="flex items-center gap-3 text-sm text-subtle transition-colors hover:text-fg"
       >
-        {m.waitlist_organised_by({}, t)}
-        <Image src={freeMadeiraLogo} alt="FREE Madeira" class="h-8 w-auto" />
+        {m.endorsement_organised_by({}, t)}
+        <FreeMadeiraLogo class="h-8 w-auto text-fg" />
       </a>
       <SocialLinks
         nostr={socialProfiles.nostr}

@@ -1,26 +1,38 @@
 import type { Locale } from "@freemadeira/i18n";
 import { buttonVariants } from "@freemadeira/ui/components/button";
 import { cn } from "cn";
-import { ArrowRight } from "lucide-react";
-import { useState } from "react";
-import type { SubmitEvent } from "react";
+import { useId, useState } from "react";
+import type { SubmitEvent, SyntheticEvent } from "react";
 
 interface Props {
+  /** Centres the message under the form, for a centred band. */
+  centred?: boolean;
   labels: {
     email: string;
     error: string;
+    errorInvalid: string;
     submit: string;
     success: string;
   };
   locale: Locale;
-  /** The footer's round arrow button, or the newsletter page's text button. */
-  variant: "footer" | "page";
 }
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "invalid" | "sending" | "success" | "error";
 
-export default function NewsletterForm({ labels, locale, variant }: Props) {
+/**
+ * The newsletter sign-up: the field and its button in one pill. Focused, the
+ * pill takes the text colour's outline and a soft glow of sun.
+ */
+export default function NewsletterForm({ centred, labels, locale }: Props) {
   const [status, setStatus] = useState<Status>("idle");
+  const id = useId();
+
+  // Shown under the form, in place of the browser's own bubble.
+  function reject(event: SyntheticEvent<HTMLInputElement>) {
+    event.preventDefault();
+    event.currentTarget.focus();
+    setStatus("invalid");
+  }
 
   async function subscribe(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -44,53 +56,42 @@ export default function NewsletterForm({ labels, locale, variant }: Props) {
     setStatus(ok ? "success" : "error");
   }
 
-  const footer = variant === "footer";
-
   return (
-    <form className="relative" onSubmit={subscribe}>
-      {/* The page's text button drops under the field when they don't both
-          fit (320px), rather than squeezing the field. */}
-      <div className={cn("flex gap-2", !footer && "flex-wrap")}>
+    <form className="relative w-full" onSubmit={subscribe}>
+      <div className="bg-surface ring-line focus-within:ring-fg flex items-center gap-2 rounded-full p-1.5 ring-1 transition-[box-shadow] duration-[180ms] focus-within:shadow-[0_0_0_6px_var(--sun-soft)]">
         <input
+          aria-describedby={`${id}-message`}
+          aria-invalid={status === "invalid" || undefined}
           aria-label={labels.email}
           autoComplete="email"
-          className={cn(
-            "text-dark placeholder:text-dark/40 min-w-0 rounded-full bg-white px-6 py-2.5 text-sm",
-            footer
-              ? "grow focus:outline-none"
-              : "focus:outline-primary-400 border-dark border"
-          )}
+          className="text-fg placeholder:text-subtle h-11 min-w-0 grow rounded-full bg-transparent ps-4 text-base outline-none focus-visible:outline-none sm:ps-5"
           name="email"
+          onChange={() => status === "invalid" && setStatus("idle")}
+          onInvalid={reject}
           placeholder={labels.email}
           required
           type="email"
         />
-        {footer ? (
-          <button
-            className="border-dark hover:bg-dark inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full border-[1.5px] p-2 transition duration-75 hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-30"
-            disabled={status === "sending"}
-            type="submit"
-          >
-            <span className="sr-only">{labels.submit}</span>
-            <ArrowRight aria-hidden="true" size={36} strokeWidth={1.5} />
-          </button>
-        ) : (
-          <button
-            className={buttonVariants({ variant: "fm" })}
-            disabled={status === "sending"}
-            type="submit"
-          >
-            {labels.submit}
-          </button>
-        )}
+        <button
+          className={buttonVariants({ variant: "fm" })}
+          disabled={status === "sending"}
+          type="submit"
+        >
+          {labels.submit}
+        </button>
       </div>
       {/* Below the form, out of the flow, so the layout doesn't move. */}
       <p
         aria-live="polite"
-        className="absolute inset-x-0 top-full mt-2 pl-6 text-sm"
+        className={cn(
+          "text-subtle absolute inset-x-0 top-full mt-3 text-sm",
+          centred ? "text-center" : "ps-6"
+        )}
+        id={`${id}-message`}
       >
         {status === "success" && labels.success}
         {status === "error" && labels.error}
+        {status === "invalid" && labels.errorInvalid}
       </p>
     </form>
   );

@@ -6,27 +6,21 @@ interface Props {
   id: string;
   subtitle?: string;
   title: string;
-  titleClass?: string;
 }
 
-const { id, subtitle, title, titleClass = "text-yellow-900" } = Astro.props;
+const { id, subtitle, title } = Astro.props;
 ---
 
-<section id={id} aria-label={title} class="my-16 sm:my-32">
-  <Container>
-    <div class="mx-auto max-w-2xl">
-      <h2
-        class:list={[
-          titleClass,
-          "mx-auto max-w-2xl text-center font-display text-4xl font-medium tracking-tighter sm:text-5xl",
-        ]}
-      >
-        {title}
-      </h2>
-      <p class="mt-6 text-center text-lg leading-8 text-gray-600">
-        {subtitle && <Fragment set:html={subtitle} />}
-      </p>
-    </div>
+<section id={id} aria-label={title} class="my-20 sm:my-32">
+  <Container class="max-w-7xl">
+    <h2 class="max-w-3xl text-h1">{title}</h2>
+    {
+      subtitle && (
+        <p class="mt-5 max-w-2xl text-lead text-subtle prose-links">
+          <Fragment set:html={subtitle} />
+        </p>
+      )
+    }
     <slot />
   </Container>
 </section>

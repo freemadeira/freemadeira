@@ -14,12 +14,8 @@ import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
 // The 2024 secondary button: darker text, lighter border on hover.
-const outline = buttonVariants({
-  className: "text-yellow-500 hover:border-yellow-300 hover:text-yellow-700",
-  variant: "atlantis-outline",
-});
-const linkClass =
-  "[&_a:not([data-slot])]:text-yellow-500 [&_a:not([data-slot])]:hover:text-yellow";
+const outline = buttonVariants({ variant: "atlantis-outline" });
+const linkClass = "prose-links text-lg leading-8";
 const perks = [
   {
     items: [m.layer3_access_1({}, { locale }), m.layer3_access_2({}, { locale })],
@@ -52,21 +48,19 @@ const perks = [
       alt={m.layer3_banner_alt({}, { locale })}
       widths={[768, 1536, 2720]}
       sizes="100vw"
-      class="mb-14"
+      class="mx-auto mt-2 mb-16 w-[calc(100%-2rem)] max-w-[76rem] rounded-card sm:w-[calc(100%-3rem)] lg:w-[calc(100%-4rem)]"
     />
 
-    <Container class:list={["max-w-4xl", linkClass]}>
-      <h2
-        class="mb-20 text-center text-2xl font-bold tracking-tight text-basalt"
-      >
+    <Container class:list={["max-w-3xl", linkClass]}>
+      <h1 class="rise mb-12 text-h1">
         {m.layer3_title({}, { locale })}
-      </h2>
+      </h1>
 
       {
         perks.map(({ items, title }) => (
           <>
-            <h3 class="text-xl font-bold">{title}</h3>
-            <ul class="mt-4 mb-10 list-inside list-disc space-y-2">
+            <h3 class="text-h3">{title}</h3>
+            <ul class="mt-4 mb-10 list-outside list-disc pl-5 text-subtle marker:text-subtle space-y-2">
               {items.map((item) => (
                 <li>{item}</li>
               ))}
@@ -75,8 +69,8 @@ const perks = [
         ))
       }
 
-      <h3 class="text-xl font-bold">{m.layer3_atlas_title({}, { locale })}</h3>
-      <ul class="mt-4 mb-8 list-inside list-disc space-y-2">
+      <h3 class="text-h3">{m.layer3_atlas_title({}, { locale })}</h3>
+      <ul class="mt-4 mb-8 list-outside list-disc pl-5 text-subtle marker:text-subtle space-y-2">
         <li>{m.layer3_atlas_1({}, { locale })}</li>
         <li set:html={m.layer3_atlas_2({}, { locale })} />
         <li>{m.layer3_atlas_3({}, { locale })}</li>
@@ -89,10 +83,10 @@ const perks = [
         {m.learn_more({}, { locale })}
       </a>
 
-      <h3 class="text-xl font-bold">
+      <h3 class="text-h3">
         {m.layer3_dinner_title({}, { locale })}
       </h3>
-      <ul class="mt-4 mb-8 list-inside list-disc space-y-2">
+      <ul class="mt-4 mb-8 list-outside list-disc pl-5 text-subtle marker:text-subtle space-y-2">
         <li>{m.layer3_dinner_1({}, { locale })}</li>
         <li>{m.layer3_dinner_2({}, { locale })}</li>
         <li>{m.layer3_dinner_3({}, { locale })}</li>
@@ -109,16 +103,14 @@ const perks = [
         </a>
       </div>
 
-      <div class="my-16 border-b sm:my-20"></div>
+      <div class="my-16 sm:my-24"></div>
 
-      <h2
-        class="mb-16 text-center text-2xl font-bold tracking-tight text-basalt"
-      >
+      <h2 class="mb-12 text-h1">
         {m.layer3_also_interested({}, { locale })}
       </h2>
 
-      <h3 class="text-xl font-bold">⛳ Holecoiner</h3>
-      <ul class="mt-4 mb-8 list-inside list-disc space-y-2">
+      <h3 class="text-h3">⛳ Holecoiner</h3>
+      <ul class="mt-4 mb-8 list-outside list-disc pl-5 text-subtle marker:text-subtle space-y-2">
         <li>{m.layer3_holecoiner_1({}, { locale })}</li>
         <li>{m.layer3_holecoiner_2({}, { locale })}</li>
         <li>{m.layer3_holecoiner_3({}, { locale })}</li>
@@ -131,8 +123,8 @@ const perks = [
         {m.learn_more({}, { locale })}
       </a>
 
-      <h3 class="mt-10 text-xl font-bold">🎯 Rise of Atlantis</h3>
-      <ul class="mt-4 mb-8 list-inside list-disc space-y-2">
+      <h3 class="mt-12 text-h3">🎯 Rise of Atlantis</h3>
+      <ul class="mt-4 mb-8 list-outside list-disc pl-5 text-subtle marker:text-subtle space-y-2">
         <li>{m.layer3_rise_1({}, { locale })}</li>
         <li>{m.layer3_rise_2({}, { locale })}</li>
       </ul>
@@ -144,10 +136,10 @@ const perks = [
         {m.learn_more({}, { locale })}
       </a>
 
-      <h3 class="mt-10 text-xl font-bold">
+      <h3 class="mt-12 text-h3">
         {m.layer3_meetup_title({}, { locale })}
       </h3>
-      <ul class="mt-4 mb-8 list-inside list-disc space-y-2">
+      <ul class="mt-4 mb-8 list-outside list-disc pl-5 text-subtle marker:text-subtle space-y-2">
         <li set:html={m.layer3_meetup_1({}, { locale })} />
         <li>{m.layer3_meetup_2({}, { locale })}</li>
         <li>{m.layer3_meetup_3({}, { locale })}</li>
@@ -162,55 +154,51 @@ const perks = [
         {m.layer3_meetup_confirm({}, { locale })}
       </a>
 
-      <h3 class="mt-10 text-xl font-bold">🍹 Bitcoin Bar Café</h3>
-      <ul class="mt-4 list-inside list-disc space-y-2">
+      <h3 class="mt-12 text-h3">🍹 Bitcoin Bar Café</h3>
+      <ul class="mt-4 list-outside list-disc pl-5 text-subtle marker:text-subtle space-y-2">
         <li set:html={m.layer3_bar_cafe_1({}, { locale })} />
         <li set:html={m.layer3_bar_cafe_2({}, { locale })} />
       </ul>
 
-      <p
-        class="mt-20 mb-10 text-center text-2xl font-bold tracking-tight text-basalt"
-      >
+      <p class="mt-20 mb-6 text-h2">
         {m.layer3_much_more({}, { locale })}
       </p>
       <p
-        class="text-center"
         set:html={m.layer3_satellite_events(
           { href: routes.satelliteEvents[locale] },
           { locale }
         )}
       />
 
-      <div class="my-16 border-b sm:my-20"></div>
+      <div class="my-16 sm:my-24"></div>
 
-      <p class="mb-10 text-center text-2xl font-bold tracking-tight text-basalt">
+      <p class="mb-6 text-h2">
         {m.layer3_booked_stay({}, { locale })}
       </p>
-      <p class="text-center">{m.layer3_name_dropping({}, { locale })}</p>
+      <p>{m.layer3_name_dropping({}, { locale })}</p>
     </Container>
 
-    <TravelPartnerLogos
-      partners={travelPartners.hotels}
-      class="mt-16 max-w-7xl"
-    />
+    <Container class="max-w-7xl">
+      <TravelPartnerLogos partners={travelPartners.hotels} class="mt-16" />
+    </Container>
 
-    <Container class:list={["max-w-4xl", linkClass]}>
+    <Container class:list={["max-w-3xl", linkClass]}>
       <p class="mt-16" set:html={m.layer3_discount({}, { locale })} />
 
-      <div class="mt-20 text-center">
+      <div class="mt-20">
         <p>{m.layer3_not_sure({}, { locale })}</p>
         <p
           set:html={m.layer3_plan_trip({ href: routes.plan[locale] }, { locale })}
         />
       </div>
 
-      <div class="my-16 border-b sm:my-20"></div>
+      <div class="my-16 sm:my-24"></div>
 
-      <p class="mb-10 text-center text-2xl font-bold tracking-tight text-basalt">
+      <p class="mb-6 text-h2">
         {m.island_welcome({}, { locale })}
       </p>
       <p set:html={m.island_tips({}, { locale })} />
-      <p class="mt-10" set:html={m.island_contact({}, { locale })} />
+      <p class="mt-10 mb-24" set:html={m.island_contact({}, { locale })} />
     </Container>
   </BackgroundEffect>
 </Layout>

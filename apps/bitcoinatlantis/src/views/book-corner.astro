@@ -22,12 +22,8 @@ const locale = toLocale(Astro.currentLocale);
       title={m.book_corner_title({}, { locale })}
       subtitle={m.book_corner_subtitle({}, { locale })}
     />
-    <Container class="mt-14">
-      <div
-        class="mx-auto flex max-w-7xl flex-wrap place-content-center gap-x-32 gap-y-12 md:gap-x-16 md:gap-y-16 lg:gap-x-32"
-      >
-        <TeamGrid people={bookCornerAuthors} showSocials />
-      </div>
+    <Container class="max-w-7xl pb-24">
+      <TeamGrid people={bookCornerAuthors} showSocials />
     </Container>
   </BackgroundEffect>
 </Layout>

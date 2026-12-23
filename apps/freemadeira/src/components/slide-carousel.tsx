@@ -6,18 +6,17 @@ import {
   useCarousel,
 } from "@freemadeira/ui/components/carousel";
 import type { CarouselApi } from "@freemadeira/ui/components/carousel";
-import { cn } from "cn";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { externalLinkProps } from "@/lib/links";
-import { containerWrapper, heading } from "@/lib/typography";
+import { containerWrapper } from "@/lib/typography";
 
 export interface Slide {
   buttons: { href: string; label: string; light?: boolean }[];
   /** An optimised image from getImage(). */
   image: { sizes: string; src: string; srcset: string };
-  /** Madeira's slides: a semibold heading over large body text. */
+  /** Madeira's slides: their heading, under a short title that isn't shown. */
   subtitle?: string;
   text: string;
   title: string;
@@ -33,7 +32,7 @@ interface Props {
 const AUTOPLAY_MS = 10_000;
 
 const arrowButton =
-  "inline-flex cursor-pointer items-center justify-center rounded-full border-[1.5px] border-white p-2 text-white transition duration-75 hover:bg-white hover:text-dark active:scale-95 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-white";
+  "inline-flex size-12 cursor-pointer items-center justify-center rounded-full bg-white/16 text-white backdrop-blur-md backdrop-saturate-150 transition-colors hover:bg-white/30 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-white/16";
 
 function Controls({
   nextLabel,
@@ -42,19 +41,15 @@ function Controls({
   const { canScrollNext, canScrollPrev, scrollNext, scrollPrev } =
     useCarousel();
   return (
-    <div className={cn(containerWrapper, "absolute inset-x-0 bottom-14")}>
-      <div className="flex gap-3 md:justify-center md:gap-4">
+    <div className="absolute right-5 bottom-5 sm:right-8 sm:bottom-8 lg:right-12 lg:bottom-12">
+      <div className="flex gap-2">
         <button
           className={arrowButton}
           disabled={!canScrollPrev}
           onClick={scrollPrev}
           type="button"
         >
-          <ArrowLeft
-            aria-hidden="true"
-            className="size-7 sm:size-8"
-            strokeWidth={1.5}
-          />
+          <ArrowLeft aria-hidden="true" className="size-5" strokeWidth={1.75} />
           <span className="sr-only">{previousLabel}</span>
         </button>
         <button
@@ -65,8 +60,8 @@ function Controls({
         >
           <ArrowRight
             aria-hidden="true"
-            className="size-7 sm:size-8"
-            strokeWidth={1.5}
+            className="size-5"
+            strokeWidth={1.75}
           />
           <span className="sr-only">{nextLabel}</span>
         </button>
@@ -76,7 +71,7 @@ function Controls({
 }
 
 /**
- * Full-height photo slides. They advance every ten seconds and pause while
+ * Framed photo slides, inside the page's gutter. They advance every ten seconds and pause while
  * the pointer is over them, or for two rounds after someone uses the arrows.
  */
 export default function SlideCarousel({
@@ -112,75 +107,61 @@ export default function SlideCarousel({
   }, [api, hovering, pausedUntil]);
 
   return (
-    <Carousel
-      aria-label={label}
-      className="relative"
-      onClickCapture={() => setPausedUntil(Date.now() + AUTOPLAY_MS * 2)}
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      setApi={setApi}
-    >
-      <CarouselContent className="ml-0">
-        {slides.map((slide) => (
-          <CarouselItem className="flex pl-0" key={slide.title}>
-            {/* At least the screen's height, and taller when the text needs
-                it, so it never runs under the arrows. Every slide stretches
-                to the tallest. */}
-            <div className="relative isolate flex min-h-screen w-full flex-col pt-14 pb-10 text-white select-none sm:pt-16 sm:pb-14">
-              <img
-                alt=""
-                className="absolute inset-0 -z-10 size-full object-cover"
-                decoding="async"
-                draggable={false}
-                loading="lazy"
-                sizes={slide.image.sizes}
-                src={slide.image.src}
-                srcSet={slide.image.srcset}
-              />
-              <div className="absolute inset-0 -z-10 bg-black/60 md:bg-transparent md:bg-linear-to-r md:from-black/60 md:via-black/50 md:to-black/20" />
-              <div className={cn(containerWrapper, "flex grow flex-col")}>
-                <div className="relative z-10 flex grow flex-col gap-8">
-                  <p className="flex items-center text-lg leading-[150%]">
-                    {slide.title}
+    <div className={containerWrapper}>
+      <Carousel
+        aria-label={label}
+        className="rounded-frame relative overflow-hidden"
+        onClickCapture={() => setPausedUntil(Date.now() + AUTOPLAY_MS * 2)}
+        onMouseEnter={() => setHovering(true)}
+        onMouseLeave={() => setHovering(false)}
+        setApi={setApi}
+      >
+        <CarouselContent className="ml-0">
+          {slides.map((slide) => (
+            <CarouselItem className="flex pl-0" key={slide.title}>
+              {/* Tall, and taller when the text needs it, so it never runs
+                  under the arrows. Every slide stretches to the tallest. */}
+              <div className="relative isolate flex min-h-[min(86svh,46rem)] w-full flex-col justify-end px-6 pt-24 pb-24 text-white select-none sm:px-10 sm:pb-28 lg:px-14 lg:pb-14">
+                <img
+                  alt=""
+                  className="absolute inset-0 -z-10 size-full object-cover"
+                  decoding="async"
+                  draggable={false}
+                  // Once the carousel runs, the next slides load ahead of their turn.
+                  loading={api ? "eager" : "lazy"}
+                  sizes={slide.image.sizes}
+                  src={slide.image.src}
+                  srcSet={slide.image.srcset}
+                />
+                <div className="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/45 to-black/5 lg:bg-linear-to-tr lg:from-black/75 lg:via-black/35 lg:to-transparent" />
+                <div className="flex w-full flex-col items-start gap-5 md:w-4/5 lg:w-3/5 xl:w-1/2">
+                  <h2 className={slide.subtitle ? "text-h2" : "text-h1"}>
+                    {slide.subtitle ?? slide.title}
+                  </h2>
+                  <p className="text-lead text-pretty text-white/85">
+                    {slide.text}
                   </p>
-                  {/* Even padding above and below keeps the text clear of
-                      the arrows, 56px from the bottom, without moving it off
-                      centre. */}
-                  <div className="flex w-full grow flex-col justify-center gap-6 py-20 sm:py-17 md:w-4/5 lg:w-3/5">
-                    {slide.subtitle ? (
-                      <>
-                        <h2 className={cn(heading.h4, "font-semibold")}>
-                          {slide.subtitle}
-                        </h2>
-                        <p className="text-[length:clamp(1.5rem,7.7vw,1.875rem)] leading-[1.2] text-pretty">
-                          {slide.text}
-                        </p>
-                      </>
-                    ) : (
-                      <h2 className={heading.h4}>{slide.text}</h2>
-                    )}
-                    <div className="flex flex-wrap gap-4">
-                      {slide.buttons.map((button) => (
-                        <a
-                          className={buttonVariants({
-                            variant: button.light ? "fm-outline-light" : "fm",
-                          })}
-                          href={button.href}
-                          key={button.href}
-                          {...externalLinkProps(button.href)}
-                        >
-                          {button.label}
-                        </a>
-                      ))}
-                    </div>
+                  <div className="mt-2 flex flex-wrap gap-3">
+                    {slide.buttons.map((button) => (
+                      <a
+                        className={buttonVariants({
+                          variant: button.light ? "fm-outline-light" : "fm",
+                        })}
+                        href={button.href}
+                        key={button.href}
+                        {...externalLinkProps(button.href)}
+                      >
+                        {button.label}
+                      </a>
+                    ))}
                   </div>
                 </div>
               </div>
-            </div>
-          </CarouselItem>
-        ))}
-      </CarouselContent>
-      <Controls nextLabel={nextLabel} previousLabel={previousLabel} />
-    </Carousel>
+            </CarouselItem>
+          ))}
+        </CarouselContent>
+        <Controls nextLabel={nextLabel} previousLabel={previousLabel} />
+      </Carousel>
+    </div>
   );
 }

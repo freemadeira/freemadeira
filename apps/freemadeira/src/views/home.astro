@@ -1,20 +1,22 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
-import { Image } from "astro:assets";
+import { buttonVariants } from "@freemadeira/ui/components/button";
+import { getImage, Image } from "astro:assets";
+import { cn } from "cn";
+import { Pause, Play } from "lucide-react";
 
 import bitcoinAtlantisImage from "@/assets/images/carousel/bitcoin-atlantis.jpg";
 import madeiraImage from "@/assets/images/carousel/madeira.jpg";
 import sovereignIndividualImage from "@/assets/images/carousel/o-individuo-soberano.jpg";
 import shopImage from "@/assets/images/carousel/shop.jpg";
 import merchantMap from "@/assets/images/merchant-map-light.png";
-import Coin from "@/assets/illustrations/coin.svg";
-import HandCoin from "@/assets/illustrations/hand-coin.svg";
-import PortalHands from "@/assets/illustrations/portal-hands.svg";
+import filmUrl from "@/assets/video/madeira.mp4?url";
+import filmPoster from "@/assets/video/poster.jpg";
+import Brilho from "@/components/brilho.astro";
 import Container from "@/components/container.astro";
 import Contribute from "@/components/contribute.astro";
 import DiscreetLink from "@/components/discreet-link.astro";
 import EventRow from "@/components/event-row.astro";
-import Hero from "@/components/hero.astro";
 import PartnerLogos from "@/components/partner-logos.astro";
 import SlideCarousel from "@/components/slide-carousel";
 import { upcomingEvents } from "@/data/events";
@@ -22,7 +24,7 @@ import { links, organisation } from "@/data/organisation";
 import { routes } from "@/i18n/routes";
 import Layout from "@/layouts/base-layout.astro";
 import { slideImage } from "@/lib/images";
-import { heading } from "@/lib/typography";
+import { externalLinkProps } from "@/lib/links";
 import { m } from "@/paraglide/messages.js";
 
 const locale = toLocale(Astro.currentLocale);
@@ -32,6 +34,11 @@ const atlantisRecap = {
   en: "https://bitcoinatlantis.com/en/recap",
   pt: "https://bitcoinatlantis.com/retrospetiva",
 }[locale];
+// The film's first frame, shown until it plays, and instead of it with
+// reduced motion.
+// Phones get the default size, so both buttons and the film's pause fit a row.
+const compact = "max-sm:h-[46px] max-sm:gap-2 max-sm:px-[22px] max-sm:text-base";
+const poster = await getImage({ quality: 70, src: filmPoster, width: 1600 });
 
 const slides = [
   {
@@ -78,38 +85,90 @@ const slides = [
 ];
 ---
 
-<Layout description={m.site_description({}, t)} paths={routes.home}>
-  <Hero illustration={PortalHands} title={m.home_hero_title({}, t)}>
-    {m.home_hero_text({}, t)}
-  </Hero>
+<Layout description={m.site_description({}, t)} film paths={routes.home}>
+  {/* The film: Madeira from the air, full-bleed, under the header. */}
+  <section
+    class="relative isolate flex min-h-[min(100svh,58rem)] flex-col justify-end overflow-hidden bg-night text-white"
+  >
+    <video
+      aria-hidden="true"
+      class="absolute inset-0 -z-20 size-full object-cover"
+      data-film
+      disablepictureinpicture
+      loop
+      muted
+      playsinline
+      poster={poster.src}
+      preload="metadata"
+      src={filmUrl}
+    >
+    </video>
+    <div
+      class="absolute inset-0 -z-10 bg-linear-to-t from-black/80 via-black/25 to-black/45 lg:bg-[linear-gradient(to_top,rgb(0_0_0/0.75),rgb(0_0_0/0.15)_55%,rgb(0_0_0/0.4)),linear-gradient(to_right,rgb(0_0_0/0.35),transparent_65%)]"
+    >
+    </div>
+    <Container class="gap-9 pt-40 pb-10 sm:pb-14 lg:pb-16">
+      <div class="flex max-w-4xl flex-col items-start gap-6">
+        <h1 class="rise text-display">{m.home_hero_title({}, t)}</h1>
+        <p class="rise text-lead max-w-xl text-white/85" style="--i:1">
+          {m.home_hero_text({}, t)}
+        </p>
+      </div>
+      <div class="rise flex items-end justify-between gap-4" style="--i:2">
+        <div class="flex flex-wrap gap-3">
+          <a
+            class={cn(buttonVariants({ size: "lg", variant: "fm" }), compact)}
+            href={links.learn}
+            {...externalLinkProps(links.learn)}
+          >
+            {m.nav_learn({}, t)}
+          </a>
+          <a
+            class={cn(
+              buttonVariants({ size: "lg", variant: "fm-outline-light" }),
+              compact
+            )}
+            href={links.apoio[locale]}
+            {...externalLinkProps(links.apoio[locale])}
+          >
+            {m.nav_apoio({}, t)}
+          </a>
+        </div>
+        {/* Shown once the script below can drive the film. */}
+        <button
+          aria-label={m.home_film_play({}, t)}
+          class="hidden size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/16 backdrop-blur-md backdrop-saturate-150 transition-colors hover:bg-white/30 active:scale-[0.98] data-[ready]:inline-flex"
+          data-film-toggle
+          data-pause={m.home_film_pause({}, t)}
+          data-play={m.home_film_play({}, t)}
+          type="button"
+        >
+          <Pause aria-hidden="true" className="film-pause size-4" fill="currentColor" />
+          <Play aria-hidden="true" className="film-play size-4" fill="currentColor" />
+        </button>
+      </div>
+    </Container>
+  </section>
+
+  <Container
+    class="my-24 gap-10 sm:my-32 lg:flex-row lg:items-end lg:justify-between lg:gap-16"
+  >
+    <h2 class="text-h1 max-w-3xl">{m.home_education_title({}, t)}</h2>
+    <div class="flex max-w-md flex-col items-start gap-6 lg:pb-2">
+      <p class="text-lead text-subtle">{m.home_education_text({}, t)}</p>
+      <DiscreetLink href={links.learn}>
+        {m.footer_education_materials({}, t)}
+      </DiscreetLink>
+    </div>
+  </Container>
 
   {
     events.length > 0 && (
-      <div class="mb-16">
+      <div class="mb-24 sm:mb-32">
         <EventRow events={events} title={m.events_upcoming({}, t)} />
       </div>
     )
   }
-
-  <Container class="my-24 sm:my-22">
-    <div
-      class="relative z-0 flex flex-col justify-around gap-6 overflow-hidden bg-bridal-50 p-6 pt-28 sm:p-12 lg:flex-row lg:gap-8 lg:p-16 xl:p-28"
-    >
-      <Coin
-        aria-hidden="true"
-        class="absolute top-0 left-0 -z-10 fill-mountain-mist-200 p-8 sm:top-1/2 sm:right-0 sm:h-[140%] sm:translate-x-44 sm:-translate-y-1/2"
-      />
-      <div class="flex w-full max-w-2xl flex-col gap-4 sm:gap-8 lg:w-3/5 lg:max-w-none">
-        <p class="flex items-center text-lg leading-[150%]">
-          {m.home_education_tag({}, t)}
-        </p>
-        <h2 class={heading.h3}>{m.home_education_title({}, t)}</h2>
-      </div>
-      <div class="mb-2 flex w-full max-w-xl flex-col justify-end gap-8 lg:w-2/5">
-        <p>{m.home_education_text({}, t)}</p>
-      </div>
-    </div>
-  </Container>
 
   <SlideCarousel
     client:visible
@@ -119,53 +178,84 @@ const slides = [
     slides={slides}
   />
 
-  <Container class="my-20 sm:my-28">
-    <p class="flex items-center text-lg leading-[150%]">
-      {m.home_about_tag({}, t)}
-    </p>
-    <div
-      class="flex flex-col-reverse items-end lg:flex-row lg:gap-24 xl:gap-48"
+  <Container class="my-24 items-start gap-8 sm:my-32">
+    <h2
+      class="max-w-5xl text-[clamp(1.75rem,4vw,3.25rem)] leading-[1.1] font-medium tracking-[-0.035em] text-balance"
     >
-      <div class="flex h-full w-full flex-col justify-end gap-12 lg:w-4/7">
-        <div class="grow">
-          <h2 class={heading.h3}>{m.home_about_title({}, t)}</h2>
-        </div>
-        <DiscreetLink href={routes.about[locale]}>
-          {m.home_about_button({}, t)}
-        </DiscreetLink>
-      </div>
-      <HandCoin
-        aria-hidden="true"
-        class="mx-auto mt-14 mb-10 h-auto w-full max-w-md lg:my-0 lg:w-3/7 lg:max-w-none"
-      />
-    </div>
+      {m.home_about_title({}, t)}
+    </h2>
+    <DiscreetLink href={routes.about[locale]}>
+      {m.home_about_button({}, t)}
+    </DiscreetLink>
   </Container>
 
-  <Container class="flex-col md:flex-row">
-    <div
-      class="flex w-full flex-col gap-4 bg-bridal-700 px-6 py-9 text-white sm:px-10 sm:py-12 md:w-1/2 lg:px-16 lg:py-20 xl:px-28"
-    >
-      <h2 class={heading.h5}>{m.home_merchants_title({}, t)}</h2>
-      <p>{m.home_merchants_text({}, t)}</p>
-      <a
-        class="w-fit underline decoration-1 underline-offset-6 hover:text-primary-500"
-        href={`mailto:${organisation.email}`}
-      >
-        {m.send_email({}, t)}
-      </a>
-    </div>
-    <div class="relative h-64 w-full sm:h-80 md:h-auto md:w-1/2">
+  <Container class="items-center gap-12 lg:flex-row lg:gap-20">
+    <div class="relative isolate w-full p-4 sm:p-8 lg:w-1/2 lg:p-10">
+      <Brilho class="brilho-media" />
       <Image
         alt={m.home_merchants_map({}, t)}
-        class="absolute inset-0 size-full object-cover"
-        sizes="(max-width: 640px) 100vw, 50vw"
+        class="aspect-4/3 w-full rounded-card object-cover"
+        sizes="(max-width: 1024px) 100vw, 50vw"
         src={merchantMap}
         width={1280}
         widths={[640, 960, 1280]}
       />
+    </div>
+    <div class="flex w-full flex-col items-start gap-6 lg:w-1/2 lg:max-w-xl">
+      <h2 class="text-h1">{m.home_merchants_title({}, t)}</h2>
+      <p class="text-lead text-subtle">{m.home_merchants_text({}, t)}</p>
+      <DiscreetLink href={`mailto:${organisation.email}`}>
+        {m.send_email({}, t)}
+      </DiscreetLink>
     </div>
   </Container>
 
   <PartnerLogos layout="marquee" />
   <Contribute />
 </Layout>
+
+<script>
+  // The film plays only for those who haven't asked for less motion; with
+  // reduced motion, or without JavaScript, the poster stays.
+  const film = document.querySelector<HTMLVideoElement>("[data-film]");
+  const toggle = document.querySelector<HTMLButtonElement>("[data-film-toggle]");
+
+  if (film && toggle) {
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const show = () => {
+      const playing = !film.paused;
+      toggle.toggleAttribute("data-playing", playing);
+      toggle.setAttribute(
+        "aria-label",
+        (playing ? toggle.dataset.pause : toggle.dataset.play) ?? ""
+      );
+    };
+    film.addEventListener("play", show);
+    film.addEventListener("pause", show);
+    toggle.addEventListener("click", () => {
+      if (film.paused) {
+        void film.play();
+      } else {
+        film.pause();
+      }
+    });
+    toggle.toggleAttribute("data-ready", true);
+    if (!still.matches) {
+      film.play().catch(() => {
+        // Autoplay refused: the poster stays, and the button can start it.
+      });
+    }
+    show();
+  }
+</script>
+
+<style>
+  /* The icons are React's markup, so they don't carry the scope. */
+  [data-film-toggle] :global(.film-pause),
+  [data-film-toggle][data-playing] :global(.film-play) {
+    display: none;
+  }
+  [data-film-toggle][data-playing] :global(.film-pause) {
+    display: block;
+  }
+</style>

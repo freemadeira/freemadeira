@@ -9,7 +9,6 @@ import ReaderToggle from "@/components/reader-toggle.astro";
 import Layout from "@/layouts/base-layout.astro";
 import { names, postDate } from "@/lib/blog";
 import type { PostPage } from "@/lib/blog";
-import { heading } from "@/lib/typography";
 import { m } from "@/paraglide/messages.js";
 
 interface Props {
@@ -70,19 +69,19 @@ const back = blogPath(locale);
       <article class="mt-10 mb-24 flex flex-col gap-12 sm:mt-16">
         <Container class="gap-8" size="tighter">
           <a
-            class="flex w-fit items-center gap-2 text-sm hover:text-bridal-700"
+            class="flex w-fit items-center gap-2 text-sm text-subtle transition-colors hover:text-fg"
             href={back}
           >
             <ArrowLeft aria-hidden="true" size={16} />
             {m.blog_all_posts({}, t)}
           </a>
           <div class="@container flex flex-col gap-6">
-            <h1 class:list={[heading.h3, "wrap-break-word hyphens-auto"]}>
-              {post.title}
-            </h1>
-            {post.summary && <p class={heading.h6}>{post.summary}</p>}
+            <h1 class="text-h1 wrap-break-word hyphens-auto">{post.title}</h1>
+            {post.summary && (
+              <p class="text-lead text-subtle">{post.summary}</p>
+            )}
           </div>
-          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-mountain-mist-700">
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-subtle">
             {authors.length > 0 && (
               <p class="flex items-center gap-3">
                 <span class="flex -space-x-2">
@@ -91,7 +90,7 @@ const back = blogPath(locale);
                     .map((author) => (
                       <img
                         alt=""
-                        class="size-8 rounded-full border-2 border-white object-cover night:brightness-90"
+                        class="size-8 rounded-full border-2 border-page object-cover night:brightness-90"
                         height="32"
                         loading="lazy"
                         referrerpolicy="no-referrer"
@@ -125,7 +124,7 @@ const back = blogPath(locale);
           <Container size="tighter">
             <img
               alt={post.cover.alt}
-              class="aspect-3/2 w-full object-cover night:brightness-90"
+              class="aspect-3/2 w-full rounded-card object-cover night:brightness-90"
               decoding="async"
               fetchpriority="high"
               height={post.cover.height}
@@ -145,11 +144,11 @@ const back = blogPath(locale);
         </Container>
 
         <Container class="gap-8" size="tighter">
-          <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 border-t border-current pt-8 reader:max-w-2xl">
+          <div class="mx-auto flex w-full max-w-3xl flex-col gap-6 border-t border-line pt-8 reader:max-w-2xl">
             {post.topics.length > 0 && (
-              <ul class="flex flex-wrap gap-2.5">
+              <ul class="flex flex-wrap gap-1.5">
                 {post.topics.map((topic) => (
-                  <li class="bg-primary-400 px-2.5 py-2 text-sm leading-2.5 font-medium text-dark">
+                  <li class="rounded-full bg-sun-soft px-3 py-1.5 text-sm leading-none font-medium">
                     {topic}
                   </li>
                 ))}
@@ -157,7 +156,7 @@ const back = blogPath(locale);
             )}
             <div class="flex flex-wrap justify-between gap-4">
               <a
-                class="flex items-center gap-2 hover:text-bridal-700"
+                class="flex items-center gap-2 text-subtle transition-colors hover:text-fg"
                 href={back}
               >
                 <ArrowLeft aria-hidden="true" size={18} />
@@ -165,7 +164,7 @@ const back = blogPath(locale);
               </a>
               {translation && (
                 <a
-                  class="underline decoration-1 underline-offset-6 hover:text-bridal-700"
+                  class="link-brand"
                   href={paths[translation]}
                   hreflang={translation}
                   lang={translation}
@@ -186,13 +185,13 @@ const back = blogPath(locale);
         title={m.blog_not_found({}, t)}
       >
         <Container class="my-24 gap-8" size="tighter">
-          <h1 class={heading.h4}>{m.blog_not_found({}, t)}</h1>
+          <h1 class="text-h1">{m.blog_not_found({}, t)}</h1>
           <a
-            class="flex w-fit items-center gap-2 underline decoration-1 underline-offset-6"
+            class="flex w-fit items-center gap-2 font-medium"
             href={back}
           >
             <ArrowLeft aria-hidden="true" size={18} />
-            {m.blog_all_posts({}, t)}
+            <span class="link-brand">{m.blog_all_posts({}, t)}</span>
           </a>
         </Container>
       </Layout>
@@ -202,19 +201,10 @@ const back = blogPath(locale);
 <style>
   @reference "../styles/global.css";
 
-  /* A reading theme recolours the post through the palette it already uses. */
-  :global(html[data-reader]) article {
-    --color-mountain-mist-200: var(--reader-rule);
-    --color-mountain-mist-500: var(--reader-muted);
-    --color-mountain-mist-700: var(--reader-muted);
-    --color-bridal-50: var(--reader-tint);
-    --color-bridal-700: var(--reader-accent);
-    --color-white: var(--reader-paper);
-    color: var(--reader-ink);
-  }
-
-  /* The post's HTML comes from the indexer, so it's styled by tag. Reading
-     themes set it in Literata, a little looser and narrower, like a book. */
+  /* The post's HTML comes from the indexer, so it's styled by tag, in the
+     brand's colours, which a reading theme (reader-toggle.astro) remaps.
+     Reading themes set it in Literata, a little looser and narrower, like a
+     book. */
   .article {
     @apply text-lg leading-[1.7] reader:font-serif reader:leading-[1.75] reader:text-pretty reader:hyphens-auto sm:reader:text-[1.1875rem];
 
@@ -222,19 +212,19 @@ const back = blogPath(locale);
       @apply mt-6;
     }
     & :global(:is(h2, h3, h4, h5, h6)) {
-      @apply font-sans;
+      @apply font-sans text-balance;
     }
     & :global(h2) {
-      @apply mt-14 text-[28px] leading-[36px] font-medium sm:text-[32px] sm:leading-[40px];
+      @apply mt-14 text-h2;
     }
     & :global(h3) {
-      @apply mt-10 text-2xl leading-[32px] font-medium;
+      @apply mt-10 text-[1.5rem] leading-[1.25] font-[550] tracking-[-0.022em];
     }
     & :global(:is(h4, h5, h6)) {
-      @apply mt-8 text-xl font-medium;
+      @apply mt-8 text-xl font-[550];
     }
     & :global(a) {
-      @apply underline decoration-1 underline-offset-4 hover:text-bridal-700;
+      @apply link-brand;
     }
     & :global(:is(ul, ol)) {
       @apply flex flex-col gap-2 pl-6;
@@ -245,53 +235,54 @@ const back = blogPath(locale);
     & :global(ol) {
       @apply list-decimal;
     }
-    & :global(blockquote:not(.pull-quote)) {
-      @apply border-l-4 border-primary-400 pl-5 text-mountain-mist-700 reader:italic;
+    & :global(li::marker) {
+      @apply text-subtle;
     }
-    /* A line set apart: bold capitals under a corner bracket, which keeps
-       to the column's edge so phones lose little width to it. In the post's
-       ink, and in sans like the headings, whatever the reading theme.
-       Capitals break unevenly when balanced or hyphenated, so it does
-       neither. */
+    & :global(blockquote:not(.pull-quote)) {
+      @apply border-l-2 border-sun pl-5 text-subtle reader:italic;
+    }
+    /* A line set apart, under a corner bracket of sun that keeps to the
+       column's edge, so phones lose little width to it. In the post's ink,
+       and in sans like the headings, whatever the reading theme. */
     & :global(.pull-quote) {
-      @apply relative my-10 pt-4 pl-9 font-sans text-lg leading-normal font-bold tracking-[0.02em] text-wrap uppercase hyphens-manual sm:my-14 sm:pt-5 sm:pl-16;
+      @apply relative my-10 pt-4 pl-9 font-sans text-[1.5rem] leading-[1.3] font-medium tracking-[-0.02em] text-balance hyphens-manual sm:my-14 sm:pt-5 sm:pl-16 sm:text-[1.75rem];
     }
     & :global(.pull-quote::before) {
-      @apply absolute top-0 left-0 size-6 border-t-4 border-l-4 border-primary-400 sm:size-10;
+      @apply absolute top-0 left-0 size-6 border-t-4 border-l-4 border-sun sm:size-10;
       content: "";
     }
-    /* Highlighted words: a highlighter's band over their lower part, carried
-       onto each line they wrap to. Dimmed at night, under light ink. */
+    /* Highlighted words: a band of sun over their lower part, carried onto
+       each line they wrap to. Dimmed in the dark, under light ink. */
     & :global(mark) {
-      @apply bg-transparent px-[0.1em] text-inherit [--band:var(--color-primary-400)] night:[--band:color-mix(in_oklab,var(--color-primary-400)_32%,transparent)];
+      @apply bg-transparent px-[0.1em] text-inherit [--band:var(--color-sun)] dark:[--band:color-mix(in_oklab,var(--color-sun)_34%,transparent)] night:[--band:color-mix(in_oklab,var(--color-sun)_32%,transparent)];
       background-image: linear-gradient(transparent 40%, var(--band) 40%);
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
     }
     & :global(:not(pre) > code) {
-      @apply bg-bridal-50 px-1.5 py-0.5 text-base;
+      @apply rounded-md bg-surface-2 px-1.5 py-0.5 text-base;
     }
     & :global(pre) {
-      @apply overflow-x-auto bg-dark p-5 text-base leading-normal text-white reader:bg-bridal-50 reader:text-current;
+      @apply overflow-x-auto rounded-input bg-surface-2 p-5 text-base leading-normal;
     }
     & :global(figure) {
       @apply my-10 flex flex-col gap-3;
     }
     & :global(img) {
-      @apply h-auto w-full night:brightness-90;
+      @apply h-auto w-full rounded-card night:brightness-90;
     }
     & :global(figcaption) {
-      @apply text-sm text-mountain-mist-500;
+      @apply text-sm text-subtle;
     }
     & :global(hr) {
-      @apply my-12 border-mountain-mist-200;
+      @apply my-12 border-line;
     }
     /* A wide table scrolls on its own instead of widening the page. */
     & :global(table) {
       @apply block w-full overflow-x-auto border-collapse text-base;
     }
     & :global(:is(th, td)) {
-      @apply border-b border-mountain-mist-200 px-3 py-2 text-left whitespace-nowrap;
+      @apply border-b border-line px-3 py-2 text-left whitespace-nowrap;
     }
     & :global(th) {
       @apply font-medium;

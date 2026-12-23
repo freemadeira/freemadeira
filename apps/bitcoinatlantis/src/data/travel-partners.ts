@@ -71,6 +71,7 @@ export const travelPartners: Record<
   transportation: [
     {
       logo: madeiraRentLogo,
+      mono: "invert",
       name: "Madeira Rent",
       sizeMultiplier: 1.3,
       url: "https://www.madeirarent.pt/",
@@ -86,6 +87,7 @@ export const travelPartners: Record<
     },
     {
       logo: way2MadeiraLogo,
+      mono: "invert",
       name: "Way2Madeira",
       url: "https://way2madeira-rent.pt/",
     },

@@ -9,9 +9,9 @@ import {
   toLocale,
 } from "@freemadeira/i18n";
 
-import logoVertical from "@/assets/logos/logo-vertical.svg";
-import logo from "@/assets/logos/logo.svg";
+import AtlantisLogo from "@/components/atlantis-logo.astro";
 import Banner from "@/components/banner.astro";
+import FreeMadeiraLogo from "@/components/free-madeira-logo.astro";
 import PageHead from "@/components/page-head.astro";
 import { SiteHeader } from "@/components/site-header";
 import type { HeaderLink } from "@/components/site-header";
@@ -22,11 +22,13 @@ import { m } from "@/paraglide/messages.js";
 
 interface Props {
   description: string;
+  /** The page opens on full-bleed media: the header sits over it, in white. */
+  overMedia?: boolean;
   route: Route;
   title: string;
 }
 
-const { description, route, title } = Astro.props;
+const { description, overMedia = false, route, title } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const paths = routes[route];
 const other = locales.find((alternate) => alternate !== locale) ?? defaultLocale;
@@ -48,19 +50,25 @@ const links = [
   link("artGallery", m.nav_art_gallery({}, { locale }), true),
   link("sketches", m.nav_sketches({}, { locale }), true),
   link("venueMap", m.nav_venue_map({}, { locale }), true),
-].map((item) => ({ ...item, label: item.label.toUpperCase() }));
+];
 ---
 
 <!doctype html>
-<html lang={htmlLang[locale]} class="bg-white antialiased">
+<html lang={htmlLang[locale]} class="antialiased">
   <head>
     <PageHead description={description} route={route} title={title} />
   </head>
-  <body class="flex min-h-dvh flex-col">
+  <body class="flex min-h-dvh flex-col bg-page text-fg">
     {/* The banner and header stick together, so the header sits right under
         the banner however many lines it takes. At most a screen tall: an open
         phone menu scrolls inside it. */}
-    <div data-sticky-top class="sticky top-0 z-50 mb-4 flex max-h-dvh flex-col">
+    <div
+      data-sticky-top
+      class:list={[
+        "sticky top-0 z-50 flex max-h-dvh flex-col",
+        !overMedia && "mb-4",
+      ]}
+    >
       <Banner />
       <SiteHeader
         client:idle
@@ -69,6 +77,8 @@ const links = [
         labels={{
           menu: m.nav_open_menu({}, { locale }),
           more: m.nav_more({}, { locale }),
+          organisedBy: m.endorsement_organised_by({}, { locale }),
+          theme: m.theme_toggle({}, { locale }),
         }}
         language={{
           href: paths[other],
@@ -77,24 +87,16 @@ const links = [
           lang: htmlLang[other],
         }}
         links={links}
-        logo={{
-          horizontal: {
-            height: logo.height,
-            src: logo.src,
-            width: logo.width,
-          },
-          vertical: {
-            height: logoVertical.height,
-            src: logoVertical.src,
-            width: logoVertical.width,
-          },
-        }}
+        overMedia={overMedia}
         logoHref={routes.home[locale]}
         cta={{
           href: routes.waitlist[locale],
           label: m.nav_waitlist({}, { locale }),
         }}
-      />
+      >
+        <AtlantisLogo slot="logo" class="h-full w-auto" />
+        <FreeMadeiraLogo slot="endorsement" class="h-full w-auto" />
+      </SiteHeader>
     </div>
     <script is:inline>
       // In-page links land below the banner and header (scroll-padding-top in

@@ -1,31 +1,35 @@
 ---
 import { defaultLocale, htmlLang, locales, toLocale } from "@freemadeira/i18n";
+import { ogPath } from "@freemadeira/og/path";
+import { themeScript } from "@freemadeira/ui/lib/theme";
 
 import { routes } from "@/i18n/routes";
 import type { Route } from "@/i18n/routes";
-import { m } from "@/paraglide/messages.js";
 
 interface Props {
   description: string;
-  /** The social preview's text and image path; the site's own by default. */
-  og?: { description: string; image: string };
+  /** The path of a social image drawn by hand, instead of the page's own. */
+  ogImage?: string;
   route: Route;
   title: string;
 }
 
-const { description, og, route, title } = Astro.props;
+const { description, ogImage, route, title } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const paths = routes[route];
 const site = Astro.site ?? Astro.url;
 const canonical = new URL(paths[locale], site);
-const ogImage = new URL(og?.image ?? "/images/bitcoin-atlantis-og.png", site);
-const ogDescription =
-  og?.description ?? m.meta_og_description({}, { locale });
+const image = new URL(ogImage ?? ogPath(paths[locale]), site);
 ---
 
 <meta charset="utf-8" />
+{/* First, so the page never flashes the wrong mode. */}
+<script is:inline set:html={themeScript} />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="icon" href="/favicon.ico" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <title>{title}</title>
 <meta name="description" content={description} />
 <meta
@@ -49,13 +53,17 @@ const ogDescription =
 />
 <meta property="og:title" content={title} />
 <meta property="og:url" content={canonical} />
-<meta property="og:description" content={ogDescription} />
-<meta property="og:image" content={ogImage} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={title} />
+<meta property="og:site_name" content="Bitcoin Atlantis" />
 <meta property="og:type" content="website" />
 <meta property="og:locale" content={htmlLang[locale].replace("-", "_")} />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:site" content="@FREEMadeiraOrg" />
 <meta name="twitter:creator" content="@FREEMadeiraOrg" />
 <meta name="twitter:title" content={title} />
-<meta name="twitter:description" content={ogDescription} />
-<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={image} />

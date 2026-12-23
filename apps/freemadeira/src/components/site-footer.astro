@@ -1,10 +1,11 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
 
+import Logo from "@/assets/logo-horizontal.svg";
+import Brilho from "@/components/brilho.astro";
 import Container from "@/components/container.astro";
 import NewsletterForm from "@/components/newsletter-form";
 import SocialLink from "@/components/social-link.astro";
-import Wordmark from "@/components/wordmark.astro";
 import { links, organisation } from "@/data/organisation";
 import { freeMadeiraSocials } from "@/data/socials";
 import { routes } from "@/i18n/routes";
@@ -12,16 +13,18 @@ import { externalLinkProps } from "@/lib/links";
 import type { NavLink } from "@/lib/navigation";
 import { m } from "@/paraglide/messages.js";
 
+interface Props {
+  /** The newsletter band above the links. */
+  newsletter?: boolean;
+}
+
+const { newsletter = true } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const t = { locale };
 const year = new Date().toLocaleString("pt-PT", {
   timeZone: "Atlantic/Madeira",
   year: "numeric",
 });
-// Padded inline blocks: each link's tap target is a 28px row, and a label that
-// wraps keeps its lines closer together than two links are.
-const row = "inline-block py-1 leading-5";
-const link = `${row} decoration-1 underline-offset-7 hover:underline`;
 
 const columns: { items: NavLink[]; label: string }[] = [
   {
@@ -62,82 +65,96 @@ const columns: { items: NavLink[]; label: string }[] = [
 ];
 ---
 
-<footer class="bg-primary-400 fill-dark text-dark">
-  <Container class="gap-12 py-16">
-    {/* Phones stack the newsletter, the links and the socials. From md the
-        newsletter and the socials share a row above the links. From xl the
-        links take the left and the newsletter sits over the socials: four
-        columns of links leave no room for the two side by side. */}
-    <div
-      class="grid grid-cols-1 gap-12 md:grid-cols-[minmax(0,1fr)_auto] md:gap-x-14 xl:gap-y-8"
-    >
-      <div
-        class="flex flex-col gap-4 md:col-start-1 md:row-start-1 md:justify-self-start xl:col-start-2"
-      >
-        <p class="text-lg">{m.footer_newsletter_title({}, t)}</p>
-        <NewsletterForm
-          client:visible
-          labels={{
-            email: m.newsletter_email({}, t),
-            error: m.newsletter_error({}, t),
-            submit: m.newsletter_sign_up({}, t),
-            success: m.newsletter_success({}, t),
-          }}
-          locale={locale}
-          variant="footer"
-        />
+<footer>
+  {
+    newsletter && (
+      <section class="relative isolate overflow-hidden py-24 sm:py-36">
+        <Brilho class="brilho-band" />
+        <Container class="items-center gap-5 text-center" size="tighter">
+          <h2 class="text-h1 max-w-2xl">{m.footer_newsletter_title({}, t)}</h2>
+          <p class="text-lead max-w-xl text-subtle">
+            {m.newsletter_description({}, t)}
+          </p>
+          <div class="mt-5 w-full max-w-lg">
+            <NewsletterForm
+              centred
+              client:visible
+              labels={{
+                email: m.newsletter_email({}, t),
+                error: m.newsletter_error({}, t),
+                errorInvalid: m.newsletter_error_invalid({}, t),
+                submit: m.newsletter_sign_up({}, t),
+                success: m.newsletter_success({}, t),
+              }}
+              locale={locale}
+            />
+          </div>
+        </Container>
+      </section>
+    )
+  }
+
+  <Container class="gap-16 pt-16 pb-10 sm:pt-20">
+    <div class="grid gap-x-8 gap-y-14 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,4fr)]">
+      <div class="flex flex-col items-start gap-5">
+        <a
+          aria-label={m.nav_home({}, t)}
+          class="-m-1 rounded-input p-1"
+          href={routes.home[locale]}
+        >
+          <Logo aria-hidden="true" class="h-12 w-auto" />
+        </a>
+        <p class="max-w-xs text-subtle">{m.site_description({}, t)}</p>
+        <div class="-ms-2.5 flex flex-wrap gap-0.5">
+          {
+            freeMadeiraSocials.map(([social, username]) => (
+              <SocialLink social={social} username={username} />
+            ))
+          }
+        </div>
       </div>
 
-      {/* Columns as wide as their longest link, so a label wraps only when
-          the row runs out of room. */}
       <nav
         aria-label={m.footer_label({}, t)}
-        class="grid grid-cols-2 gap-x-8 gap-y-10 text-sm md:col-span-2 md:col-start-1 md:row-start-2 lg:grid-cols-[repeat(4,auto)] lg:justify-start lg:gap-x-12 xl:col-span-1 xl:row-span-2 xl:row-start-1 2xl:gap-x-16"
+        class="grid grid-cols-2 gap-x-8 gap-y-10 md:grid-cols-4"
       >
-        {
-          columns.map((column) => (
-            <div>
-              <h2 class:list={[row, "font-bold"]}>{column.label}</h2>
-              <ul class="flex flex-col">
-                {column.items.map(({ href, label }) => (
-                  <li>
-                    <a class={link} href={href} {...externalLinkProps(href)}>
-                      {label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
+      {
+        columns.map((column) => (
+          <div class="flex flex-col gap-3">
+            <h2 class="text-sm font-semibold">{column.label}</h2>
+            <ul class="flex flex-col gap-2">
+              {column.items.map(({ href, label }) => (
+                <li>
+                  <a
+                    class="inline-block py-0.5 text-[0.9375rem] text-subtle transition-colors hover:text-fg"
+                    href={href}
+                    {...externalLinkProps(href)}
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
       </nav>
-
-      <div
-        class="grid grid-cols-4 gap-4 self-start justify-self-start md:col-start-2 md:row-start-1 xl:row-start-2"
-      >
-        {
-          freeMadeiraSocials.map(([social, username]) => (
-            <SocialLink social={social} username={username} />
-          ))
-        }
-      </div>
     </div>
 
-    <div class="flex flex-col gap-8">
-      <Wordmark />
-      <div class="flex flex-col gap-4 text-sm">
-        <p class="text-pretty">
-          {organisation.registeredName} · NIPC {organisation.nipc} ·{" "}
-          {organisation.address} ·{" "}
-          <a
-            class="underline decoration-1 underline-offset-7"
-            href={`mailto:${organisation.email}`}
-          >
-            {organisation.email}
-          </a>
-        </p>
-        <p class="mt-6 sm:mt-0 sm:text-right">{m.footer_rights({ year }, t)}</p>
-      </div>
+    <div
+      class="flex flex-col gap-3 text-sm text-subtle lg:flex-row lg:items-end lg:justify-between lg:gap-12"
+    >
+      <p class="max-w-3xl text-pretty">
+        {organisation.registeredName} · NIPC {organisation.nipc} ·{" "}
+        {organisation.address} ·{" "}
+        <a
+          class="transition-colors hover:text-fg"
+          href={`mailto:${organisation.email}`}
+        >
+          {organisation.email}
+        </a>
+      </p>
+      <p class="shrink-0">{m.footer_rights({ year }, t)}</p>
     </div>
   </Container>
 </footer>

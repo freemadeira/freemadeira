@@ -1,91 +1,106 @@
 @import "tailwindcss";
 @import "@freemadeira/ui/styles.css";
-@import "@fontsource-variable/schibsted-grotesk";
-
-@theme inline {
-  --font-sans:
-    "Schibsted Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
-}
+@import "@freemadeira/ui/brand.css";
 
 /* A stronger ease-out than Tailwind's, for everything that enters or answers
-   a tap: it moves at once and settles slowly. Static, because the flyer and
-   page-head stylesheets read it with var() where Tailwind cannot see it. */
+   a tap: it moves at once and settles slowly. Static, because the flyer's
+   stylesheet reads it with var() where Tailwind cannot see it. */
 @theme static {
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-/* FREE Madeira's palette, as on freemadeira.org: Supernova yellow, Bridal
-   Heath and Mountain Mist. */
-@theme {
-  --color-dark: #090506;
-
-  --color-primary-50: #fefce8;
-  --color-primary-100: #fffac2;
-  --color-primary-200: #fff187;
-  --color-primary-300: #ffe243;
-  --color-primary-400: oklch(86.33% 0.1758 89.84);
-  --color-primary-500: #efb403;
-  --color-primary-600: #ce8b00;
-  --color-primary-700: #a46204;
-  --color-primary-800: #884c0b;
-  --color-primary-900: #733e10;
-  --color-primary-950: #432005;
-
-  --color-bridal-50: oklch(97.73% 0.0102 81.8);
-  --color-bridal-100: #f6eede;
-  --color-bridal-200: #ecdabc;
-  --color-bridal-300: #e0bf91;
-  --color-bridal-400: #d39f64;
-  --color-bridal-500: #c98746;
-  --color-bridal-600: #bb713b;
-  --color-bridal-700: oklch(53.55% 0.1025 50.31);
-  --color-bridal-800: #7d482f;
-  --color-bridal-900: #663d28;
-  --color-bridal-950: #361e14;
-
-  --color-mountain-mist-50: #f5f5f6;
-  --color-mountain-mist-100: #e6e6e7;
-  --color-mountain-mist-200: #d0d0d1;
-  --color-mountain-mist-300: #aeafb2;
-  --color-mountain-mist-400: #949598;
-  --color-mountain-mist-500: #6b6d6f;
-  --color-mountain-mist-600: #5b5c5f;
-  --color-mountain-mist-700: #4e4f50;
-  --color-mountain-mist-800: #444546;
-  --color-mountain-mist-950: #252527;
+/* The FREE Madeira logo: its letters take the text colour, and its rock's
+   base lifts on dark pages so it doesn't vanish. */
+.logo-base {
+  fill: var(--logo-base);
 }
 
-/* shadcn tokens, so the shared components wear the brand. */
-:root {
-  --background: #ffffff;
-  --foreground: #090506;
-  --card: #ffffff;
-  --card-foreground: #090506;
-  --popover: #090506;
-  --popover-foreground: #ffffff;
-  --primary: oklch(86.33% 0.1758 89.84);
-  --primary-foreground: #090506;
-  --secondary: #f6eede;
-  --secondary-foreground: #090506;
-  --muted: oklch(97.73% 0.0102 81.8);
-  --muted-foreground: #6b6d6f;
-  --accent: #f6eede;
-  --accent-foreground: #090506;
-  --border: #d0d0d1;
-  --input: #d0d0d1;
-  --ring: #a46204;
+/*
+ * The guide's illustrations, in one colour: their ink takes the text colour,
+ * their paper the colour of the frame they sit in (--art-paper), and their
+ * colours become a light tint of the ink. They work on light and dark alike.
+ */
+.apoio-art {
+  --art-tint: color-mix(in oklab, currentColor 16%, var(--art-paper));
+
+  /* Shapes with no colour are ink, unless the drawing says they're outlines. */
+  &:not([fill="none"]) {
+    fill: currentColor;
+  }
+
+  & [fill="#090506" i] {
+    fill: currentColor;
+  }
+  & [stroke="#090506" i] {
+    stroke: currentColor;
+  }
+  &
+    :is(
+      [fill="white" i],
+      [fill="#ffffff" i],
+      [fill="#fff3ed" i],
+      [fill="#ffe4d4" i],
+      [fill="#fffef7" i],
+      [fill="#fbf7f0" i],
+      [fill="#e6e6e7" i]
+    ) {
+    fill: var(--art-paper);
+  }
+  &
+    :is(
+      [fill="#fe6939" i],
+      [fill="#ffcb05" i],
+      [fill="#bb713b" i],
+      [fill="#e0bf91" i],
+      [fill="#2fd89d" i]
+    ) {
+    fill: var(--art-tint);
+  }
 }
 
-/* Cards and widgets lift off the page with a hairline ring and a little
-   shadow, not a border. Forced-colors mode drops shadows, so they keep a
-   transparent border that it paints instead. */
-@theme {
-  --shadow-border:
-    0px 0px 0px 1px oklch(0 0 0 / 0.06), 0px 1px 2px -1px oklch(0 0 0 / 0.06),
-    0px 2px 4px 0px oklch(0 0 0 / 0.04);
-  --shadow-border-hover:
-    0px 0px 0px 1px oklch(0 0 0 / 0.08), 0px 1px 2px -1px oklch(0 0 0 / 0.08),
-    0px 2px 4px 0px oklch(0 0 0 / 0.06);
+/* Numbered steps: the number in a disc, the first one in sun. */
+.apoio-steps {
+  counter-reset: step;
+  list-style: none;
+  padding: 0;
+
+  & > li {
+    counter-increment: step;
+    position: relative;
+    padding-left: 3rem;
+    min-height: 2rem;
+  }
+  & > li::before {
+    content: counter(step);
+    position: absolute;
+    top: -0.0625rem;
+    left: 0;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--fg);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+  & > li:first-child::before {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+}
+
+/* A disclosure's chevron turns as it opens. */
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] > summary .apoio-chevron {
+  rotate: 180deg;
 }
 
 /* The header sticks from md up: anchors land below it. */
@@ -97,30 +112,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   html {
-    interpolate-size: allow-keywords;
     scroll-behavior: smooth;
-  }
-}
-
-/* A section opens by fading in; with motion allowed it also grows to its
-   height. Where ::details-content isn't supported it opens at once. */
-details::details-content {
-  opacity: 0;
-  transition:
-    opacity 200ms var(--ease-out),
-    content-visibility 200ms allow-discrete;
-}
-details[open]::details-content {
-  opacity: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-  details::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition-property: block-size, opacity, content-visibility;
-  }
-  details[open]::details-content {
-    block-size: auto;
   }
 }
 
@@ -131,6 +123,59 @@ details[open]::details-content {
     content-visibility: visible;
     opacity: 1;
   }
+}
+
+/* A slider in the brand's shapes: a thin track, filled in the text colour up
+   to --fill (0 to 1), and a round thumb. */
+.apoio-range {
+  --at: calc(0.75rem + var(--fill) * (100% - 1.5rem));
+  --track: linear-gradient(
+    to right,
+    var(--fg) var(--at),
+    color-mix(in oklab, var(--fg) 14%, transparent) var(--at)
+  );
+  appearance: none;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--track) center / 100% 0.25rem no-repeat;
+  cursor: pointer;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.4375rem solid var(--fg);
+    border-radius: 50%;
+    background: var(--color-sun);
+    transition: border-width 180ms var(--ease-brand);
+  }
+  &::-moz-range-thumb {
+    box-sizing: border-box;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 0.4375rem solid var(--fg);
+    border-radius: 50%;
+    background: var(--color-sun);
+    transition: border-width 180ms var(--ease-brand);
+  }
+  &:active::-webkit-slider-thumb {
+    border-width: 0.3125rem;
+  }
+  &:active::-moz-range-thumb {
+    border-width: 0.3125rem;
+  }
+}
+
+/* The search field's clear button, drawn like the site's icons. */
+.apoio-search::-webkit-search-cancel-button {
+  appearance: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-left: 0.75rem;
+  background: var(--subtle);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.75' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  cursor: pointer;
 }
 
 @utility no-scrollbar {

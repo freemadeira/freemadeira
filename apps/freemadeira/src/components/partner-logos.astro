@@ -4,7 +4,6 @@ import { cn } from "cn";
 
 import Container from "@/components/container.astro";
 import { partners } from "@/data/partners";
-import { heading } from "@/lib/typography";
 import { m } from "@/paraglide/messages.js";
 
 interface Props {
@@ -20,8 +19,8 @@ const visit = (name: string) => m.partners_visit({ name }, { locale });
 const copies = [0, 1, 2, 3];
 ---
 
-<section class="my-20 flex flex-col gap-12 sm:my-28">
-  <h2 class:list={[heading.h6, "px-4 text-center"]}>
+<section class="my-24 flex flex-col gap-12 sm:my-32">
+  <h2 class="px-5 text-center text-subtle">
     {m.partners_title({}, { locale })}
   </h2>
   {
@@ -44,7 +43,7 @@ const copies = [0, 1, 2, 3];
                   <partner.logo
                     aria-hidden="true"
                     class={cn(
-                      "h-auto w-44 fill-dark opacity-50 hover:opacity-100 sm:w-52",
+                      "h-auto w-40 fill-current text-subtle transition-colors hover:text-fg sm:w-48",
                       partner.width
                     )}
                   />
@@ -56,12 +55,13 @@ const copies = [0, 1, 2, 3];
       </div>
     ) : (
       <Container size="tighter">
-        <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-8">
+        {/* Centred like the title above, the last row too. */}
+        <ul class="flex flex-wrap justify-center gap-y-4">
           {partners.map((partner) => (
-            <li>
+            <li class="w-1/2 sm:w-1/4">
               <a
                 aria-label={visit(partner.name)}
-                class="group flex h-25 w-full items-center justify-center rounded-[10px] bg-bridal-100 px-4 sm:h-31"
+                class="group flex h-25 w-full items-center justify-center px-4 sm:h-31"
                 href={partner.href}
                 rel="noopener noreferrer"
                 target="_blank"
@@ -69,7 +69,7 @@ const copies = [0, 1, 2, 3];
                 <partner.logo
                   aria-hidden="true"
                   class={cn(
-                    "h-auto w-26 fill-dark opacity-50 group-hover:opacity-100 sm:w-40",
+                    "h-auto w-26 fill-current text-subtle transition-colors group-hover:text-fg sm:w-40",
                     partner.width
                   )}
                 />

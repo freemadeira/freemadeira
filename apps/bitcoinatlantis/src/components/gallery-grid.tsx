@@ -7,7 +7,10 @@ import { Lightbox } from "yet-another-react-lightbox";
 import Counter from "yet-another-react-lightbox/plugins/counter";
 
 export interface GridPhoto {
+  alt: string;
   height: number;
+  /** Names the button that opens the photo. */
+  label: string;
   src: string;
   width: number;
 }
@@ -26,7 +29,15 @@ export function GalleryGrid({ photos }: GalleryGridProps) {
         photos={photos}
         targetRowHeight={150}
         defaultContainerWidth={800}
-        componentsProps={{ image: { decoding: "async", loading: "lazy" } }}
+        componentsProps={{
+          // Rounded as its photo, so the focus ring follows it.
+          button: { className: "rounded-card" },
+          image: {
+            className: "rounded-card",
+            decoding: "async",
+            loading: "lazy",
+          },
+        }}
         onClick={({ index: current }) => setIndex(current)}
       />
       <Lightbox

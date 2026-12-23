@@ -1,11 +1,10 @@
 ---
 import { toLocale } from "@freemadeira/i18n";
-import { ArrowLeft, ArrowRight } from "lucide-react";
 
 import Blocks from "@/components/blocks.astro";
 import Contact from "@/components/contact.astro";
 import PageHead from "@/components/page-head.astro";
-import { tierVars } from "@/components/tiers";
+import Icon from "@/components/icon.astro";
 import { CHAPTERS, findPage } from "@/data";
 import type { Page } from "@/data/types";
 import { guidePath, guidePaths } from "@/i18n/routes";
@@ -33,10 +32,6 @@ const toc = page.blocks.flatMap((block, at) => {
   return block.t === "h" && id ? [{ id, title: block.x }] : [];
 });
 
-const card =
-  "group flex flex-col gap-1 rounded-2xl border border-transparent p-5 shadow-border transition-shadow duration-150 hover:shadow-border-hover";
-const arrow =
-  "size-4 transition-[translate] duration-150 ease-out";
 ---
 
 <Layout
@@ -45,7 +40,7 @@ const arrow =
   paths={paths}
   title={page.title}
 >
-  <article class={tierVars[page.tier]}>
+  <article>
     <PageHead
       lead={page.lead}
       num={page.num}
@@ -53,26 +48,22 @@ const arrow =
       tier={page.tier}
       title={page.title}
     />
-    <div class="mx-auto w-full max-w-5xl px-4 pt-12 sm:px-8">
+    <div class="mx-auto w-full max-w-6xl px-5 pt-16 sm:px-8 sm:pt-24">
       <div
-        class="lg:grid lg:grid-cols-[minmax(0,42rem)_12rem] lg:justify-between lg:gap-12"
+        class="lg:grid lg:grid-cols-[minmax(0,42rem)_13rem] lg:justify-between lg:gap-16"
       >
         <div class="mx-auto max-w-[42rem] text-[1.125rem] leading-[1.75] lg:mx-0">
           <Blocks blocks={page.blocks} collapse={page.collapseSections} />
           {
             (prev || next) && (
-              <nav class="mt-16 grid gap-3 sm:grid-cols-2 print:hidden">
+              <nav class="mt-24 grid gap-8 sm:grid-cols-2 print:hidden">
                 {prev ? (
-                  <a class={card} href={guidePath(prev.slug)}>
-                    <span class="flex items-center gap-1.5 text-sm text-mountain-mist-600">
-                      <ArrowLeft
-                        aria-hidden="true"
-                        className={`${arrow} motion-safe:group-hover:-translate-x-0.5`}
-                        strokeWidth={2}
-                      />
+                  <a class="group flex flex-col gap-2" href={guidePath(prev.slug)}>
+                    <span class="inline-flex items-center gap-2 text-[15px] text-subtle">
+                      <Icon class="size-4" name="arrow-left" />
                       {m.page_prev({}, t)}
                     </span>
-                    <span class="text-lg leading-snug font-semibold text-pretty">
+                    <span class="text-h3 text-pretty transition-colors group-hover:text-subtle">
                       {prev.title}
                     </span>
                   </a>
@@ -81,18 +72,14 @@ const arrow =
                 )}
                 {next ? (
                   <a
-                    class:list={[card, "items-end text-right sm:col-start-2"]}
+                    class="group flex flex-col items-end gap-2 text-right sm:col-start-2"
                     href={guidePath(next.slug)}
                   >
-                    <span class="flex items-center gap-1.5 text-sm text-mountain-mist-600">
+                    <span class="inline-flex items-center gap-2 text-[15px] text-subtle">
                       {m.page_next({}, t)}
-                      <ArrowRight
-                        aria-hidden="true"
-                        className={`${arrow} motion-safe:group-hover:translate-x-0.5`}
-                        strokeWidth={2}
-                      />
+                      <Icon class="size-4" name="arrow-right" />
                     </span>
-                    <span class="text-lg leading-snug font-semibold text-pretty">
+                    <span class="text-h3 text-pretty transition-colors group-hover:text-subtle">
                       {next.title}
                     </span>
                   </a>
@@ -108,16 +95,16 @@ const arrow =
             <aside class="hidden lg:block print:hidden">
               <nav
                 aria-labelledby="apoio-toc"
-                class="no-scrollbar sticky top-24 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain"
+                class="no-scrollbar sticky top-28 max-h-[calc(100dvh-9rem)] overflow-y-auto overscroll-contain"
               >
-                <p class="text-sm font-semibold" id="apoio-toc">
+                <p class="text-[15px] font-semibold" id="apoio-toc">
                   {m.toc_title({}, t)}
                 </p>
-                <ol class="apoio-toc mt-3 border-l border-black/8">
+                <ol class="apoio-toc mt-3">
                   {toc.map((entry) => (
                     <li>
                       <a
-                        class="-ml-px block border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-pretty text-mountain-mist-600 transition-colors duration-150 hover:text-dark"
+                        class="block border-l-2 border-transparent py-1.5 pl-4 text-sm leading-snug text-pretty text-subtle transition-colors hover:text-fg"
                         href={`#${entry.id}`}
                       >
                         {entry.title}
@@ -142,8 +129,8 @@ const arrow =
     scroll-target-group: auto;
   }
   .apoio-toc a:target-current {
-    border-color: var(--tier);
-    color: var(--color-dark);
+    border-color: var(--color-sun);
+    color: var(--fg);
     font-weight: 600;
   }
 </style>

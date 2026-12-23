@@ -1,84 +1,14 @@
 @import "tailwindcss";
 @import "@freemadeira/ui/styles.css";
-@import "@fontsource-variable/inter";
-@import "@fontsource-variable/dm-sans";
+@import "@freemadeira/ui/brand.css";
 
 /*
- * Bitcoin Atlantis: the palette, type scale and radii of the 2024 site, which
- * named its own colours (yellow, basalt, purple…) instead of Tailwind's.
+ * Bitcoin Atlantis wears the FREE Madeira brand (brand.css): DM Sans, the sun,
+ * black and white, light and dark. What is left here is the 2024 site's type
+ * scale, which the hand-placed timeline is measured in.
  */
 @theme {
-  /* Tailwind's default fallbacks, emoji fonts included, as on the 2024 site. */
-  --font-sans:
-    "Inter Variable", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
-    "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  --font-display:
-    "DM Sans Variable", ui-sans-serif, system-ui, sans-serif,
-    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-
-  --color-yellow: #ffc700;
-  --color-yellow-50: #fff9e5;
-  --color-yellow-100: #ffeeb3;
-  --color-yellow-200: #ffe380;
-  --color-yellow-300: #ffd84d;
-  --color-yellow-400: #ffcd1a;
-  --color-yellow-500: #e6b300;
-  --color-yellow-600: #b38b00;
-  --color-yellow-700: #806400;
-  --color-yellow-800: #4d3c00;
-  --color-yellow-900: #1a1400;
-
-  --color-gray: #4a4a4a;
-  --color-gray-50: #f9fafb;
-  --color-gray-100: #f3f4f6;
-  --color-gray-200: #e5e7eb;
-  --color-gray-300: #d1d5db;
-  --color-gray-400: #9ca3af;
-  --color-gray-500: #6b7280;
-  --color-gray-600: #4b5563;
-  --color-gray-700: #374151;
-  --color-gray-800: #1f2937;
-  --color-gray-900: #111827;
-
-  --color-basalt: #292929;
-  --color-basalt-medium: #787882;
-  --color-basalt-bright: #c7c7d1;
-  --color-basalt-light: #f3f3f3;
-  --color-basalt-lighter: #f9f9fa;
-
-  --color-purple: #c551f2;
-  --color-purple-darker: #201424;
-  --color-purple-dark: #7f3f98;
-  --color-purple-light: #e9aeff;
-  --color-purple-lighter: #ebb7ff;
-
-  --color-green: #016635;
-  --color-green-darker: #011e0f;
-  --color-green-dark: #022814;
-  --color-green-medium: #047a3c;
-  --color-green-light: #99f3be;
-
-  --color-blue: #203467;
-  --color-blue-darker: #060a13;
-  --color-blue-dark: #121d3a;
-  --color-blue-medium: #121d3a;
-  --color-blue-light: #7791d5;
-  --color-blue-lighter: #c5d0ed;
-
-  --color-orange: #fb9f00;
-  --color-orange-light: #fdc566;
-
-  --color-red: #ff0000;
-  --color-red-50: #fff5f5;
-  --color-red-100: #fed7d7;
-  --color-red-200: #feb2b2;
-  --color-red-300: #fc8181;
-  --color-red-400: #f56565;
-  --color-red-500: #e53e3e;
-  --color-red-600: #c53030;
-  --color-red-700: #9b2c2c;
-  --color-red-800: #822727;
-  --color-red-900: #63171b;
+  --font-display: var(--font-sans);
 
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.5rem;
@@ -94,46 +24,10 @@
   --text-4xl--line-height: 3rem;
   --text-5xl: 3rem;
   --text-5xl--line-height: 3.5rem;
-  --text-6xl: 4rem;
-  --text-6xl--line-height: 1;
-  --text-7xl: 5rem;
-  --text-7xl--line-height: 1;
-  --text-8xl: 6rem;
-  --text-8xl--line-height: 1;
-  --text-9xl: 8rem;
-  --text-9xl--line-height: 1;
-
-  --radius-sm: 0.125rem;
-  --radius-md: 0.375rem;
-  --radius-lg: 0.5rem;
-  --radius-xl: 0.75rem;
-  --radius-2xl: 1rem;
-  --radius-3xl: 1.5rem;
-  --radius-4xl: 2rem;
-  --radius-5xl: 2.5rem;
 
   --container-2xl: 40rem;
 
-  --shadow-glow: 0 0 15px -5px rgb(0 0 0 / 0.3);
-
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-
   --animate-sideways: sideways 3s infinite;
-  --animate-marquee: marquee 20s -10s linear infinite;
-  --animate-glow-drift: glow-drift 24s ease-in-out infinite alternate;
-
-  /* The waitlist's glow, drifting slowly enough to go unnoticed. */
-  @keyframes glow-drift {
-    0% {
-      transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
-    }
-    50% {
-      transform: translate3d(6%, 5%, 0) rotate(5deg) scale(1.08);
-    }
-    100% {
-      transform: translate3d(-5%, 2%, 0) rotate(-4deg) scale(0.96);
-    }
-  }
 
   @keyframes sideways {
     50% {
@@ -143,88 +37,12 @@
       transform: translateX(15px);
     }
   }
-
-  @keyframes marquee {
-    0% {
-      transform: translateX(100%);
-    }
-    100% {
-      transform: translateX(-100%);
-    }
-  }
 }
 
-:root {
-  --background: #ffffff;
-  --foreground: #000000;
-  --card: #ffffff;
-  --card-foreground: #292929;
-  --popover: #ffffff;
-  --popover-foreground: #292929;
-  --primary: #ffc700;
-  --primary-foreground: #4d3c00;
-  --secondary: #f3f3f3;
-  --secondary-foreground: #292929;
-  --muted: #f9f9fa;
-  --muted-foreground: #787882;
-  --accent: #fff9e5;
-  --accent-foreground: #4d3c00;
-  --destructive: #c53030;
-  --border: #e5e7eb;
-  --input: #d1d5db;
-  --ring: #ffd84d;
-}
-
-/*
- * The waitlist's entrance: each piece fades up through a slight blur, one
- * after another (--enter is its place in the order). With Reduce Motion they
- * only fade in.
- */
-@keyframes enter {
-  from {
-    filter: blur(8px);
-    opacity: 0;
-    translate: 0 16px;
-  }
-}
-
+/* A status line appearing (the waitlist form's messages). */
 @keyframes fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@utility animate-enter {
-  animation: enter 900ms var(--ease-out-expo) both;
-  animation-delay: calc(var(--enter, 0) * 90ms + 80ms);
-
-  @media (prefers-reduced-motion: reduce) {
-    animation-name: fade-in;
-  }
-}
-
-/* A highlighted word: a yellow band under dark text, swept in from the left. */
-@keyframes highlight-sweep {
-  from {
-    background-size: 0% 100%;
-  }
-}
-
-@utility highlight {
-  background: linear-gradient(
-      transparent 58%,
-      var(--color-yellow) 58% 90%,
-      transparent 90%
-    )
-    no-repeat;
-  background-size: 100% 100%;
-  color: inherit;
-  padding-inline: 0.06em;
-  margin-inline: -0.06em;
-  animation: highlight-sweep 900ms var(--ease-out-expo) 650ms both;
-
-  @media (prefers-reduced-motion: reduce) {
-    animation: none;
   }
 }
 
@@ -235,6 +53,69 @@
   &::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Rich copy (trusted HTML from messages and data): links in the text colour,
+   underlined in sun. */
+@utility prose-links {
+  & a:not([data-slot]) {
+    text-decoration-line: underline;
+    text-decoration-color: var(--color-sun);
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 4px;
+    transition: text-decoration-color 180ms var(--ease-brand);
+  }
+  & a:not([data-slot]):hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+/* Third-party logos keep their colours on light; on dark, where most would
+   vanish, they turn one colour. */
+@utility logo-mono {
+  &:where(.dark *) {
+    filter: brightness(0) invert(1);
+    opacity: 0.86;
+  }
+}
+
+@utility logo-mono-invert {
+  &:where(.dark *) {
+    filter: grayscale(1) invert(1);
+    opacity: 0.86;
+  }
+}
+
+/*
+ * The logos, from their artwork: letters take the text colour, the sun is the
+ * brand's, and the rock's base lifts on dark backgrounds (--logo-base).
+ */
+.logo-art .t {
+  fill: currentColor;
+}
+.logo-art .sun {
+  fill: var(--color-sun);
+}
+.logo-art .base {
+  fill: var(--logo-base);
+}
+.logo-ba .lit {
+  fill: #c7c7d1;
+}
+.logo-ba .mid {
+  fill: #787882;
+  stroke: #787882;
+  stroke-width: 0.25;
+}
+.logo-fm .lit {
+  fill: #e6e6e7;
+}
+.logo-fm .mid {
+  fill: #949598;
+}
+/* Over photos and night bands, white letters and a lifted base. */
+.on-media {
+  --logo-base: oklch(38% 0.01 60);
 }
 
 @layer base {

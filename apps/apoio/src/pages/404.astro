@@ -1,10 +1,10 @@
 ---
 import { buttonVariants } from "@freemadeira/ui/components/button";
+import { themeScript } from "@freemadeira/ui/lib/theme";
 
 import "@/styles/global.css";
 import Logo from "@/assets/logo-horizontal.svg";
 import { routes } from "@/i18n/routes";
-import { heading } from "@/lib/typography";
 
 // One page for every unknown path, so it speaks both languages.
 ---
@@ -12,28 +12,32 @@ import { heading } from "@/lib/typography";
 <!doctype html>
 <html lang="pt-PT">
   <head>
+    <script is:inline set:html={themeScript} />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <title>Página não encontrada · Page not found – FREE Madeira</title>
   </head>
-  <body class="flex min-h-dvh flex-col">
-    <main class="mx-auto flex w-full max-w-5xl grow flex-col gap-16 px-4 py-6 sm:px-8">
-      <a href={routes.home.pt}>
-        <Logo aria-label="FREE Madeira" class="h-12 w-auto" />
+  <body class="relative isolate flex min-h-dvh flex-col antialiased">
+    <div class="brilho brilho-top [--glow-edge:#000]" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <main class="mx-auto flex w-full max-w-6xl grow flex-col gap-20 px-5 py-6 sm:px-8 sm:py-8">
+      <a class="self-start rounded-md text-fg" href={routes.home.pt}>
+        <Logo aria-label="FREE Madeira" class="h-10 w-auto" />
       </a>
-      <div class="grid gap-16 sm:grid-cols-2">
+      <div class="grid gap-16 pt-8 sm:grid-cols-2 sm:pt-16">
         <section class="flex flex-col items-start gap-6">
-          <h1 class={heading.h4}>Página não encontrada</h1>
-          <p>Esta página não existe ou mudou de sítio.</p>
+          <h1 class="text-h1">Página não encontrada</h1>
+          <p class="text-lead text-subtle">Esta página não existe ou mudou de sítio.</p>
           <a class={buttonVariants({ variant: "fm" })} href={routes.home.pt}>
             Ir para o guia
           </a>
         </section>
         <section class="flex flex-col items-start gap-6" lang="en">
-          <h2 class={heading.h4}>Page not found</h2>
-          <p>This page doesn't exist or has moved.</p>
+          <h2 class="text-h1">Page not found</h2>
+          <p class="text-lead text-subtle">This page doesn't exist or has moved.</p>
           <a class={buttonVariants({ variant: "fm-outline" })} href={routes.home.en}>
             Go to the guide
           </a>

@@ -9,7 +9,7 @@ interface Props {
   partners: TravelPartner[];
 }
 
-const { class: className = "mt-10 max-w-max", partners } = Astro.props;
+const { class: className = "mt-12", partners } = Astro.props;
 const locale = toLocale(Astro.currentLocale);
 const logoWidth = (partner: TravelPartner) =>
   Math.round(180 * (partner.sizeMultiplier ?? 1));
@@ -23,7 +23,7 @@ const tallest = Math.max(...partners.map(logoHeight));
 
 <div
   class:list={[
-    "mx-auto flex flex-wrap place-content-center items-start gap-x-32 gap-y-16 md:gap-x-16 lg:gap-x-32",
+    "flex flex-wrap items-start gap-x-16 gap-y-14 lg:gap-x-20",
     className,
   ]}
 >
@@ -33,15 +33,21 @@ const tallest = Math.max(...partners.map(logoHeight));
         class="flex max-w-full flex-col items-center"
         style={`width: ${logoWidth(partner)}px; padding-top: ${(tallest - logoHeight(partner)) / 2}px`}
       >
-        <a href={partner.url} target="_blank" rel="noreferrer">
+        <a
+          href={partner.url}
+          target="_blank"
+          rel="noreferrer"
+          class="transition-opacity hover:opacity-70"
+        >
           <Image
             src={partner.logo}
             alt={partner.name}
             width={logoWidth(partner)}
+            class={partner.mono === "invert" ? "logo-mono-invert" : "logo-mono"}
           />
         </a>
         {partner.note && (
-          <p class="mt-1.5 w-full text-left text-xs text-basalt-medium">
+          <p class="mt-2 w-full text-left text-xs text-subtle">
             {partner.note[locale]}
           </p>
         )}

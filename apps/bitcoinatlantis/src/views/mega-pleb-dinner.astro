@@ -14,9 +14,12 @@ const locale = toLocale(Astro.currentLocale);
   route="megaPlebDinner"
   title={m.mega_pleb_dinner_meta_title({}, { locale })}
 >
-  <BackgroundEffect />
-  <h1 class="mt-8 text-center text-4xl font-bold">Mega Pleb Dinner</h1>
-  <Container class="flex max-w-7xl flex-col items-center justify-center">
-    <p class="my-20">{m.mega_pleb_dinner_sold_out({}, { locale })}</p>
-  </Container>
+  <BackgroundEffect>
+    <Container class="max-w-7xl pt-10 pb-32 sm:pt-16">
+      <h1 class="rise text-h1">Mega Pleb Dinner</h1>
+      <p class="rise mt-5 text-lead text-subtle" style="--i:1">
+        {m.mega_pleb_dinner_sold_out({}, { locale })}
+      </p>
+    </Container>
+  </BackgroundEffect>
 </Layout>

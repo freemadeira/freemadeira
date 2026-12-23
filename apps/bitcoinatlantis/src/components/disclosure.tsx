@@ -4,7 +4,7 @@ import {
   CollapsibleTrigger,
 } from "@freemadeira/ui/components/collapsible";
 import { cn } from "cn";
-import { MinusIcon, PlusIcon } from "lucide-react";
+import { MinusIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 interface DisclosureProps {
@@ -34,34 +34,30 @@ export function Disclosure({
       {/* The 2024 icons sat in a 24px box, level with the first line. */}
       <CollapsibleTrigger
         className={cn(
-          "group flex w-full items-start justify-between text-left text-gray-900",
+          "group text-fg flex w-full items-start justify-between text-left",
           triggerClassName
         )}
       >
         {summary}
         <span
           className={cn(
-            "ml-6 flex h-7 w-6 shrink-0 items-center justify-center",
+            "text-subtle group-hover:text-fg ml-6 flex h-7 w-6 shrink-0 items-center justify-center transition-colors",
             iconClassName
           )}
         >
-          <PlusIcon
-            className="size-5 group-data-panel-open:hidden"
-            aria-hidden="true"
-          />
-          <MinusIcon
-            className="hidden size-5 group-data-panel-open:block"
-            aria-hidden="true"
-          />
+          {/* Two bars: the upright one lies down as the panel opens. */}
+          <span className="relative size-5" aria-hidden="true">
+            <MinusIcon className="absolute inset-0 size-5" />
+            <MinusIcon className="ease-brand absolute inset-0 size-5 rotate-90 transition-transform duration-[280ms] group-data-panel-open:rotate-0 motion-reduce:transition-none" />
+          </span>
         </span>
       </CollapsibleTrigger>
       <CollapsibleContent
-        // Only when open: a panel kept mounted still has its margin when closed.
-        className={cn("overflow-hidden data-open:mt-2", panelClassName)}
         hiddenUntilFound={keepMounted}
         keepMounted={keepMounted}
       >
-        {children}
+        {/* The gap is padding inside the panel, so it grows with it. */}
+        <div className={cn("pt-2", panelClassName)}>{children}</div>
       </CollapsibleContent>
     </Collapsible>
   );
