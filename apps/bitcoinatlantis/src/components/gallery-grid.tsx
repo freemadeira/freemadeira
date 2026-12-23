@@ -30,6 +30,8 @@ export function GalleryGrid({ photos }: GalleryGridProps) {
         targetRowHeight={150}
         defaultContainerWidth={800}
         componentsProps={{
+          // Rounded as its photo, so the focus ring follows it.
+          button: { className: "rounded-card" },
           image: {
             className: "rounded-card",
             decoding: "async",
