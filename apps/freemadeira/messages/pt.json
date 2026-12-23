@@ -35,6 +35,7 @@
   "newsletter_subscribe": "Subscrever",
   "newsletter_success": "Subscrição feita. Obrigado!",
   "newsletter_error": "Algo correu mal. Tenta novamente.",
+  "newsletter_error_invalid": "Esse email não parece certo. Confirma-o e tenta de novo.",
   "newsletter_title": "Subscreve a nossa newsletter",
   "newsletter_description": "Uma atualização trimestral sobre as iniciativas, os eventos e o progresso da FREE Madeira.",
   "newsletter_text": "A cada trimestre, enviamos uma única atualização sobre as nossas iniciativas, os próximos eventos, relatórios de progresso e formas de te envolveres. Ao subscrever, ficas a par do nosso trabalho para promover a adoção de Bitcoin na Madeira e não só. Serás também o primeiro a saber dos descontos na nossa loja online.",

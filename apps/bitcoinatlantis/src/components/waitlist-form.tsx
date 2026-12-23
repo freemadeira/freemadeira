@@ -3,7 +3,7 @@ import { buttonVariants } from "@freemadeira/ui/components/button";
 import { cn } from "cn";
 import { ArrowRightIcon, LoaderCircleIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
-import type { ReactNode, SubmitEvent } from "react";
+import type { ReactNode, SubmitEvent, SyntheticEvent } from "react";
 
 interface Props {
   /** Shown once joined: the social links, rendered by Astro. */
@@ -131,6 +131,13 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
     }
   };
 
+  // Shown under the form, in place of the browser's own bubble.
+  const reject = (event: SyntheticEvent<HTMLInputElement>) => {
+    event.preventDefault();
+    event.currentTarget.focus();
+    setStatus("invalid");
+  };
+
   let message: ReactNode = labels.privacy;
   if (status === "invalid" || status === "failed") {
     message = (
@@ -235,6 +242,7 @@ export default function WaitlistForm({ children, labels, locale }: Props) {
               maxLength={254}
               name="email"
               onChange={clearError}
+              onInvalid={reject}
               placeholder={labels.emailPlaceholder}
               required
               type="email"

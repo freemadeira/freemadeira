@@ -35,6 +35,7 @@
   "newsletter_subscribe": "Subscribe",
   "newsletter_success": "Subscribed. Thank you!",
   "newsletter_error": "Something went wrong. Please try again.",
+  "newsletter_error_invalid": "That email doesn't look right. Check it and try again.",
   "newsletter_title": "Subscribe to our Newsletter",
   "newsletter_description": "A quarterly update on FREE Madeira's initiatives, events and progress.",
   "newsletter_text": "Every quarter, we send a single update on our initiatives, upcoming events, progress reports, and ways you can get involved. By subscribing, you'll stay in the loop about our efforts to promote Bitcoin adoption in Madeira and beyond. You will also be the first to know about discounts in our online shop.",
