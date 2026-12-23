@@ -127,7 +127,8 @@ export default function SlideCarousel({
                   className="absolute inset-0 -z-10 size-full object-cover"
                   decoding="async"
                   draggable={false}
-                  loading="lazy"
+                  // Once the carousel runs, the next slides load ahead of their turn.
+                  loading={api ? "eager" : "lazy"}
                   sizes={slide.image.sizes}
                   src={slide.image.src}
                   srcSet={slide.image.srcset}
