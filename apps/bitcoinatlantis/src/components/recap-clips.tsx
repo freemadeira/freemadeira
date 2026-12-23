@@ -59,6 +59,7 @@ function Filter({
       >
         <ComboboxInput
           id={id}
+          triggerLabel={label}
           className="rounded-input bg-surface mt-1 h-auto w-full shadow-none [&_input]:h-11 [&_input]:pl-3.5 sm:[&_input]:text-sm"
         />
         <ComboboxContent>
@@ -126,7 +127,7 @@ export function RecapClips({ labels, lang }: RecapClipsProps) {
             <div key={clip.youtube} className="pb-5">
               <Disclosure
                 iconClassName="ml-12 h-auto"
-                panelClassName="data-open:mt-6"
+                panelClassName="pt-6"
                 triggerClassName="items-center"
                 summary={
                   <span className="flex grow flex-col">

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 
 // One of the guide's rare surfaces: a tool to try, wider than the text until
 // the table of contents takes the right-hand column, from lg up.
 const widget =
-  "relative left-1/2 my-14 w-[min(56rem,calc(100vw-2rem))] -translate-x-1/2 rounded-card bg-surface-2 p-6 text-base leading-relaxed sm:p-10 lg:left-0 lg:w-full lg:translate-x-0 print:hidden";
+  "relative left-1/2 my-14 w-[min(56rem,calc(100vw-2.5rem))] -translate-x-1/2 rounded-card bg-surface-2 p-6 text-base leading-relaxed sm:w-[min(56rem,calc(100vw-4rem))] sm:p-10 lg:left-0 lg:w-full lg:translate-x-0 print:hidden";
 const caption = "mb-5 text-h3 text-pretty";
 // An answer fades and rises in as it appears; under reduced motion it only fades.
 const answer =
@@ -39,7 +40,8 @@ export function Inflation() {
           Daqui a <strong>{years}</strong> {years === 1 ? "ano" : "anos"}
         </span>
         <input
-          className="mt-3 mb-4 w-full accent-(--fg)"
+          className="apoio-range mt-3 mb-4 block w-full"
+          style={{ "--fill": years / 30 } as CSSProperties}
           type="range"
           min={0}
           max={30}

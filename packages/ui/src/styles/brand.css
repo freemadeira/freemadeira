@@ -163,6 +163,8 @@
 @layer base {
   html {
     font-optical-sizing: auto;
+    /* Scrollbars in the text's colour, on whatever they scroll. */
+    scrollbar-color: color-mix(in oklab, var(--fg) 30%, transparent) transparent;
   }
   body {
     background-color: var(--page);
@@ -238,9 +240,20 @@
   );
   mix-blend-mode: screen;
 }
-/* Fades out at the bottom, for a glow behind a page's head. */
+/* Behind a page's head: fades in below the header, which would otherwise cut it
+   in a line, and out before the content. Where nothing sits above the glow,
+   --glow-edge: #000 keeps it whole up to the edge. */
 .brilho-top {
-  mask-image: linear-gradient(#000 30%, transparent 90%);
+  --glow-fade: linear-gradient(
+    var(--glow-edge, transparent),
+    #000 26%,
+    transparent 90%
+  );
+  mask-image: var(--glow-fade);
+}
+/* Behind a band: fades out at both ends, so it has no edge. */
+.brilho-band {
+  mask-image: linear-gradient(transparent, #000 30%, #000 70%, transparent);
 }
 @keyframes brilho-1 {
   to {
@@ -277,6 +290,33 @@
     opacity: 0;
     transform: translateY(16px);
     filter: blur(6px);
+  }
+}
+
+/* Disclosures: a <details> opens by fading in; with motion allowed it also grows to its
+   height. Where ::details-content isn't supported it opens at once. */
+details::details-content {
+  opacity: 0;
+  transition:
+    opacity 280ms var(--ease-brand),
+    content-visibility 280ms allow-discrete;
+}
+details[open]::details-content {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition-property: block-size, opacity, content-visibility;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    interpolate-size: allow-keywords;
   }
 }
 

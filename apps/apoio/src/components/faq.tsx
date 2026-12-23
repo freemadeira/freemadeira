@@ -63,7 +63,7 @@ export function Faq({ categories, items, labels }: Props) {
           <circle cx="11" cy="11" r="8" />
         </svg>
         <input
-          className="placeholder:text-subtle rounded-input bg-surface-2 h-13 w-full pr-5 pl-13 text-base transition-shadow duration-180 outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--fg)]"
+          className="apoio-search placeholder:text-subtle rounded-input bg-surface-2 h-13 w-full pr-5 pl-13 text-base transition-shadow duration-180 outline-none focus-visible:shadow-[inset_0_0_0_1.5px_var(--fg)]"
           type="search"
           placeholder={labels.search}
           value={query}
