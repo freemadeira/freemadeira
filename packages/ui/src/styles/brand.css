@@ -340,3 +340,75 @@ details[open]::details-content {
 :root:not(.dark) [data-theme-toggle] .theme-light {
   display: none;
 }
+
+/* Switching the theme is a sunrise: the light page spreads out from the toggle
+   behind a golden rim. Going dark is the sunset, the same light drawing back in.
+   themeScript marks <html> while it runs, and sets --sun-x and --sun-y to the
+   toggle's centre. --sun-r is how far the light reaches. */
+@property --sun-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+[data-theme-switch]::view-transition {
+  --sun-rim: 6vmax;
+  /* Only a ring: where a browser fails to paint the new page, the real one shows. */
+  background: radial-gradient(
+    circle at var(--sun-x) var(--sun-y),
+    transparent calc(var(--sun-r) - var(--sun-rim)),
+    var(--color-sun) 0 calc(var(--sun-r) + var(--sun-rim)),
+    transparent 0
+  );
+  animation: sunrise 800ms cubic-bezier(0.3, 0, 0.3, 1) both;
+}
+[data-theme-switch="dark"]::view-transition {
+  animation-direction: reverse;
+  /* Reversed too: it sets off at once and settles into the toggle. */
+  animation-timing-function: cubic-bezier(0.6, 0, 0.6, 0.8);
+}
+@keyframes sunrise {
+  from {
+    --sun-r: calc(-1 * var(--sun-rim));
+  }
+  to {
+    --sun-r: calc(
+      hypot(
+          max(var(--sun-x), 100vw - var(--sun-x)),
+          max(var(--sun-y), 100lvh - var(--sun-y))
+        ) +
+        var(--sun-rim)
+    );
+  }
+}
+/* The dark page, with a hole where the light is. */
+[data-theme-switch]::view-transition-old(root),
+[data-theme-switch]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+  mask-image: radial-gradient(
+    circle at var(--sun-x) var(--sun-y),
+    transparent var(--sun-r),
+    rgb(0 0 0 / 0.2) calc(var(--sun-r) + var(--sun-rim) * 0.25),
+    rgb(0 0 0 / 0.8) calc(var(--sun-r) + var(--sun-rim) * 0.65),
+    #000 calc(var(--sun-r) + var(--sun-rim))
+  );
+}
+/* The light page, on top of it. */
+[data-theme-switch="light"]::view-transition-new(root),
+[data-theme-switch="dark"]::view-transition-old(root) {
+  z-index: 1;
+  mask-image: radial-gradient(
+    circle at var(--sun-x) var(--sun-y),
+    #000 calc(var(--sun-r) - var(--sun-rim)),
+    rgb(0 0 0 / 0.8) calc(var(--sun-r) - var(--sun-rim) * 0.65),
+    rgb(0 0 0 / 0.2) calc(var(--sun-r) - var(--sun-rim) * 0.25),
+    transparent var(--sun-r)
+  );
+}
+/* Every colour changes at once, or each element would fade on its own behind it. */
+[data-theme-switch],
+[data-theme-switch] *,
+[data-theme-switch] ::before,
+[data-theme-switch] ::after {
+  transition: none !important;
+}
