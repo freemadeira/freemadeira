@@ -59,6 +59,8 @@ function Filter({
       >
         <ComboboxInput
           id={id}
+          // Typing replaces the current choice instead of adding to it.
+          onClick={(event) => event.currentTarget.select()}
           triggerLabel={label}
           className="rounded-input bg-surface mt-1 h-auto w-full shadow-none [&_input]:h-11 [&_input]:pl-3.5 sm:[&_input]:text-sm"
         />
